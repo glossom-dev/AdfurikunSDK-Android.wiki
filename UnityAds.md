@@ -4,6 +4,7 @@
 
 - リワード広告
 - インタースティシャル広告
+- バナー広告
 
 #### 導入手順
 
@@ -20,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.unity3d.ads:unity-ads:3.4.6'
+    implementation 'com.unity3d.ads:unity-ads:3.4.8'
 }
 ```
 

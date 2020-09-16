@@ -26,7 +26,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.adcolony:sdk:4.1.4'
+    implementation 'com.adcolony:sdk:4.2.2'
     implementation 'com.google.android.gms:play-services-ads:18.3.0'
     implementation 'com.android.support:support-annotations:28.0.0'
 }
@@ -77,8 +77,8 @@ proguard-rules.proに以下の内容を追加します。
 
 ```
 -keep class com.adcolony.sdk.** {*;}
--keepclassmembers class * { 
-    @android.webkit.JavascriptInterface <methods>; 
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
 }
 -keepclassmembers class com.adcolony.sdk.ADCNative** {*;}
 # targetSdkVersionが24以下の設定にしている場合は、以下の記述が必要です。
