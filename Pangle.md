@@ -13,7 +13,7 @@ build.gradleに下記の内容を追加してください。
 
 ```
 dependencies {
-    implementation files('libs/pangle-sdk-2.9.0.3.aar')
+    implementation files('libs/pangle-sdk-3.1.0.1.aar')
 }
 ```
 

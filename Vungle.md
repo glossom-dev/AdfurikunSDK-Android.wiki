@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.vungle:vungle-android-sdk:6.4.11'
+    implementation 'com.github.vungle:vungle-android-sdk:6.7.1'
 }
 
 //com.google.android.gms:play-services-ads:x.y.zを設定しますと

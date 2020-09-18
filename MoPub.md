@@ -1,4 +1,4 @@
-## MoPub 
+## MoPub
 
 #### 利用可能な広告種類
 
@@ -24,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation ('com.mopub:mopub-sdk:5.12.0@aar') { // AndroidXで使う場合
+    implementation ('com.mopub:mopub-sdk:5.13.1@aar') { // AndroidXで使う場合
     implementation ('com.mopub:mopub-sdk:5.8.0@aar') {  // レガシーなSupport Libraryで使う場合
         transitive = true
         exclude module: 'libAvid-mopub'

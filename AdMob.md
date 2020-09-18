@@ -4,6 +4,7 @@
 
 - リワード広告
 - インタースティシャル広告
+- ネイティブ広告
 - レクタングル広告
 - バナー広告
 
@@ -26,7 +27,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.google.android.gms:play-services-ads:18.3.0'
+    implementation 'com.google.android.gms:play-services-ads:19.3.0'
 }
 ```
 

@@ -5,6 +5,7 @@
 - リワード広告
 - インタースティシャル広告
 - ネイティブ広告
+- バナー広告
 
 #### 配信条件に関して
 
@@ -25,7 +26,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.applovin:applovin-sdk:9.12.8'
+    implementation 'com.applovin:applovin-sdk:9.13.4'
 }
 ```
 

@@ -5,6 +5,8 @@
 - リワード広告
 - インタースティシャル広告
 - ネイティブ広告
+- レクタングル広告
+- バナー広告
 
 #### 導入手順
 
@@ -21,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.facebook.android:audience-network-sdk:5.8.0'
+    implementation 'com.facebook.android:audience-network-sdk:5.11.0'
 }
 ```
 
