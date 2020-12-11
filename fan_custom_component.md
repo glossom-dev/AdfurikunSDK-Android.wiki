@@ -1,5 +1,5 @@
 # FAN Custom Component連携について
-### 動画ネイティブ広告
+### ネイティブ広告
 広告が表示されるAdfurikunMovieNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
 
 #### Custom Component情報取得
