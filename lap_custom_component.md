@@ -1,16 +1,16 @@
 # LAP Custom Component連携について
-### 動画ネイティブ広告
-広告が表示されるAdfurikunMovieNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
+### ネイティブ広告
+広告が表示されるAdfurikunNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
 
 #### Custom Component情報取得
 
 次のパラメータで取得した広告情報からCustom Componentがサポートされているか否かを判断することが出来ます。
 
-**AdfurikunMovieNativeAdInfo.parts**
+**AdfurikunNativeAdInfo.parts**
 
 結果nullではないの場合、結果をObjectからFanPartsにキャストしますと、Custom Component情報になります。
 ```java
-// adInfoはコールバックonNativeAdLoadFinishで返すAdfurikunMovieNativeAdInfoのインスタンスです
+// adInfoはコールバックonNativeAdLoadFinishで返すAdfurikunNativeAdInfoのインスタンスです
 val result : Object = adInfo.parts
 if (result != null) {
     val components = result as FiveParts
@@ -23,7 +23,7 @@ if (result != null) {
 Custom Component情報から画面を構成するパーツを使ってCustomizeすることが出来ます。<br>
 <span style="color:red;">※アドフリくんのViewable Impressionを発生させるためにFivePartsの```setVimpTargetView```に広告ビューをセットアップする必要があります。</span>
 ```java
-    fun fiveRegisterView(context: Context, fiveParts: FiveParts?, nativeAd: AdfurikunMovieNativeAd?): View? {
+    fun fiveRegisterView(context: Context, fiveParts: FiveParts?, nativeAd: AdfurikunNativeAd?): View? {
         fiveParts?.let { parts ->
             (parts.detail as? FiveAdNative)?.let { fiveAdNative ->
                 val parent = LayoutInflater.from(context).inflate(R.layout.five_native_ad_template, null)

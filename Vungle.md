@@ -4,7 +4,6 @@
 
 - リワード広告
 - インタースティシャル広告
-- ネイティブ広告（FLEX）
 
 #### 導入手順
 
@@ -23,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.vungle:vungle-android-sdk:6.7.1'
+    implementation 'com.github.vungle:vungle-android-sdk:6.8.1'
 }
 
 //com.google.android.gms:play-services-ads:x.y.zを設定しますと
@@ -93,4 +92,4 @@ proguard-rules.proに以下の内容を追加します。
 
 ### 配信条件に関して
 
-- Vungleの動画広告は、現状 **Android 4.4** 以上の端末にのみ配信する設定になっております。こちらは動画リワード・動画インタースティシャル・動画ネイティブ(FLEX)に共通した仕様です。
+- Vungleの動画広告は、現状 **Android 4.4** 以上の端末にのみ配信する設定になっております。こちらは動画リワード・インタースティシャルに共通した仕様です。

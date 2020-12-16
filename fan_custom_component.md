@@ -1,16 +1,16 @@
 # FAN Custom Component連携について
-### 動画ネイティブ広告
-広告が表示されるAdfurikunMovieNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
+### ネイティブ広告
+広告が表示されるAdfurikunNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
 
 #### Custom Component情報取得
 
 次のパラメータで取得した広告情報からCustom Componentがサポートされているか否かを判断することが出来ます。
 
-**AdfurikunMovieNativeAdInfo.parts**
+**AdfurikunNativeAdInfo.parts**
 
 結果nullではないの場合、結果をObjectからFanPartsにキャストしますと、Custom Component情報になります。
 ```java
-// adInfoはコールバックonNativeAdLoadFinishで返すAdfurikunMovieNativeAdInfoのインスタンスです
+// adInfoはコールバックonNativeAdLoadFinishで返すAdfurikunNativeAdInfoのインスタンスです
 val result : Object = adInfo.parts
 if (result != null) {
     val components = result as FanParts
@@ -24,7 +24,7 @@ Custom Component情報から画面を構成するパーツを使ってCustomize�
 詳しくはFacebook Audience Networkの公式ドキュメントをご参照ください https://developers.facebook.com/docs/audience-network/android-native<br>
 <span style="color:red;">※アドフリくんのViewable Impressionを発生させるためにFanPartsの```setVimpTargetView```に広告ビューをセットアップする必要があります。</span>
 ```java
-    fun fanRegisterView(context: Context, fanParts: FanParts, adfNativeAd: AdfurikunMovieNativeAd): View {
+    fun fanRegisterView(context: Context, fanParts: FanParts, adfNativeAd: AdfurikunNativeAd): View {
         val parent = LayoutInflater.from(context).inflate(R.layout.fan_native_ad_template, null)
         val nativeAd = fanParts.detail as NativeAd
         // タイトル
