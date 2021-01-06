@@ -1,4 +1,4 @@
-# AdMob Custom Component連携について
+# AdMob(GAM) Custom Component連携について
 ### ネイティブ広告
 広告が表示されるAdfurikunNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
 
@@ -86,3 +86,26 @@ Custom Component情報から画面を構成するパーツを使ってCustomize�
 
 ```
 詳しい内容は、SDK Sample（KotlinSample）ProjectにあるNativeAdUtils.ktを参考してください。
+
+#### AdChoices配置設定について
+広告読み込みを開始する前にBundleの形でAdChoices配置情報を渡す必要があります。
+<span style="color:red;">※デフォルトでは右上に配置されます。</span>
+
+AdChoices配置値 | 説明
+:--- | :---
+NativeAdOptions.ADCHOICES_TOP_LEFT | 左上
+NativeAdOptions.ADCHOICES_TOP_RIGHT | 右上
+NativeAdOptions.ADCHOICES_BOTTOM_LEFT | 左下
+NativeAdOptions.ADCHOICES_BOTTOM_RIGHT | 右下
+
+```java
+val option = Bundle()
+option.putInt("adChoices_placement", AdChoices配置値)
+// アドネットワークキー設定について（AdMob：6019、GAM：6060)
+val adNetworkKey = Bundle()
+adNetworkKey.putBundle("6060", option)
+val parent = Bundle()
+parent.putBundle("adnetwork_parameter", adNetworkKey)
+val nativeAd = AdfurikunNativeAd(activity, "appId", width, height)
+nativeAd.addCustomEventExtras(parent)
+```
