@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.vungle:vungle-android-sdk:6.8.1'
+    implementation 'com.github.vungle:vungle-android-sdk:6.9.1'
 }
 
 //com.google.android.gms:play-services-ads:x.y.zを設定しますと
@@ -93,3 +93,6 @@ proguard-rules.proに以下の内容を追加します。
 ### 配信条件に関して
 
 - Vungleの動画広告は、現状 **Android 4.4** 以上の端末にのみ配信する設定になっております。こちらは動画リワード・インタースティシャルに共通した仕様です。
+
+### 複数枠対応
+- Vungleのバナー広告は、現在 VungleSDKの技術的問題で複数枠について対応しておりません。
