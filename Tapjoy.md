@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.tapjoy:tapjoy-android-sdk:12.7.1'
+    implementation 'com.tapjoy:tapjoy-android-sdk:12.8.0'
 }
 ```
 
@@ -53,6 +53,7 @@ proguard-rules.proに以下の内容を追加します。
 -keep class com.tapjoy.** { *; }
 -keep class com.moat.** { *; }
 -keepattributes JavascriptInterface
+-keepattributes *Annotation*
 -keep class * extends java.util.ListResourceBundle {
 protected Object[][] getContents();
 }
