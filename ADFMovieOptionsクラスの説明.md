@@ -46,6 +46,18 @@ fun setAdfurikunMovieSoundState(state: Boolean)
 
 ---
 
+```Kotlin
+var isAdNetworkTestMode: Boolean
+```
+パラメータ | 説明
+:--- | :---
+`ture` | テストモード
+`false` | 本番モード
+
+広告をテストモードで配信するかを設定します。アプリをリリースする時は`false`にして下さい。
+
+---
+
 # AdfurikunEventSender
 
 ```Kotlin
