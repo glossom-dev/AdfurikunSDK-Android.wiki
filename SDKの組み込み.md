@@ -5,7 +5,7 @@
 
 ### 0. 事前準備 ###
 
-- アプリのminSdkVersionを14(Android4.0)以上に設定、[詳しくは付録をご参考に](#appendix-C)
+- アプリのminSdkVersionを16(Android4.1)以上に設定、[詳しくは付録をご参考に](#appendix-C)
 - 事前にadfurikunSDK_Android_moviereward_x_y_z内のlibsフォルダーをアプリのroot/app直下に入れて下さい。
 
 ### **1. SDKの導入** <a id="setting-01"></a> ###
