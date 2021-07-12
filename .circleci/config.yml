@@ -33,7 +33,7 @@ jobs:
             git remote add wiki git@github.com:gree-glossom/gls-adfurikunsdk-android-manual.wiki.git
       - publish_to_wiki:
             wiki_name: wiki
-            fingerprint: "e4:62:7c:ec:83:89:d9:eb:55:3c:a1:7a:58:6f:99:47"
+            fingerprint: "0f:ab:26:78:cb:75:06:51:bc:94:49:17:9e:61:0b:7f"
 
   publish_public:
     machine:
@@ -47,7 +47,7 @@ jobs:
             git remote add public git@github.com:glossom-dev/AdfurikunSDK-Android.wiki.git
       - publish_to_wiki:
             wiki_name: public
-            fingerprint: "6a:b1:43:87:84:96:4c:8f:36:61:a1:de:c9:91:a6:37"
+            fingerprint: "66:cd:dc:b5:37:18:b6:3c:12:87:08:2d:eb:21:ff:6a"
 
 workflows:
   publish_to_local:
