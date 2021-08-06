@@ -1,75 +1,36 @@
 # KPI集計について
 
-動画Rewardに対して、アプリケーションのアクションをEventとして送信して、KPI分析のデータとして活用することができます。下記の機能についての詳細内容はお問い合わせください。
+アドフリくんでは、アプリケーションのアクションをEventとして送信して、KPI分析のデータとして活用することができます。下記の機能についての詳細内容はお問い合わせください。
 
 ## Method説明
 ```Kotlin
-fun showAdPlayButton()
+AdfurikunEventSender object
+
+fun sendApplicationLog(log: ApplicationLog, appId: String)
 ```
 
-広告を再生するとき、ユーザの方でボタンなどをタッチにより再生開始になる場合、そのUI Componentが画面に表示された情報を送信します。
+ADFEventSenderオブジェクトのMethodとして**sendApplicationLog**という関数があります。enum typeのApplicationLog Typeで定義されているアプリケーションのアクションをパラメータとして呼び出すとアドフリくんSDKはKPI分析用のEventを送信します。
 
-ボタンが画面領域で表示されたとき呼び出してください。例えば、ButtonがScrollViewに配置されている場合、スクロールして実際に画面に表示されるタイミングで呼び出してください。
+ApplicationLogについては下記のテーブルをご参考ください。
 
----
-```Kotlin
-fun clickAdPlayButton()
-```
+### アプリケーションアクションの定義について
 
-ユーザがボタンなどをタッチして広告再生開始になったときの情報を送信します。
+|ApplicationLog|説明|
+| :--: | :-- |
+|SHOW_CM_POPUP|広告を再生するボタンが表示された時|
+|CLICK_CM_POPUP|ユーザが再生ボタンをタッチした時|
+|NOT_READY_ALERT|広告の準備が間に合わなくて、アプリケーションの方でユーザに広告の準備ができなかったことをポップアップで表示した時|
+|REWARD_COMPLETED|広告再生完了後、アプリケーションで報酬付与を成功した時|
+|REWARD_ERROR|広告再生完了後、アプリケーションで報酬付与を失敗した時|
+|PAGE_BEFORE_SHOW_CM |広告視聴するポップアップが表示される1つ前の画面（Activity）が表示された時|
+|PAGE_ON_SHOW_CM|アプリ側で広告設置しているページが表示された時|
 
-ユーザがボタンをタッチしてAdfurikunMovieReward.play()関数を呼び出す前に当関数を呼び出してください。
-
----
-```Kotlin
-fun rewardCompleted(result: Boolean)
-```
-
-パラメータ | 説明
-:--- | :---
-`result` | Reward処理に成功したかどうか
-
-広告再生後、成果報酬としてReward処理がアプリケーションで完了した場合、この関数を呼び出すことでアドフリくんのイベントとして送信することができます。
-
-イベント送信に成功した場合trueを返します。
-
-ユーザへの報酬付与が完了されるタイミングで呼び出すことで、例えば、サーバへのRequestにより報酬が付与される場合には成功Responseをもらったタイミングで呼ばだしてください。
-
-
----
-```Kotlin
-fun notReadyAlert()
-```
-
-アプリケーションが広告を再生しようとする際、広告の準備が間に合わなかった時にアドフリくんのイベントとして送信することができます。
-
-イベント送信に成功した場合trueを返します。
 
 ## Sample Code
 
 ```Kotlin
-    var movieReward: AdfurikunMovieReward? = null
-
-    fun loadTouched() {
-        movieReward?.load()
-    }
-
-    fun playTouched() {        
-        if (movieReward?.isPrepared() == false) {
-            movieReward?.notReadyAlert()
-            return
-        }
-        
-        movieReward?.clickAdPlayButton()
-        movieReward?.play()
-    }
-
-    fun setAppId(appId: String, activity: Activity) {
-        movieReward = AdfurikunMovieReward(appId, activity)
-        movieReward?.showAdPlayButton()
-    }
-    
-    func onAdClose() {
-        movieReward?.rewardCompleted(true)
-    }
+AdfurikunEventSender.sendApplicationLog(
+        AdfurikunEventSender.ApplicationLog.SHOW_CM_POPUP,
+        appId
+)
 ```

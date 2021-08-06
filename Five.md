@@ -13,7 +13,7 @@ build.gradleに下記の内容を追加してください。
 
 ```
 dependencies {
-    implementation files('libs/fivead-20210330.jar')
+    implementation files('libs/fivead-20210514.jar')
 }
 ```
 

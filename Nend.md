@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'net.nend.android:nend-sdk:7.0.3'
+    implementation 'net.nend.android:nend-sdk:7.1.0'
 }
 ```
 
