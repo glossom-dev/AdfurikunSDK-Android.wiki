@@ -25,17 +25,20 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 ④ カスタムイベントの「ラベル」と「eCPM」を設定します。
 ![AdMob](images/admob/AdMobMediation3.png)
 
-⑤ 広告ユニットのマッピングから「Class name」と「Parameter」を設定します。
-![AdMob](images/admob/AdMobMediation4.png)
+⑤ 以下の「広告種類によるClass nameとParameter」を参考に、広告ユニットのマッピングから「Class name」と「Parameter」を設定します。
 ### 広告種類によるClass nameとParameter
+
+* Class nameは[iOS](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMobメディエーション実装方法#広告種類によるclass-nameとparameter)と異なるのでご注意下さい。
 
 |広告種類|Class name|Parameter|
 | :-: | :-: | :-: |
-|動画リワード|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobReward|アドフリくんの広告ID|
-|インタースティシャル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobInterstitial|アドフリくんの広告ID|
-|ネイティブ|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobNativeAd|アドフリくんの広告ID|
-|レクタングル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobRectangle|アドフリくんの広告ID|
-|モバイルバナー|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobBanner|アドフリくんの広告ID|
+|動画リワード|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobReward|アドフリくんの広告枠ID|
+|インタースティシャル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobInterstitial|アドフリくんの広告枠ID|
+|ネイティブ|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobNativeAd|アドフリくんの広告枠ID|
+|レクタングル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobRectangle|アドフリくんの広告枠ID|
+|モバイルバナー|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobBanner|アドフリくんの広告枠ID|
+
+![AdMob](images/admob/AdMobMediation4.png)
 
 ## 各広告の実装例
 
