@@ -1,5 +1,86 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.11.0
+
+### AppLovin
+
+#### 10.3.2
+* Add support for fixing edge case where endcards turn black after clicking.
+* Minor bug fixes and stability improvements.
+
+#### 10.3.3
+* Add MaxAd#getNetworkPlacement() API.
+* Minor bug fixes and stability improvements.
+
+### AdColony
+
+#### 4.6.4
+* Improved JSON synchronization to fix edge case ConcurrentModificationException.
+
+#### 4.6.3
+* Altered user agent retrieval logic to avoid issues with WebView reported during initialization.
+
+#### 4.6.2
+* Fixed NullPointerException exposed in 4.6.0.
+
+#### 4.6.1
+* Fix NullPointerException and NoClassDefFoundError exposed by 4.6.0 on devices below API 19.
+
+#### 4.6.0
+* Note: Potentially requires Gradle Plugin version updates. See this blog post for more information.
+* Internal communication adjustments to improve CPU usage and battery life
+* Threading optimization to minimize number of concurrent threads and memory usage
+* Additional ad request safety to avoid potential timeouts
+* Fixed issue where interstitial ad show attempts would fail without feedback when a network filter mismatch occurred
+* Added support for app install demand from additional stores
+* Fixed edge case ANR on Unity
+* Fixed edge case ConcurrentModificationException
+* Optimized data returned via collectSignals()
+* Various other bug fixes and performance improvements
+
+### Pangle
+
+#### 3.9.0.5
+* その他のバグが修正されました
+
+#### 3.9.0.3
+* テンプレート広告のレンダリングタイムアウトロジック改善
+* Nativeビデオの手動再生機能の追加
+* テンプレートバナーのクローズ仕様の改善
+* バナーのプレイアブル機能の追加
+* インフィードシーン内のバナー回収ロジックの修正
+* 一つのActivity内にバナーとインタースティシャルを同時に表示する時のクラッシュ問題の修正
+* エンドーカード上のクリック無効問題の修正
+
+#### 3.8.1.1
+* 報酬広告とインタースティシャル広告でダイナミックネイティブレンダリングをサポートする
+* 入札初期プロセスでチェックを追加
+* 更新再生可能モジュール
+* debugモードでは、広告要求と広告から返された情報を出力します、インターフェイスの追加 Builder.debugLog(int debugLog) and setDebugLog(int debugLog)
+* SDKフルスクリーン、インセンティブシーンでのビデオスケール表示調整
+* SDK の初期化時に警告を修正
+* 偶々問題が解決する
+
+### Facebook
+
+#### 6.6.0
+* Bug fixes
+* Fixed: incorrect width on native carousel ads
+
+#### 6.7.0
+* Performance improvements
+
+### AdMob
+
+#### 20.3.0
+* Deprecated the AdRequest.Builder.addNetworkExtras() method. Use AdRequest.Builder.addNetworkExtrasBundle() instead.
+* Native ads: AdLoader.Builder.forCustomFormatAd() now accepts a nullable OnCustomClickListener.
+* Mediation adapters: Fixed nullability annotation for the mediationExtras parameter in all mediation adapter load calls.
+
+#### 20.4.0
+* Added the onAdClicked() callback to FullScreenContentCallback.
+* Enabled the onAdClicked() callback in the AdListener class for native ad format.
+
 ## Adfurikun 3.10.1
 
 ### AppLovin
