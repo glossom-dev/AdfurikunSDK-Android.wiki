@@ -26,7 +26,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.adcolony:sdk:4.5.0'
+    implementation 'com.adcolony:sdk:4.6.4'
     implementation 'com.google.android.gms:play-services-ads:18.3.0'
     implementation 'com.android.support:support-annotations:28.0.0'
 }
