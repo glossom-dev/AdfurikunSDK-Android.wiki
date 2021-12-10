@@ -1,5 +1,94 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.12.0
+
+### AppLovin
+
+#### 10.3.5
+* Increase stability of users being granted AppLovin rewards.
+* Increase stability of test mode.
+* Other bug fixes and stability improvements.
+
+#### 10.3.4
+* Un-deprecate AppLovin MREC API.
+* Memory leak fixes.
+
+### AdColony
+
+#### 4.6.5
+* AD_ID permission support for Android 12.
+* Various internal, edge case bugfixes that have not been publicly reported by publishers.
+
+### Maio
+
+#### 1.1.16
+* zip パス トラバーサルエラー修正
+
+### Five
+
+#### 20211029
+* FIVE Android SDK の大幅なアップデートを行いました。 今回のアップデートはAPI変更を含んでおり、コードの修正が必要となります。 詳細は下記マイグレーションガイドをご覧ください。 https://cdn.fivecdm.com/release-sdk/document/MigrationGuide-20211029-FIVE-Android-SDK-Major-Update.html
+* 2021年のGoogle Play開発者サービスの更新に対応するため、Five Android SDKはライブラリマニフェストで、AD_ID取得権限の宣言を行うようになりました。詳細は以下のリンク及びマイグレーションガイドを参照ください。 https://support.google.com/googleplay/android-developer/answer/6048248
+* 対象 API レベル30に対応しました。
+* (Maven を使わずに Five Android SDK をインポートしている方向け) jar ファイル公開から aar ファイル公開へ移行しました。 今までの Five Android SDK は jar ファイルの形式で配布していましたが、このバージョンから aar ファイルの形式で配布するよう変更しました。 build.gradle の書き換え等をお願いします。
+
+### Nend
+
+#### 8.0.1
+* 依存性について、軽微な修正
+
+#### 8.0.0
+* 内部処理を Android 12 向けに最適化
+* 動画ネイティブ広告にて、全画面で動画の再生終了後にクリックによってLPへ画面遷移した際、描画が残る
+
+### Facebook
+
+#### 6.7.0
+* Added a new method NativeAdsManager.nextNativeAd() to allow specifying a listener for Native Ads.
+* Performance improvements
+
+### Pangle
+
+#### 4.1.1.4
+* その他のバグが修正されました
+
+#### 4.1.1.2
+* 4.1.1.0から、必ずAndroidManifest.xml内にあるTTMultiProviderの設定を削除してください。そうしないとビルド失敗する恐れがあります。
+* 詳しい情報は、Help Center->Android->Integrate Pangle SDK for Android->Update your AndroidManifest.xmlをご参考ください。
+* その他のバグが修正されました
+
+#### 4.1.1.1
+* 4.1.1.0から、必ずAndroidManifest.xml内にあるTTMultiProviderの設定を削除してください。そうしないとビルド失敗する恐れがあります。
+* 詳しい情報は、Help Center->Android->Integrate Pangle SDK for Android->Update your AndroidManifest.xmlをご参考ください。
+* Android App Bundle の機能モジュールモジュールをサポートするためにTTAdConfigに`setPackageName`を追加
+* QUERY_ALL_PACKAGESのロジックを削除
+* manifest内のproviderを不要に
+* マルチプロセッサ時に動画再生されない問題の修正
+* IV広告のスキップボタン無効問題の修正
+* IV＆RV動画のローディング時間の短縮
+* SDKのコンプライアンス強化
+* 動画コンポーネントの改善
+* その他のバグが修正されました
+
+#### 4.0.1.4
+* 広告レンダリング時のNullPointerException問題の修正
+* IV広告のスキップボタン無効問題の修正
+
+#### 4.0.1.3
+* マルチプロセスの場合にBanner dislikeの閉じるボタンの不具合を修正
+* その他のバグが修正されました
+
+#### 4.0.1.1
+* webview nativeのクラッシュ問題修正
+* QUERY_ALL_PACKAGES取得ロジックの削除
+* 他の既知クラッシュ問題の修正
+
+### AdMob
+
+#### 20.5.0
+* Added support for Android 12 devices for apps targeting API 31.
+* Added support for app set ID for use cases such as reporting and fraud prevention.
+
 ## Adfurikun 3.11.0
 
 ### AppLovin

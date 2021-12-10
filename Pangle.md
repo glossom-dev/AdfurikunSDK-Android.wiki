@@ -14,7 +14,7 @@ build.gradleに下記の内容を追加してください。
 
 ```
 dependencies {
-    implementation files('libs/pangle-sdk-3.9.0.5.aar')
+    implementation files('libs/pangle-sdk-4.1.1.4.aar')
 }
 ```
 
@@ -25,8 +25,7 @@ dependencies {
 ■ uses-permission
 
 ```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+AAR内で定義されていますので、実行時にマージされて有効になります。
 ```
 
 ■ activity

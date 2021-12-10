@@ -22,11 +22,11 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.adcolony:sdk:4.6.4'
+    implementation 'com.adcolony:sdk:4.6.5'
     implementation 'com.android.support:support-annotations:28.0.0'
 }
 ```

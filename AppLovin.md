@@ -21,11 +21,11 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.applovin:applovin-sdk:10.3.3'
+    implementation 'com.applovin:applovin-sdk:10.3.5'
 }
 ```
 

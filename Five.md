@@ -11,9 +11,13 @@
 
 build.gradleに下記の内容を追加してください。
 
-```
+```groovy
+repositories {
+    mavenCentral()
+}
+
 dependencies {
-    implementation files('libs/fivead-20210514.jar')
+    implementation 'com.linecorp.adsnetwork:fivead:2.4.20211029@aar'
 }
 ```
 
@@ -24,11 +28,8 @@ dependencies {
 ■ uses-permission
 
 ```xml
-<uses-permission android:name="android.permission.INTERNET"/>
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+AAR内で定義されていますので、実行時にマージされて有効になります。
 ```
-
-- <span style="color:red;">uses-permission 内の他のSDKにて記述済の設定は省略して下さい。</span>
 
 ■ activity
 
