@@ -28,8 +28,18 @@ repositories {
 
 dependencies {
     implementation 'com.google.android.gms:play-services-ads:20.5.0'
+    // Android OS 12対象アプリに追加する必要があります。
+    constraints {
+        implementation('androidx.work:work-runtime:2.7.0') {
+            because '''androidx.work:work-runtime:2.1.0 pulled from play-services-ads
+                   has a bug using PendingIntent without FLAG_IMMUTABLE or
+                   FLAG_MUTABLE and will fail in apps targeting S+.'''
+        }
+    }
 }
 ```
+
+<span style="color:red;">20.5.0以上の場合、「com.android.tools.build:gradle」のバージョンを4.0.0に設定する必要があります。</span><br>
 
 ##### ② AndroidManifest.xmlに記述を追加 <a id="setting-permission"></a>
 
