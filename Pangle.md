@@ -34,6 +34,15 @@ AAR内で定義されていますので、実行時にマージされて有効�
 AAR内で定義されていますので、実行時にマージされて有効になります。
 ```
 
+■ provider
+```
+// 4.1.1.0より低いバージョンの場合、追加する必要があります。
+<provider
+    android:name="com.bytedance.sdk.openadsdk.multipro.TTMultiProvider"
+    android:authorities="${applicationId}.TTMultiProvider"
+    android:exported="false" />
+```
+
 ##### ③ ProGuardの設定
 
 proguard-rules.proに以下の内容を追加します。
