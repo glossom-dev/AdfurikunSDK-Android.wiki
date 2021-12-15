@@ -18,7 +18,7 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    jcenter()
+    maven { url "https://sdk.tapjoy.com/" }
 }
 
 dependencies {

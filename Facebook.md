@@ -19,11 +19,11 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.facebook.android:audience-network-sdk:6.7.0'
+    implementation 'com.facebook.android:audience-network-sdk:6.8.0'
 }
 ```
 
