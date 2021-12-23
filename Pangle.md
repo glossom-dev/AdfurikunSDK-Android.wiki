@@ -48,5 +48,6 @@ AAR内で定義されていますので、実行時にマージされて有効�
 proguard-rules.proに以下の内容を追加します。
 
 ```
--keep public class com.bytedance.sdk.openadsdk.*{ public *; }
+-keep class com.bytedance.sdk.** { *; }
+-keep class com.pgl.sys.ces.* {*;}
 ```

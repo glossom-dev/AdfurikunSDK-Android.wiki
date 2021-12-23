@@ -46,5 +46,5 @@ AAR内で定義されていますので、実行時にマージされて有効�
 ##### ③ ProGuardの設定
 
 ```
--keep class com.facebook.ads.** { *; }
+AARに含まれています。
 ```
