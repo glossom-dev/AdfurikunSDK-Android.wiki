@@ -58,36 +58,9 @@ AAR内で定義されていますので、実行時にマージされて有効�
 ```
 
 ③ **ProGuardの設定**<br>
-proguard-rules.proに以下の内容を追加します。
 
 ```pro
-# Vungle
--keep class com.vungle.warren.** { *; }
--dontwarn com.vungle.warren.error.VungleError$ErrorCode
-
-# Moat SDK
--keep class com.moat.** { *; }
--dontwarn com.moat.**
-
-# Okio
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-
-# Retrofit
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
-
-# Gson
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn sun.misc.**
--keep class com.google.gson.examples.android.model.** { *; }
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
-
-# Google Android Advertising ID
--keep class com.google.android.gms.internal.** { *; }
--dontwarn com.google.android.gms.ads.identifier.**
+AARに含まれています。
 ```
 
 ### 配信条件に関して
