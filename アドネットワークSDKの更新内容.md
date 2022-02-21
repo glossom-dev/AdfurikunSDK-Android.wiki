@@ -1,5 +1,161 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.13.0
+
+### AppLovin
+
+#### 11.1.2
+- Hotfix for native ads crash for ByteDance, Facebook, and Mintergal adapters.
+
+#### 11.1.1
+##### Changes
+ - Various ANR fixes.
+ - Add `setZipCode()` API for Direct Sold targeting.
+ - Add placements support for lock screen ads.
+ - Add support for `MaxAdView` taking in a String resource for Ad Unit when inflating from XML
+ - Add `destroy()` API for `MaxNativeAdLoader`.
+ - Add convenience API `parameters.getCustomParameters()` for custom SDK adapters to retrieve custom parameters set in the UI.
+ 
+##### Fixes
+ - Fix edge case of AppLovin fullscreen ads displaying in incorrect orientation for some tablets.
+ - Fix edge case of navigation bar overlaying the close button for AppLovin fullscreen ads.
+ - Fix `MaxAdView` not being able to inflate outside of an Activity context.
+ - Fix `com.applovin.impl.sdk.m.ao` NPE on SDK initialization.
+ - Fix native ads `ConcurrentModificationException introduced in v11.1.0.
+ - Fix various memory leaks related to `MaxAdView` and `MaxNativeAdLoader`.
+ - Fix `Utils.showAlert(...)` `BadTokenException` crash for some devices in test mode but not being initialized in test mode.
+ - Fix null `reward` being returned if test mode is on and ad display failure occurs.
+ 
+#### 11.1.0
+##### Features
+  - Allow `MaxAdView` and `MaxNativeAdLoader` APIs to accept a non-Activity context.
+  - Add APIs for native ad privacy icons.
+  - Add APIs for returning Ad Unit waterfall name and Ad Unit experiment name. Code snippet examples can be found in our docs [here](https://dash.applovin.com/documentation/mediation/android/getting-started/advanced-settings#waterfall-information-api).
+  - Add API to preload the [built-in GDPR consent flow](https://dash.applovin.com/documentation/mediation/android/getting-started/privacy#built-in-consent-flow) via `AppLovinUserService#preloadConsentDialog()`.
+  
+##### Bug Fixes
+  - Fix `ConcurrentModificationException` crash related to native ads.
+  - Fix NPE in `MaxNativeAd#recycle()`.
+  - Fix NPE when calling `removeAllViews()` in container interstitials.
+  - Fix `java.lang.NoClassDefFoundError: Failed resolution of: Lcom/applovin/sdk/R$drawable` related to JAR integrations and Creative Debugger.
+  
+##### Mediation Debugger
+  - Add support for native ad LIVE ads.
+  - Check for network security config file / cleartext traffic in older devices.
+  - Fix “invalid version string” in error logs.
+  
+#### 11.0.0
+##### Major Features
+ - Native ads for MAX and AppLovin Exchange, as well as various adapters. Mediation Debugger has support for testing native test ads, but not native ads from live waterfall yet.
+ - VAST 4.0/4.2 support.
+ - Added the OMID SDK directly into our SDK for viewability measurement.
+ - Add support for FireOS - full e2e support to come later in Q1.
+ - Amazon Publisher Services integration support for external publishers.
+ - JS Tag Ads via MAX.
+ - Direct Sold ads and "Deep Link+".
+ - TCFv2 for pubs using standard consent frameworks - SDK will retrieve `IABTCF_gdprApplies` and `IABTCF_TCString` and remove flagged mediated networks from the waterfall and flagged DSPs from bidding.
+ - 1P data passing - APIs to pass in YoB, gender, maximum ad content rating, email (hashed), phone number (hashed), keywords list, interest lists.
+ - Location collection - If the permission is already granted by the app, the SDK will pass up the lat/long. This is disable-able via an API
+ - Ad closeability improvements.
+ - Support for compiling the now-open source'd adapters. (iOS only, Android is compilable already)
+ - Lock Screen Ads - Android pubs can now display MAX interstitial ads in the lock screen by passing in a `ViewGroup`. So far, only AppLovin adapter has e2e support - the other adapters will require custom work by the publisher.
+ 
+##### Minor Features
+ - Add RevenuePrecision API to associate ad revenue with the precision.
+ - Update Google Play Services ads-identifier dependency from 17.0.0 to 17.1.0.
+ - Add support for pubs to pass “custom data” to be replaced in ILRD postbacks via the URL’s {CUSTOM_DATA} macro.
+ Add support for passing in “local extra parameters” from the integration to the adapters. This is a very useful API for publishers who want to add extra functionality into the now open source’d adapters. This is used for Amazon integrations as well.
+ 
+##### Bug Fixes
+ - Fix Mediation Debugger popping up incorrect alert for missing `AD_ID` permission on Android emulators.
+ - Fix `onPreDraw()` crash.
+ - Fix `-5200` fullscreen ads display error edge case due to specific ProGuard rules.
+ 
+ ### UnityAds
+
+#### 4.0.0
+##### Feature
+- Cleanup public API
+- Update example project to use the latest API
+
+##### Bugfix
+- Prevent crash that would occur if Unity Ads is initialized with an empty activity
+
+### Tapjoy
+
+#### 12.9.0
+- play-services-ads のバージョン依存を 17.1.0 (サポート可能な最小バージョンは 15.0.0)にアップデートしました。 バージョン 17.1.0 は AD_ID パーミッションを含みますが、Google Play ファミリー向けプログラム に含まれるアプリはこれを削除する必要があります。
+- API 31 および AndroidX にてビルドされています。
+
+### Vungle
+
+#### 6.10.4
+- Updated SDK to be fully compliant with Google Privacy Policies.
+- COPPA API is now generally available.
+- Stability Improvements.
+
+#### 6.10.3
+- Added support for Google’s Android 12.
+- SDK now supports Android Target API 31.
+- Added the framework for COPPA API, which can be used as an additional tool to assist publishers with obligations under COPPA. This API is in Beta release, and behavior might change in future versions of SDK.
+
+#### 6.10.2
+- Fixed low occurring ConcurrentModificationException crash
+
+#### 6.10.1
+- Moved to mavenCentral repository
+- SDK artifacts for gradle integration now distributed through mavenCentral, using the same maven artifactID
+- Increased minimum supported API level to 21
+- Addition of creativeId event to PlayAdCallback
+- Stability improvements
+
+### Five
+
+#### 20220216
+- SDK内部の実装を一部改善しました。 media user attributeを非推奨化しました。
+
+### Nend
+
+#### 8.1.0
+- 依存性について軽微な修正
+- 動画ネイティブ広告のフルスクリーン表示時の軽微な修正
+- 動画広告の読み込み時について軽微な修正とパフォーマンスの改善
+
+### Pangle
+
+#### 4.2.5.2
+- wack_lock権限を削除、バッテリー使用量を改善
+- RVとIV広告のメモリリーク問題を修正
+
+#### 4.2.5.1
+- その他のバグが修正されました
+- nativevideo.d.dに原因するvideo.api.renderview.c.a()ヌルポインター問題を修正
+- 動画プレーヤー作成に原因するANR問題を修正
+- メモリリーク問題の改善
+- banner dislikeのクリックコールバックを削除
+- 広告ロード時のUI改善
+
+#### 4.1.1.9
+- x86_64プラットフォームをサポート
+- その他のバグが修正されました
+
+#### 4.1.1.8
+- その他のバグが修正されました
+- nativevideo.d.dに原因するvideo.api.renderview.c.a()ヌルポインター問題を修正
+- 動画プレーヤー作成に原因するANR問題を修正
+
+#### 4.1.1.7
+- その他のバグが修正されました
+
+#### 4.1.1.6
+- ANR問題の改善
+- メモリリーク問題の改善
+- banner dislikeのクリックコールバックを削除
+- その他のバグが修正されました
+
+#### 4.1.1.5
+- その他のバグが修正されました
+
 ## Adfurikun 3.12.0
 
 ### AppLovin

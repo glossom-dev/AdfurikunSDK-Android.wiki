@@ -64,7 +64,6 @@ proguard-rules.proに以下の内容を追加します。
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
--keepclassmembers class com.adcolony.sdk.ADCNative** {*;}
 # targetSdkVersionが24以下の設定にしている場合は、以下の記述が必要です。
 -dontwarn android.app.Activity
 ```
