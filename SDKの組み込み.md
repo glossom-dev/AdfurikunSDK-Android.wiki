@@ -12,14 +12,14 @@
 
 root/app/build.gradleを設定する
 
-① AAR方式 (**推奨**)
+#### AAR方式で導入する場合 (**推奨**)
 
     //設定箇所root/app/build.gradle
     dependencies {
         implementation files('libs/adfurikunsdk.aar')
     }
 
-② Maven方式
+#### Maven方式で導入する場合
 
 *x.y.zは実際のバージョンへ書き替えてください*
 
@@ -48,29 +48,19 @@ JARを使いたい方は：[付録Aをご参考に](#appendix-A)
     //設定箇所root/app/build.gradle
     apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
 
-- 既にMaven方式で公開しているAdNetworkは*-maven.gradleに記述しています。
 - Maven以外の導入方法はアドフリくん側サポート致しません、各AdNetwork公式ドキュメントをご参照ください
 - 上記のgradleファイルの内容をコピーし、applyしなく直接build.gradleにペーストしても問題ありません。
 - 使わないAdNetworkは各gradleファイルからコメントアウトをお願いします。
 
-### **3. Support Libraryの導入** <a id="setting-03"></a> ###
-
-① AndroidXを使う場合 (**推奨**)
+### **3. AndroidX Support Libraryの導入** <a id="setting-03"></a> ###
 
     //設定箇所root/app/build.gradle
     apply from: 'libs/adfurikunsdk-support-androidx.gradle'
 
-② レガシーを使う場合
-
-    //設定箇所root/app/build.gradle
-    apply from: 'libs/adfurikunsdk-support-legacy.gradle'
-
-③ Dependency Treeを出力するコマンド
+#### Dependency Treeを出力するコマンド
 
     ./gradlew app:dependencies
 
-- AndroidXは次世代のサポートライブラリーです:https://developer.android.com/jetpack/androidx/
-compileSdkVersionを28以上に設定する場合、AndroidXへの移行を勧めします。
 
 - AdfurikunSDKはKotlin言語を使っている為、kotlin-stdlibに依存します、アプリのkotlin-stdlibバージョンは、gradleファイルに記載しているバージョンと同じかそれ以上にする必要があります。アプリ側はJava言語を使ってる場合はそのままのkotlin-stdlibバージョンで問題ありません。
 
@@ -108,25 +98,25 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 
 SDK導入後、テストモードにてSDKが正常に導入されているかを、下記手順にてチェックすることができます
 
-① AndroidManifest.xmlのテストモード設定をtrueにします
+1, AndroidManifest.xmlのテストモード設定をtrueにします
 
     <!-- アドフリくんデバッグログ -->
     <meta-data
         android:name="adfurikun_test"
         android:value="true" />
 
-② SDKを初期化する（詳しくは”実装方法”をご参考に）
+2, SDKを初期化する（詳しくは”実装方法”をご参考に）
 
     AdfurikunSdk.init()
     //或いは
     mReward = new AdfurikunMovieReward()
 
-③ アプリを実行してログを確認します
+3, アプリを実行してログを確認します
 
     ******** AdfurikunAdNetworkChecker start ********
     ******** AdfurikunAdNetworkChecker finish ********
 
-④ アプリで使用するAdNetworkの「Result」の個所の「Adapter」、「Activity」、「MetaData」、「Permission」
+4,  アプリで使用するAdNetworkの「Result」の個所の「Adapter」、「Activity」、「MetaData」、「Permission」
 が全てOKになっていることをご確認ください。
 
     *** Result ***
