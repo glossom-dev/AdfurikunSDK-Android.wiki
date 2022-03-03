@@ -197,12 +197,6 @@
 * 内部処理を Android 12 向けに最適化
 * 動画ネイティブ広告にて、全画面で動画の再生終了後にクリックによってLPへ画面遷移した際、描画が残る
 
-### Facebook
-
-#### 6.7.0
-* Added a new method NativeAdsManager.nextNativeAd() to allow specifying a listener for Native Ads.
-* Performance improvements
-
 ### Pangle
 
 #### 4.1.1.4
