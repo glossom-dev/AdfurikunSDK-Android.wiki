@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.pangle.global:ads-sdk:4.2.5.2'
+    implementation 'com.pangle.global:ads-sdk:4.2.5.3'
 }
 ```
 

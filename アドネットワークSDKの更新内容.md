@@ -71,7 +71,14 @@
  - Fix `onPreDraw()` crash.
  - Fix `-5200` fullscreen ads display error edge case due to specific ProGuard rules.
  
- ### UnityAds
+### UnityAds
+
+#### 4.0.1
+##### Changes
+- Remove the retrieval and use of Android ID
+##### Bugfix
+- Remove deprecated ARCore integration
+- Fixed potential NPE when using Unity Acquire Optimization feature
 
 #### 4.0.0
 ##### Feature
@@ -82,6 +89,11 @@
 - Prevent crash that would occur if Unity Ads is initialized with an empty activity
 
 ### Tapjoy
+
+#### 12.9.1
+- Android 12 以降では、SDK は FLAG_IMMUTABLE を PendingIntent に使用します。これにより Android 12 端末でのプッシュ通知によるクラッシュの可能性、および Play Store 登録時の警告を回避します。
+- play-services-ads への依存を 18.0.0 にアップデートしました。
+- play-services-ads への厳密なバージョン要求を削除しました。
 
 #### 12.9.0
 - play-services-ads のバージョン依存を 17.1.0 (サポート可能な最小バージョンは 15.0.0)にアップデートしました。 バージョン 17.1.0 は AD_ID パーミッションを含みますが、Google Play ファミリー向けプログラム に含まれるアプリはこれを削除する必要があります。
@@ -122,6 +134,9 @@
 - 動画広告の読み込み時について軽微な修正とパフォーマンスの改善
 
 ### Pangle
+
+#### 4.2.5.3
+- RVとIVがローディング画面の異常表示を修正
 
 #### 4.2.5.2
 - wack_lock権限を削除、バッテリー使用量を改善
