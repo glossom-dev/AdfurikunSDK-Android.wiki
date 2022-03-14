@@ -19,11 +19,11 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    maven { url "http://fan-adn.github.io/nendSDK-Android-lib/library" }
+    maven { url "https://fan-adn.github.io/nendSDK-Android-lib/library" }
 }
 
 dependencies {
-    implementation 'net.nend.android:nend-sdk:8.0.1'
+    implementation 'net.nend.android:nend-sdk:8.1.0'
 }
 ```
 

@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.tapjoy:tapjoy-android-sdk:12.8.1'
+    implementation 'com.tapjoy:tapjoy-android-sdk:12.9.1'
 }
 ```
 
@@ -38,6 +38,15 @@ AAR内で定義されていますので、実行時にマージされて有効�
 
 - <span style="color:red;">2.11.1より前のバージョンのマニュアルに記載してある"WRITE_EXTERNAL_STORAGE"は不要のため、必須パーミッションから削除しました</span>
 - <span style="color:red;">uses-permission 内の他のSDKにて記述済の設定は省略して下さい。</span>
+
+■ uses-permission(optional)<br>
+Tapjoy 12.9.0 は play-services-ads v17.1.0 を含みます。 このバージョンの play-services-ads は AD_ID パーミッションを含みますが、このパーミッションは Google Play ファミリー向けプログラム に加入している場合には削除しなければなりません。
+
+マニフェストに以下の記述を追加すれば、このパーミッションを排除できます。
+
+```xml
+<uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+```
 
 ■ activity
 

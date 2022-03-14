@@ -12,9 +12,15 @@
 
 build.gradleに下記の内容を追加してください。
 
-```
+■ build.gradle
+
+```groovy
+repositories {
+    maven {url 'https://artifact.bytedance.com/repository/pangle' }
+}
+
 dependencies {
-    implementation files('libs/pangle-sdk-4.1.1.4.aar')
+    implementation 'com.pangle.global:ads-sdk:4.2.5.3'
 }
 ```
 
