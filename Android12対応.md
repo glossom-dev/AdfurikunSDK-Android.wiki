@@ -1,4 +1,4 @@
-gradleの以下記載のバージョンが20.4.0未満の場合は、
+gradleの以下記載のバージョンが20.4.0未満の場合(アドフリくんSDK3.11.0未満)は、
 ```
 implementation 'com.google.android.gms:play-services-ads:
 ```
