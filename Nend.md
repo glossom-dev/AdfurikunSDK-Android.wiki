@@ -45,3 +45,7 @@ proguard-rules.proに以下の内容を追加します。
 - <span style="color:red;">Nendをご利用される場合、Nend SDKのminSdkVersionが14のため、OS4.0.0未満の端末ではアプリをご利用できなくなりますので、ご確認ください。</span>
 - <span style="color:red;">targetSdkVersionを 27 以上で設定されている場合で、Nend SDK 4.0.1 以下を使用している場合に、Android 0S 8でクラッシュする問題があります。</span>
 - <span style="color:red;">targetSdkVersionを 27 以上で設定されている場合は、Nend SDK 4.0.3 以上をご使用ください。</span>
+
+#### 広告取得失敗する場合
+
+Nendは１ヶ月間広告表示されない場合は、枠が自動的に停止になる仕様です。広告取得失敗する場合はお問い合わせ下さい。
