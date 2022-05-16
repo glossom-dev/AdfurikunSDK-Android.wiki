@@ -1,5 +1,113 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.14.0
+
+### AppLovin
+
+#### 11.4.0
+- Fix java.lang.IllegalArgumentException: Error unparcelling MemoryIntArray crash.
+- Fix android.net.Uri.getScheme() NPE crash.
+- Fix ArrayIndexOutOfBoundsException crash.
+- Fix fullscreen ads potentially leaking the passed in Activity.
+- Fix Mediation Debugger memory leak.
+- Deprecate and eventually remove MaxAdFormat#getDisplayName() public API.
+
+#### 11.3.3
+ - Various memory leak fixes.
+
+#### 11.3.2
+ - Fix FireOS reward callbacks not firing for AppLovin Exchange ads.
+ - Allow Mediation Debugger API to initialize with generic Context.
+
+#### 11.3.1
+ - Fix any new apps created in the AppLovin dashboard with those SDKs will not be visible in the reports while ad serving is not impacted. Existing Application names in the system are not affected.
+ - Fix rewarded S2S postbacks not working.
+ - Fix AppLovin reward custom currency / label.
+ - Fix IllegalStateException: cache is closed crash.
+ - Redesign privacy icon redesign for ALX native ads.
+ - Reduce MediaPlayer ANRs.
+
+#### 11.3.0
+ - Various NPE fixes.
+ - Fix LINE native ads not rendering properly.
+ - Fix AppLovin fullscreen ad audio issues.
+ - Various native ad fixes and optimizations.
+ - Fix "Failed to load WebView provider: No WebView installed" error.
+ - Mediation Debugger updates.
+
+#### 11.2.2
+ - Fix MaxAdView sizing on Android TV integrations.
+ - Fix java.lang.IllegalArgumentException: No context specified crash due to Activity in fullscreen ads being destroyed.
+ - Fix java.util.List.size() NPE.
+ - Fix AppLovin native ads rendering duplicate privacy icons.
+ - Fix com.applovin.impl.sdk.y.b (y.java) ANR.
+ - Fix Mediation Debugger error logs related to custom networks.
+
+#### 11.2.1
+ - Fix ANR on old Android OS versions after changing the date
+
+#### 11.2.0
+ - Add native ads late view binding API - to be able to pre-load the native ad and render it later.
+ - Refactor {CUSTOM_DATA} and {USER_ID} APIs from ad load to impression level.
+ - Add public API for checking AppLovinSdkUtils.isFireOS().
+ - Fix "A valid Activity is required" java.lang.IllegalArgumentException.
+ - Fix java.lang.ArrayIndexOutOfBoundsException.
+ - Fix various NPEs.
+
+#### 11.1.3
+ - If auto-refresh is stopped, do not schedule error refresh and just call the ad load failure callback since publishers were expecting an ad load failure callback from their loadAd call.
+ - Fix SDK not firing ad load failure callback if auto-refresh is enabled and ad fails to load.
+ - API via MaxAd#getSize() for returning underlying ad view size due to the variable dimensions of Google's adaptive banners. Min AdMob adapter version 20.5.0.9 & min GAM adapter version 20.5.0.6.
+ - Update OMID SDK verison to 1.3.30
+ - Fix discrepancy issues with AppLovin Exchange native ads impression tracking.
+ - Fix ExoPlayer crash.
+ - Fix AppLovinAdView potentially leaking an instance of its parent Activity.
+
+### UnityAds
+
+#### 4.2.0
+- Update to Unity Acquire Optimization feature
+- Improved init time for token resolution request. (#232)
+- Safety check posible null listeners
+- Fix possible deadlock when using GetToken with listener
+- Minor improvements to String handling in WebViewApp.java
+
+#### 4.1.0
+- Add callback for getToken public API (beta)
+- Improved token availability
+- Add AD_ID to AndroidManifest.xml
+
+### AdColony
+
+#### 4.7.1
+- Google Designed For Families (DFF) complaince changes
+- Fix for missing click callback in banner integrations
+
+#### 4.7.0
+- Changed configure interface, deprecated old one
+- Updated OM SDK to v1.3.30
+- Fixed NullPointerException: Attempt to invoke virtual method
+- Fixed ClassNotFoundException: Didn't find class 'android.webkit.RenderProcessGoneDetail'
+
+### Tapjoy
+
+#### 12.10.0
+- setUserID メソッドは非推奨となりました。setUserId(id, listener) をご利用ください。
+- Android 12 デバイスでのプッシュ通知のサポート。
+- Push to Earn 機能のサポートを SDK から削除。
+- Android での advertising_id パラメータのリクエストへの送信可否を可能にしました。
+
+### Vungle
+
+#### 6.11.0
+- Added support for Native Ads format for non-HB placements (closed beta)
+- In-app bidding enhancements
+- Support of deep-linking URLs into other apps
+
+#### 6.10.5
+- Fixed a random crash owing to a synchronization issue around handling Gson lib JsonObject.
+
+
 ## Adfurikun 3.13.0
 
 ### AppLovin

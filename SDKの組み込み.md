@@ -93,6 +93,19 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
     ファイルの最後まで
 
     内容をアプリのproguard-rules.proにコピー
+    
+### **6. アドフリくんの初期化** <a id="setting-06"></a> ###
+
+Applicationを継承したクラスのonCreate内で`AdfurikunSdk.init(context:)`を呼び出します。
+
+```kotlin
+class SampleApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        AdfurikunSdk.init(this) //アドフリくんの初期化
+    }
+}
+```
 
 ### **SDK検証** <a id="setting-06"></a> ###
 
