@@ -33,6 +33,7 @@
 * [[AdfurikunSDKのアップデート]]
 * [[アドネットワーク別注意点]]
 * [[広告音コントロール可能なアドネットワーク]]
+* [[GDPR関連設定方法]]
 
 ### トラブルシューティング
 * [FAQ](https://support.adfurikun.jp/hc/ja)

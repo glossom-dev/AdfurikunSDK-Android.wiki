@@ -1,32 +1,13 @@
 # AdfurikunSdk
 
-```Kotlin
-var userAge: Int
-```
-
-アプリユーザーの年齢を設定します。
-
----
-
-
-```Kotlin
-var userGender: AdfurikunSdk.Gender
-```
-パラメータ | 説明
-:--- | :---
-`OTHER` | その他
-`MALE` | 男性
-`FEMALE` | 女性
-
-アプリユーザーの性別を設定します。
-
 ---
 
 ```Kotlin
-var hasUserConsent: Boolean
+var hasUserConsent: Boolean?
 ```
 パラメータ | 説明
 :--- | :---
+`null` | 未設定
 `true` | 同意する
 `false` | 同意しない
 

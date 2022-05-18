@@ -93,6 +93,22 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
     ファイルの最後まで
 
     内容をアプリのproguard-rules.proにコピー
+    
+### **6. アドフリくんの初期化** <a id="setting-06"></a> ###
+
+Applicationを継承したクラスのonCreate内で`AdfurikunSdk.init(context:)`を呼び出します。
+
+```kotlin
+class SampleApplication : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        AdfurikunSdk.init(this) //アドフリくんの初期化
+    }
+}
+```
+
+- この実装を行わない場合、アプリがバックグラウンド状態でも広告の読み込みが行われる事があります。通信量や端末への負荷が増えるので実装追加をお願いします。
+- 特に、広告枠のロードモードが「自動」の場合は、常時広告の読み込みが行われるので必ず実装をお願いします。
 
 ### **SDK検証** <a id="setting-06"></a> ###
 
