@@ -14,9 +14,11 @@ root/app/build.gradleを設定する
 
 #### AAR方式で導入する場合 (**推奨**)
 
+*x.y.zは実際のバージョンへ書き替えてください*
+
     //設定箇所root/app/build.gradle
     dependencies {
-        implementation files('libs/adfurikunsdk.aar')
+        implementation files('libs/adfurikunMovieRewardSDK-x.y.z.aar')
     }
 
 #### Maven方式で導入する場合
@@ -69,18 +71,8 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 
 ### **4. AndroidManifest.xmlの設定** <a id="setting-04"></a> ###
 
-    サンプルアプリの下記のファイルの中：
-    sample-template/SampleKotlin/app/src/main/AndroidManifest.xml
-    (SampleKotlin、SampleJava共に同じ内容です)
-
-    "AdNetwork 設定開始"から
-    "AdNetwork 設定終了"まで
-
-    内容をアプリのAndroidManifest.xmlにコピー
-
-- [Google Mobile Ads SDK version 17.0.0からの必須設定](https://developers.google.com/ad-manager/mobile-ads-sdk/android/quick-start#update_your_androidmanifestxml)
-
 - AdfurikunSDKがActivity宣言とパーミッション定義がAARファイルに内蔵しています
+- AdMobを利用される場合は[Google Mobile Ads SDK version 17.0.0からの必須設定](https://developers.google.com/ad-manager/mobile-ads-sdk/android/quick-start#update_your_androidmanifestxml)をご参考下さい。
 
 ### **5. ProGuardの設定** <a id="setting-05"></a> ###
 
