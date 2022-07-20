@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.applovin:applovin-sdk:10.3.5'
+    implementation 'com.applovin:applovin-sdk:11.4.4'
 }
 ```
 

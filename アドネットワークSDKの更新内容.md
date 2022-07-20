@@ -1,5 +1,60 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.15.0
+
+### AppLovin
+
+#### 11.4.4
+- Add support for recognizing WebView clicks based on interaction - to fix JS tags / DS ads opening click destinations within WebView.
+- Add public API AppLovinSdkUtils.isEmulator() which uses the same logic as our internal SDK when automatically enabling test ads for emulators.
+- Ad Placer fixes.
+- Fix void android.view.View.setVisibility(int) NPE related to AppLovin / ALX fullscreen ads.
+- Fix Mediation Debugger displaying "Not Initialized" for AppLovin. This was a cosmetic issue.
+- Fix Android 12 / API 31 Strict Mode warning in Mediation Debugger for using non-visual Context in UI component.
+- Fix java.lang.RuntimeException: Unable to destroy activity crash in Mediation Debugger's com.applovin.mediation.MaxDebuggerActivity Activity.
+- Alert mediated SDK error code and message on ad display failures.
+
+#### 11.4.3
+- Add APIs for getting the fullscreen ad display error code and message. This will be available under MaxError#getMediatedNetworkErrorCode() and MaxError#getMediatedNetworkErrorMessage(), in the MaxAdListener#onAdDisplayFailed(...) callback.
+- Add support for forwarding IAB TCF v2.0 consent string from SharedPreferences to adapter and mediated SDKs for networks that support it.
+- Add API MaxNativeAd#getMainImage() to retrieve the main image (media content). Note that this should use for ancillary purposes such as decor, but you must continue to render ads through MaxNativeAdLoader.
+- Fix native ads impression not fired if main image (media view) is not used.
+- Fix manual impressions not firing for subsequent ads when reusing their native ad views.
+- Fix NPE related to getMemoryInfo().
+
+#### 11.4.2
+- Downgrade ExoPlayer to 2.15.1 to fix backwards compatibility with older Android SDKs.
+- Ad Placer fixes.
+
+#### 11.4.1
+- Fix NPE: Fatal Exception: java.lang.NullPointerException: Attempt to invoke virtual method 'int android.graphics.drawable.Drawable.getIntrinsicWidth()' on a null object reference.
+- Fix AppLovinPrivacySettings NPE with android.content.Context.getSharedPreferences if a null context is passed in.
+- Remove AppLovin Exchange native ads clicking through on touch, including through the options view.
+- Add measures against AppLovin Exchange banner/MREC ads automatically expanding without user interaction.
+- Fix native ads not clickable because previously-rendered native ad is not destroyed if view is re-used in late-binding.
+
+### AdColony
+
+#### 4.8.0
+- Added banner onShow callback
+- Fixed ConcurrentModificationException
+
+### Nend
+
+#### 8.2.0
+- 動画インタースティシャル再生中、広告クリック時のコールバック呼び出し順をonAdClicked→onClosedとなるように修正
+- インタラクティブ広告のViewがスクロールしないよう修正
+- フルボード広告のViewのレイアウトに関する軽微な修正
+- 他社SDKと競合のエラーが起きる可能性があるため、nendパッケージ名の難読化設定を修正
+- その他内部の軽微な修正
+
+### Five
+
+#### 20220617
+- フルスクリーン広告の背景が白く表示される問題を修正しました。
+- 内部ロジックを改善しました。
+
+
 ## Adfurikun 3.14.0
 
 ### AppLovin

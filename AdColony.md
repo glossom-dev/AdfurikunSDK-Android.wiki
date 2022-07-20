@@ -26,7 +26,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.adcolony:sdk:4.6.5'
+    implementation 'com.adcolony:sdk:4.8.0'
 }
 ```
 
