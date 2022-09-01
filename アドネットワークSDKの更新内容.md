@@ -33,11 +33,27 @@
 - Add measures against AppLovin Exchange banner/MREC ads automatically expanding without user interaction.
 - Fix native ads not clickable because previously-rendered native ad is not destroyed if view is re-used in late-binding.
 
+### UnityAds
+
+#### 4.3.0
+- Adjusted Proguard rules
+- Introduce UnityAdsShowError.TIMEOUT when not able to show under specified time frame
+- Fix potential NullPointerException for acquire optimization
+- Make Load and Show timeouts lifecycle aware
+- Remove the use of setAppCacheEnabled
+
 ### AdColony
 
 #### 4.8.0
 - Added banner onShow callback
 - Fixed ConcurrentModificationException
+
+### Vungle
+
+#### 6.12.0
+- New ad format: Rewarded Interstitial (closed beta)
+- In-app bidding enhancements
+- Performance optimizations & bug fixes
 
 ### Nend
 
