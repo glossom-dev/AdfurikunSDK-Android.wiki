@@ -39,6 +39,22 @@ var isAdNetworkTestMode: Boolean
 
 ---
 
+```Kotlin
+var region: AdfurikunSdk.Region
+```
+パラメータ | 説明
+:--- | :---
+`AdfurikunSdk.Region.DEVICE` | 端末の設定を使う、Default値
+`AdfurikunSdk.Region.JAPAN` | 地域を日本として設定する
+`AdfurikunSdk.Region.FOREIGN` | 地域を海外として設定する
+
+アドフリくんSDKは端末の言語設定を見て地域情報を判断して配信情報で使っています。[FAQ](https://support.adfurikun.jp/hc/ja/articles/360023114033-アドフリくんのSDKについて-iOS-Android-)<br>
+ただ、端末の設定によって国内のみ配信されるアプリケーションで地域を海外だと判断されて想定している配信情報が動作しないケースなどがあります。<br>
+
+このように、アプリケーションが配信される地域が国内のみ、または海外のみの場合には端末の設定ではなくてアプリケーションで設定することで配信情報が正常に動くようになります。
+
+---
+
 # AdfurikunEventSender
 
 ```Kotlin
