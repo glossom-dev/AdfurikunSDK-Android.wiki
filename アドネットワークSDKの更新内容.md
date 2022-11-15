@@ -1,5 +1,52 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.15.2
+
+### UnityAds
+
+#### 4.4.1
+- Add experiment to remove required gesture for media playback
+- Generate game session id and save to storage
+- Fix ConfigurationReader if no remote nor local file are present. (#432)
+- Fix potential crash in some flavour of Android 8.1 where TimeZone API has issues. (#433)
+- Remove false error log message when missing applied rule for experiment object (#440)
+
+#### 4.4.0
+- Fix potential concurrency in Signals Storage when signals are collected in parallel. (#423)
+- Adjust ProGuard rules to avoid obfuscation of required classes
+
+### Tapjoy
+
+#### 12.11.0
+- optOutAdvertisingID が connect の前に呼ばれると advertisingID が取得されない場合があるバグを修正しました。
+- JCenter を削除し、必要な箇所を MavenCentral に置き換えました。
+- Target API を 32 に更新しました。
+
+### Pangle
+
+#### 4.5.0.6
+- AnimationText.aでNoClassDefFoundErrorのエラーを修正しました。
+- その他のバグが修正されました
+
+#### 4.5.0.5
+- 初期化完了のCallbackは新規追加しました。
+- その他のバグが修正されました
+
+#### 4.5.0.4
+- nativevideo.d.aに起因するANRの問題を修正
+- システムのwebviewを改善、webviewに起因するクラッシュを削減
+- その他のバグが修正されました
+
+#### 4.5.0.3
+- リワード動画はユーザーがインタラクションより時間カウントダウン減少機能を追加しました
+- NoClassDefFoundでクラッシュ問題を修正しました
+- リワード動画は新しいフォーマットを追加しました。
+- 個別モデルでオープニング画面が消える際のアニメーション不具合を修正
+- いくつかのANRを修正しました
+- パッケージサイズを最適化する
+- その他のバグが修正されました
+
+
 ## Adfurikun 3.15.0
 
 ### AppLovin
