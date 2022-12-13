@@ -27,7 +27,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.google.android.gms:play-services-ads:20.5.0'
+    implementation 'com.google.android.gms:play-services-ads:21.3.0'
     // Android OS 12対象アプリに追加する必要があります。
     constraints {
         implementation('androidx.work:work-runtime:2.7.0') {

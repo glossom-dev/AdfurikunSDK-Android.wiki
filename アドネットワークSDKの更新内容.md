@@ -1,5 +1,136 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.16.0
+
+### AppLovin
+
+#### 11.6.0
+- Creative Debugger 2.0 - banners, MRECs, and native ads + UI revamp.
+- Redesign native banner media ad templates.
+- Fix fullscreen "ad displayed" callback firing on some adapters' ad display failure (e.g. ironSource adapter).
+- Fix Facebook SDK initialized when using Selective Init with no non-AppLovin bidders enabled.
+- Fix Activity memory leak.
+- Fix crash: java.lang.IllegalArgumentException: Software rendering doesn't support hardware bitmaps.
+- Fix java.lang.RuntimeException: Unable to stop activity in AppLovinFullscreenActivity at com.applovin.impl.sdk.a.c$b.b.
+- Fix com.applovin.impl.sdk.n.a NPE.
+- Fix com.applovin.adview.AppLovinAdView.getController() NPE.
+
+#### 11.5.5
+- Fix banner/MREC placement data missing in various reports and APIs.
+
+#### 11.5.4
+- Java 8 is now recommended and will be required in a future SDK release. https://dash.applovin.com/documentation/mediation/android/getting-started/integration
+- Fix App Open crash when null Activity provided.
+- Re-show options view for any AppLovin native test ad.
+- Deprecate onRewardedVideoStarted() and onRewardedVideoCompleted(). These callbacks will be removed in a future SDK release.
+- Fix Mediation Debugger init status incorrectly showing "Not Initialized".
+
+#### 11.5.3
+- Fix icon_view resource naming conflict.
+- Fix edge case ANR during init from deadlock introduced in v11.5.2.
+- Fix several instances of BadTokenExceptions.
+- ANR fixes.
+- Deprecate AppLovinSdkConfiguration.getConsentDialogState().
+
+#### 11.5.2
+- Fix java.lang.IllegalStateException: The specified child already has a parent. You must call removeView() on the child's parent first. crash.
+- Fix memory leak.
+
+#### 11.5.1
+- Fix WebView crashes for fullscreen ads.
+- Fix ExoPlayer integration crashing due to re-using duplicate attributes/resource files (e.g. Duplicate value for resource 'attr/show_buffering' with config 'DEFAULT' and product ''. Resource was previously defined here: ...mergeDebugResources-63:/values/values.xml:640:.
+- Fix view alignment for native ad medium templates when app icon is missing.
+- Fix RuntimeException Crash in AppLovinFullscreenActivity.
+- Display network-specific error code and message for ad load errors in Mediation Debugger.
+
+#### 11.5.0
+- App Open ads release.
+- Add support for rendering industry icons for VAST ads.
+- Fix WebView crashes with message "Render process (10704)'s crash wasn't handled by all associated webviews, triggering application crash."
+- Fix ConcurrentModificationException crashs.
+- Fix Mediation Debugger Activity context leaks.
+
+#### 11.4.6
+- Minor bug fixes and optimizations.
+
+#### 11.4.5
+- Re-add AD_ID permission to the SDK.
+- Fix Ad Review creative ID not available in the ad hidden callback.
+- Fix ads sometimes loading click destination within WebView.
+- Fix java.lang.IllegalStateException: Missing cached resource crash.
+- Fix com.applovin.impl.sdk.l.a NPE.
+- Fix NPE in com.applovin.impl.mediation.g.b() when rendering native ad.
+Ad Placer fixes.
+- Several performanice optimizations.
+- Display Init Ad Unit IDs (Selective Init IDs) if available.
+- Show live network name when live network is selected.
+- Explicitly disable adaptive banners.
+- Disable cleartext traffic alerts.
+- Better native ads test mode support.
+- Better Amazon TAM testing support.
+- Fix com.applovin.impl.mediation.debugger.ui.a.b.a() NPE.
+- Fix ANR for Nend Rewarded from Select Live Network (Do not trigger ANR detector if execution paused by debugger).
+- Add support for live native ads configured for manual integration.
+- Prefix SDK assets with "applovin_" to avoid namespace conflicts.
+
+### Tapjoy
+
+#### 12.11.1
+- Android Studio Dolphin で発生した EasyApp の問題を修正しました。
+- EasyApp の gradle バージョンをアップデートしました。
+- パフォーマンスを改善しました。
+
+### AdMob
+
+#### 21.3.0
+- 広告インスペクタ: Ad Inspector UI からリクエストされた広告をリクエストして表示するための SDK サポートを追加しました。
+- ネイティブ広告: getMediaContent() を MediaView に追加しました。
+- カスタム ネイティブ広告:
+　・getMediaContent() を NativeCustomFormatAd に追加しました。
+　・getVideoMediaView() を非推奨にしました。独自の MediaView を作成し、代わりに NativeCustomFormatAd.getMediaContent() を使用します。
+　・getVideoController() を非推奨にしました。代わりに NativeCustomFormatAd.getMediaContent().getVideoController() を使用してください。
+
+#### 21.2.0
+- 広告インスペクタ: Android Sharesheet を通じて広告リクエストのログをエクスポートできるようになりました。
+
+#### 21.1.0
+- WebView 内の広告収益化のサポートを追加しました。詳しくは、広告に WebView API を統合するをご覧ください。
+- ResponseInfo に getResponseExtras() を追加しました。広告レスポンスに関する追加情報を返すことができます。
+
+#### 21.0.0
+- このリリースはメジャー バージョンの更新であり、いくつかの互換性を破る変更が含まれています。
+- 互換性を破る変更:
+　・Google Mobile Ads SDK を使用するには、すべてのアプリで Android API レベル 19 以上が必要です。
+　・これまで null 可能性を明示的に定義していなかったメソッドに、@NonNull アノテーションが追加されました。
+　・AdRequest.Builder.addNetworkExtras() メソッドを削除しました。代わりに AdRequest.Builder.addNetworkExtrasBundle() を使用してください。
+　・以下の位置情報メソッドを削除しました。
+　　・setLocation()（AdRequest.Builder）
+　　・AdRequest より（getLocation()）
+　　・getLocation()（MediationAdConfiguration）
+- 初期化と広告読み込みを最適化するマニフェスト フラグを追加しました。詳細については、初期化と広告読み込みを最適化するガイドをご覧ください。
+- MobileAds.getVersionString() のサポートを終了しました。代わりに MobileAds.getVersion() を使用してください。
+- ResponseInfo に getLoadedAdapterResponseInfo() メソッドを追加しました。
+- AdapterResponseInfo に以下のメソッドを追加しました。
+　・getAdSourceName()
+　・getAdSourceId()
+　・getAdSourceInstanceName()
+　・getAdSourceInstanceId()
+- 広告インスペクタでカスタム イベントのサポートを追加しました。
+
+#### 20.6.0
+- すべてのカスタム イベント インターフェースのサポートを終了しました。代わりに、Adapter クラスと MediationAdLoadCallback インターフェースを使用してください。
+- SharedPreferences gad_has_consent_for_cookies のサポートを追加しました。 Google Mobile Ads SDK では、gad_has_consent_for_cookies 設定が 0 の場合、 制限付き広告（LTD）が有効になります。詳しくは、Cookie 使用への同意に関する設定をご覧ください。
+- TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE で RequestConfiguration.Builder.setTagForChildDirectedTreatment() が呼び出された場合（子供向けの設定を参照）、または RequestConfiguration.Builder.setTagForUnderAgeOfConsent() が TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE で呼び出されたとき（同意年齢に満たないユーザーを参照）、Google Mobile Ads SDK は Android 広告 ID（AAID）の送信を無効にします。
+
+### IronSource
+
+#### 7.2.6
+- Bug fix for banner ads, prevent banner refresh when app in background
+
+#### 7.2.5
+- Performance improvements for non bidding flows
+
+
 ## Adfurikun 3.15.2
 
 ### UnityAds
