@@ -33,3 +33,4 @@
  |Five|
  |Pangle|
  |AdMob|
+ |Mintegral|

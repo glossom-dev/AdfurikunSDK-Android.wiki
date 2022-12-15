@@ -96,3 +96,7 @@
   - https://www.pangleglobal.com/integration/app-privacy-details-gp
 - AdMob
   - https://support.google.com/admob/answer/9755590?hl=ja
+- Mintegral
+  - https://dev.mintegral.com/doc/index.html?file=sdk-m_sdk-android&lang=en
+- Zucks
+  - https://ms.zucksadnetwork.com/media/sdk/manual/android/#dataSafetySection
