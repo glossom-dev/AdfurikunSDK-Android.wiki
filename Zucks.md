@@ -53,3 +53,22 @@ proguard-rules.proに以下の内容を追加します。
 ```
 AARに含まれています。
 ```
+
+#### トラブルシューティング
+
+##### ① ビルドエラーの対応
+
+##### ■ ビルドエラー内容
+```
+Could not find com.google.android.exoplayer:exoplayer-core:2.8.4.
+Could not find com.google.android.exoplayer:exoplayer-ui:2.8.4
+```
+
+##### ■ 対応方法
+依存ライブラリのバージョンが合わない為エラーが発生します。Zucks SDK 5.0.0に更新して下さい。
+
+```
+dependencies {
+    implementation 'net.zucks:zucks-ad-network-sdk:5.0.0'
+}
+```
