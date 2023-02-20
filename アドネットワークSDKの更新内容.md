@@ -1,5 +1,8 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.17.0
+- 更新なし
+
 ## Adfurikun 3.16.0
 
 ### AppLovin
