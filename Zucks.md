@@ -24,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'net.zucks:zucks-ad-network-sdk:4.8.6'
+    implementation 'net.zucks:zucks-ad-network-sdk:6.0.0'
 }
 ```
 

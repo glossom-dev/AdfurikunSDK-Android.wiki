@@ -31,6 +31,7 @@
   * [[アプリ起動時広告実装のベストプラクティス]]
 * 共通
   * [[AdfurikunSdkクラスの説明]]
+  * [[AdfurikunDebugUtilityクラスの説明]]
 * AdMobメディエーション
   * [[AdMobメディエーション実装方法]]
 

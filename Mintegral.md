@@ -7,6 +7,7 @@
 - ネイティブ広告
 - バナー広告
 - レクタングル広告
+- アプリ起動時広告
 
 #### 導入手順
 
@@ -25,10 +26,11 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.mbridge.msdk.oversea:reward:16.2.61'            // リワード広告
-    implementation 'com.mbridge.msdk.oversea:newinterstitial:16.2.61'   // インタースティシャル広告
-    implementation 'com.mbridge.msdk.oversea:mbnativeadvanced:16.2.61'  // ネイティブ広告
-    implementation 'com.mbridge.msdk.oversea:mbbanner:16.2.61'          // バナー・レクタングル広告
+    implementation 'com.mbridge.msdk.oversea:reward:16.4.11'            // リワード広告
+    implementation 'com.mbridge.msdk.oversea:newinterstitial:16.4.11'   // インタースティシャル広告
+    implementation 'com.mbridge.msdk.oversea:mbnativeadvanced:16.4.11'  // ネイティブ広告
+    implementation 'com.mbridge.msdk.oversea:mbbanner:16.4.11'          // バナー・レクタングル広告
+    implementation 'com.mbridge.msdk.oversea:mbsplash:16.4.11'          // アプリ起動時広告
 }
 ```
 
