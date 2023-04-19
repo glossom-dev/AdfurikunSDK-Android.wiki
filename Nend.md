@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'net.nend.android:nend-sdk:8.2.0'
+    implementation 'net.nend.android:nend-sdk:9.0.0'
 }
 ```
 
@@ -42,6 +42,7 @@ proguard-rules.proに以下の内容を追加します。
 
 #### 実装に関しての注意点
 
+- <span style="color:red;">Nend9.0.0以上を導入する場合は、kotlin-gradle-pluginバージョンを1.6.0以上に設定してください。</span>
 - <span style="color:red;">Nendをご利用される場合、Nend SDKのminSdkVersionが14のため、OS4.0.0未満の端末ではアプリをご利用できなくなりますので、ご確認ください。</span>
 - <span style="color:red;">targetSdkVersionを 27 以上で設定されている場合で、Nend SDK 4.0.1 以下を使用している場合に、Android 0S 8でクラッシュする問題があります。</span>
 - <span style="color:red;">targetSdkVersionを 27 以上で設定されている場合は、Nend SDK 4.0.3 以上をご使用ください。</span>

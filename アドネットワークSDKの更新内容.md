@@ -1,5 +1,164 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.18.0
+
+### AppLovin
+
+#### 11.8.2
+- Redesign native ad templates.
+- Ensure MaxAd in onAdRevenuePaid() callback is up-to-date with latest ad data.
+- Minor bug fixes and improvements.
+
+#### 11.8.1
+- Minor bug fixes and improvements.
+
+#### 11.8.0
+- Add support for Direct Sold native ad VAST videos.
+- Creative Debugger will now include user id for ad reports, to be used for Ad Review User Journey.
+- Fix native banners not centered.
+- Add support for passing extra info from adapters to ad callbacks.
+- Mediation Debugger will check for Java 8.
+
+#### 11.7.1
+- Add support for native ad star ratings for manual integrations (docs).
+- Add support for star rating for ALX native ads.
+- Fix com.applovin.mediation.hybridAds.c.a() NPE.
+
+#### 11.7.0
+- Add support for native ad star ratings for manual integrations (docs).
+- Fix Creative Debugger 2.0 java.lang.RuntimeException crash.
+- Fix various app-ads.txt Mediation Debugger issues.
+- Fix Mediation Debugger java.lang.IllegalStateException crash.
+- Other performance enhancements and fixes.
+
+#### 11.6.1
+- Add support for MaxAdView in Layout Editor design/edit mode.
+- Fix Mediation Debugger app-ads.txt error.
+- Fix incorrect/larger MaxAd.getRequestLatencyMillis() values.
+- Fix potential black media views for ALX native ads.
+- Fix void com.applovin.impl.sdk.Logger.e() NPE.
+- Fix ArrayIndexOutOfBounds crash.
+- Fix native ad memory leak.
+- Fix IllegalStateException crash in Mediation Debugger.
+
+### UnityAds
+
+#### 4.6.1
+- Reduced network requests.
+
+#### 4.6.0
+- Improved Banner life cycle performance.
+- Fixed a NullPointerException when Application Context is null for cached directory file path.
+
+#### 4.5.0
+- Reduced number of requests that take place during initialization
+- This release introduces new a dependency on Kotlin
+- Improved handling of timers when dealing with app being placed in background
+- Fixed a crash that can occur during video playback when Media Player is in an invalid state
+
+### Vungle
+
+#### 6.12.1
+- SDK now supports Android Target API 33
+- In-app bidding enhancements
+- Performance optimizations & bug fixes
+
+### Five
+
+#### 20230215
+- 依存ライブラリ com.google.android.gms:play-services-ads-identifier のバージョンを 16.0.0 から 18.0.1 に引き上げました。
+- 以下のライブラリへの依存が追加されました。
+  - androidx.lifecycle:lifecycle-common:2.5.1
+  - androidx.lifecycle:lifecycle-process:2.5.1
+- targetCompatibility JavaVersion.VERSION_1_8が必須になりました。
+- 内部ロジックを改善しました。
+
+#### 20221226
+- 最小APIレベルを19に引き上げました。
+- 対象APIレベル31に対応しました。
+- 一部のOSバージョンかつ一部のデバイスの条件を共に満たす場合に、フルスクリーン広告表示中に部分的に背景が表示される問題を修正しました。
+- 非推奨APIのFiveAdListenerを削除しました。移行が済んでいない方はマイグレーションガイド (opens new window)を参考に移行してください。
+- フルスクリーン広告を非メインスレッドから表示した上で動画プレイヤーにエラーが発生した場合に、クラッシュするバグを修正しました。
+- 内部ロジックを改善しました。
+
+### Nend
+
+#### 9.0.0
+- 位置情報取得メソッドsetLocationEnabledの削除
+- 内部処理をAndroid 13向けに最適化
+- その他内部の軽微な修正
+
+### IronSource
+
+#### 7.3.0
+- Test suite (beta) support
+- Custom adapter support for banners
+- Add APS to the integration helper
+- Add crash protections and bug fixes
+- Adapters Compatibility Breakage
+- Find all deprecated and removed APIs here.
+- Important! This SDK version requires you to update all your network adapters to the latest version
+
+#### 7.2.7
+- Add the ability to support async token for mediated networks
+
+### Mintegral
+
+#### 16.4.1
+- add error code for load and show failed callback
+- fix bugs
+
+#### 16.3.9
+- add client filter
+- modify reward video load time out
+
+#### 16.3.8
+- performance optimization
+
+#### 16.3.7
+- add domain rule
+- fix bugs
+
+#### 16.3.6
+- update omsdk
+- fix bugs
+
+#### 16.3.5
+- add report vpn state and proxy state
+- optimize splashView
+
+#### 16.3.4
+- fix bugs
+
+#### 16.3.3
+- improve the sdk effect
+- dynamic view support WeChat
+- fix bugs
+- coppa demand
+
+#### 16.3.2
+- improve the sdk effect
+- modify splash default language
+- fix bugs
+
+#### 16.3.1
+- improve the sdk effect
+- optimize the splash logic
+- fix bugs
+
+### Zucks
+
+#### 6.0.0
+- 開発環境の最低要件をcompileSdk 30以上に変更
+- 開発環境の最低要件をAndroid Gradle Plugin 3.6.0以上に変更
+
+#### 5.0.0
+- 開発環境の最低要件をJava 8以上に変更
+- 開発環境の要件にAndroid Jetpack (AndroidX) を追加
+- Android Support Libraryのサポートを廃止
+- ExoPlayerバージョンを2.18.1へ更新
+- ExoPlayerバージョンの最低要件を2.15.1へ更新
+
 ## Adfurikun 3.17.0
 - 更新なし
 
