@@ -1,0 +1,18 @@
+問い合わせ時など、詳細なデバッグログが必要の際は、以下方法で出力をお願いします。
+
+1. Manifestファイルに以下を追記します。
+
+```
+<meta-data
+    android:name="adfurikun_detail_log"
+    android:value="true" />
+<meta-data
+    android:name="adfurikun_test"
+    android:value="true" />
+```
+
+2. 実行すると、以下のようなログが出力されます。出力されたログを「adfurikun」で絞り込みするとアドフリくんのDebugLogのみ確認出来ます。
+```
+12-08 10:00:15.315 11831 11831 V adfurikun: start: SetupWorkerTask
+12-08 10:00:15.317 11831 11831 D adfurikun: AdNetworkWorker_ workerName[jp.tjkapp.adfurikunsdk.moviereward.AdNetworkWorker_Five]
+```
