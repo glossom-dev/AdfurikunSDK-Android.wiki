@@ -96,7 +96,11 @@
   - https://www.pangleglobal.com/integration/app-privacy-details-gp
 - AdMob
   - https://support.google.com/admob/answer/9755590?hl=ja
+- ironSource
+   - https://developers.is.com/ironsource-mobile/general/googles-data-safety-questionnaire-full/
 - Mintegral
   - https://dev.mintegral.com/doc/index.html?file=sdk-m_sdk-android&lang=en
+- Fyber
+   - https://www.digitalturbine.com/privacy-policy/
 - Zucks
   - https://ms.zucksadnetwork.com/media/sdk/manual/android/#dataSafetySection
