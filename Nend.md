@@ -5,6 +5,8 @@
 - リワード広告
 - インタースティシャル広告
 - ネイティブ広告
+- レクタングル広告
+- バナー広告
 
 #### 導入手順
 
@@ -23,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'net.nend.android:nend-sdk:9.0.0'
+    implementation 'net.nend.android:nend-sdk:9.0.1'
 }
 ```
 
