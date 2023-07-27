@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.amoad:amoad-sdk:5.2.18'
+    implementation 'com.amoad:amoad-sdk:5.2.22'
 }
 ```
 

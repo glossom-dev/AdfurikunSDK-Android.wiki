@@ -1,5 +1,140 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.19.0
+
+### AppLovin
+
+#### 11.10.1
+- Fix AppLovin Exchange native ads not rendering app icon or main image.
+- Add placement support for ad placer.
+- Mediation Debugger updates.
+
+#### 11.10.0
+- Various Mediation Debugger updates.
+- Add support for disabling Creative Debugger before SDK init.
+- Minor bug fixes and improvements.
+
+#### 11.9.0
+- Various Terms Flow changes.
+- Add support for <ClickThrough> tags for Direct Sold native ad VAST videos.
+- Add API for determining if device is currently in test mode via AppLovinSdkConfiguration#isTestModeEnabled().
+- Minor bug fixes and improvements.
+
+### Tapjoy
+
+#### 13.1.2
+- PrivacyPolicy 値に関連するクラッシュを修正しました。
+- バグ修正。
+
+#### 13.1.1
+- connect 処理で userId を設定する際にクラッシュする可能性を修正しました。
+
+#### 13.1.0
+- Gradle を 7.5 にアップデートしました。
+- Target API を 33 にアップデートしました。
+- Tapjoy 管理仮想通貨 のコールバックにエラーメッセージを追加しました。
+- NullPointerException が発生する問題を修正しました。
+- onContentDismiss から requestContent を呼び出した場合に onContentDismiss が二回呼ばれる問題を修正しました。
+- プライバシー ポリシー のインターフェースをアップデートしました。
+- EasyApp に プライバシー ポリシー 設定用の UI を追加しました。
+- Android 6 および 7 で動画を表示した後にクラッシュする問題を修正しました。
+- プレイスメントが CalledFromWrongThreadException によりクラッシュする問題を修正しました。
+
+#### 13.0.1
+- バグ修正。
+
+#### 13.0.0
+- 'テスト用端末ID'が新たに logcat にログ出力されるようにしました。
+- EasyApp を改良しました。
+- 非推奨であったプライバシー関連のインターフェースを削除しました。TJPrivacyPolicy を使用して下さい。
+- 非推奨であった display multiplier 設定メソッドを削除しました。
+- 非推奨であった AppDataVersion 設定メソッドを削除しました。
+- ステータスバーが透明になるバグを修正しました。
+- WebView のメモリリークを修正しました。
+- バグ修正と機能の向上。
+
+### Five
+
+#### 20230607
+- com.google.android.exoplayer:exoplayer-core:2.18.1 への依存が追加されました。
+- 内部ロジックを改善しました。
+
+### Nend
+
+#### 9.0.1
+- らくらくスマートフォンF-42Aにてバナー広告が表示されない事象を修正
+- 動画広告再生時、予期せずアクティビティが破棄された場合にクローズのコールバックが呼ばれない事象を修正
+- その他内部の軽微な修正
+
+### Afio
+
+#### 5.2.22
+- インターステシャル動画広告の修正
+ - 動画再生中にクリック遷移できるように修正
+ - 関連コンポーネントを画面の端に配置
+- 既存の動画再生中の不具合を修正
+- バックグランドから回帰した際に画面が真っ暗になるのを修正
+
+#### 5.2.21
+- インタースティシャルAfio広告で動画サイズに応じて画面の向きを回転させる処理を削除
+
+#### 5.2.20
+- ターゲットSDKバージョンの更新
+- com.google.android.gms:play-services-ads ライブラリの依存関係を内部的に解決するように修正
+
+#### 5.2.19
+- InfeedAfioの修正
+ - 一度可視領域から外れて再度描画した際、動画を途中から再生するように修正
+
+### IronSource
+
+#### 7.3.1.1
+- Fix banner not clickable bug (experienced on 7.3.1)
+- Fix bug related to custom adapter integration (experienced on 7.3.1)
+
+#### 7.3.1
+- Native ads support (Alpha)
+- Support for an init SDK API with application context parameter (beta)
+- Support price limitations using SetWaterfallConfiguration API (beta)
+- Improve ad availability and the ad experience when monetizing with ironSource Ads through third party mediations
+- SDK optimization and latency improvement
+
+#### 7.3.0.1
+- Fix build problems, for Kotlin-based apps (raised in 7.3.0)
+
+### Mintegral
+
+#### 16.4.7
+- optimize Metrics log
+
+#### 16.4.6
+- support Amazon ID
+- support privacy icon
+- fix bugs
+
+#### 16.4.5
+- add basic log for Metrics
+
+#### 16.4.4
+- add mnc、mcc、carrier params
+
+#### 16.4.3
+- Optimizing RV/IV load flow
+- Optimizing Image Download flow
+- fix bugs
+
+## Adfurikun 3.18.1
+
+### Fyber
+
+#### 8.2.3
+- Added support for VAST V3 progress tracking events
+- Added support for using Apple’s Custom Product Pages (CPP) with SKAdNetwork and SKOverlay
+- Added Auto Store feature for video ads
+- The deprecated request’s object properties userData, keywords, location and muteAudio were removed. These properties became part of the global manager IASDKCore.
+- Memory Leak
+- Minor bug fixes
+
 ## Adfurikun 3.18.0
 
 ### AppLovin

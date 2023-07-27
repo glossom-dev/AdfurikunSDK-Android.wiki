@@ -17,7 +17,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.linecorp.adsnetwork:fivead:2.6.20230215@aar'
+    implementation 'com.linecorp.adsnetwork:fivead:2.6.20230607@aar'
 }
 ```
 
