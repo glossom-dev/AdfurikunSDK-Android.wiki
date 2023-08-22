@@ -76,15 +76,173 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 
 ### **5. ProGuardの設定** <a id="setting-05"></a> ###
 
-アプリ側ProGuardを使う場合のみ設定必要です。
+アプリ側ProGuardを使用する場合は以下の内容をコピー&ペーストして下さい。
 
-    下記のファイルの中：
-    sample/app/proguard-rules.pro
+<details>
+<summary><u><b>ProGuard内容</b></u></summary>
 
-    "動画リワード ProGuard設定"から
-    ファイルの最後まで
+```pro
+-dontskipnonpubliclibraryclassmembers
 
-    内容をアプリのproguard-rules.proにコピー
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Application
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep public class * extends android.content.ContentProvider
+-keep public class * extends android.app.backup.BackupAgentHelper
+-keep public class * extends android.preference.Preference
+-keep public class com.android.vending.licensing.ILicensingService
+
+-keepattributes *Annotation*
+-keepattributes SourceFile,LineNumberTable
+-keepattributes Signature
+
+-keep class com.google.ads.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
+
+# Support for Android Advertiser ID.
+-keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
+
+# Needed to keep generic types and @Key annotations accessed via reflection
+-keepattributes Signature,RuntimeVisibleAnnotations,AnnotationDefault
+
+-keepclassmembers class * {
+  @com.google.api.client.util.Key <fields>;
+}
+
+# Needed by google-http-client-android when linking against an older platform version
+
+-dontwarn com.google.api.client.extensions.android.**
+
+# Needed by google-api-client-android when linking against an older platform version
+
+-dontwarn com.google.api.client.googleapis.extensions.android.**
+
+# Needed by google-play-services when linking against an older platform version
+# -dontwarn com.google.android.gms.**
+
+# com.google.client.util.IOUtils references java.nio.file.Files when on Java 7+
+-dontnote java.nio.file.Files, java.nio.file.Path
+
+# Suppress notes on LicensingServices
+-dontnote **.ILicensingService
+
+# Suppress warnings on sun.misc.Unsafe
+-dontnote sun.misc.Unsafe
+-dontwarn sun.misc.Unsafe
+
+# <!-- 動画リワード ProGuard設定 ->
+# Support for Adfurikun Movie Reward
+-keep interface jp.tjkapp.adfurikunsdk.moviereward.**
+-keep class jp.tjkapp.adfurikunsdk.moviereward.** {
+    public *;
+}
+-dontwarn jp.tjkapp.adfurikunsdk.moviereward.**
+-dontwarn android.webkit.**
+
+## Support for Adfurikun Movie Reward Unity
+-keep interface com.unity3d.player.**
+-keep class com.unity3d.player.**
+-dontwarn com.unity3d.player.**
+-dontnote
+
+## Applovin
+-keep interface com.applovin.sdk.**
+-keep class com.applovin.** { *; }
+-dontwarn com.applovin.**
+
+## Adcolony
+-keep class com.adcolony.sdk.** {*;}
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+ # targetSdkVersionが24以下の設定にしている場合は、以下の記述が必要です。
+-dontwarn android.app.Activity
+
+## UnityAds
+## AARに含まれます。
+
+## Tapjoy
+-keep class com.tapjoy.** { *; }
+-keep class com.moat.** { *; }
+-keepattributes JavascriptInterface
+-keep class * extends java.util.ListResourceBundle {
+protected Object[][] getContents();
+}
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+public static final *** NULL;
+}
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+@com.google.android.gms.common.annotation.KeepName *;
+}
+-keepnames class * implements android.os.Parcelable {
+public static final ** CREATOR;
+}
+-keep class com.google.android.gms.ads.identifier.** { *; }
+-dontwarn com.tapjoy.**
+
+## Maio
+-keep class jp.maio.** { *; }
+-keep interface jp.maio.** { *; }
+-dontwarn jp.maio.**
+
+##Five
+-keep class com.five_corp.ad.**
+
+## nend
+-keep class net.nend.android.** { *; }
+-dontwarn net.nend.android.**
+
+## AdCorsa
+-keep interface com.glossomads.**
+-keep class com.glossomads.** { *; }
+-dontwarn com.glossomads.**
+-keep interface com.glossomadslib.**
+-keep class com.glossomadslib.** { *; }
+-dontwarn com.glossomadslib.**
+
+## Afio
+-keep class com.amoad.** { *; }
+-keep interface com.amoad.** { *; }
+-dontwarn com.amoad.**
+
+# Vungle
+-keep class com.vungle.warren.** { *; }
+-dontwarn com.vungle.warren.error.VungleError$ErrorCode
+
+# Moat SDK
+-keep class com.moat.** { *; }
+-dontwarn com.moat.**
+
+# Okio
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+# Retrofit
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+
+# Gson
+-keepattributes Signature
+-keepattributes *Annotation*
+-dontwarn sun.misc.**
+-keep class com.google.gson.examples.android.model.** { *; }
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+# Google Android Advertising ID
+-keep class com.google.android.gms.internal.** { *; }
+-dontwarn com.google.android.gms.ads.identifier.**
+
+# Pangle
+-keep class com.bytedance.sdk.** { *; }
+-keep class com.pgl.sys.ces.* {*;}
+```
+
+</details>
     
 ### **6. アドフリくんの初期化** <a id="setting-06"></a> ###
 
