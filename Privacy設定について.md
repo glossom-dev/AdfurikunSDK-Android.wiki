@@ -28,7 +28,6 @@
  |AppLovin|
  |UnityAds|
  |AdColony|
- |Tapjoy|
  |Vungle|
  |Pangle|
  |AdMob|
@@ -63,7 +62,6 @@ var isChildDirected: Boolean?
 |AppLovin|
 |UnityAds|
 |AdColony|
-|Tapjoy|
 |Vungle|
 |Pangle|
 |AdMob|

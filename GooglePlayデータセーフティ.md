@@ -88,8 +88,6 @@
   - https://docs.unity.com/ads/GoogleDataSafety.html
 - Maio
   - https://github.com/imobile-maio/maio-iOS-SDK#収集しているデータについて
-- Tapjoy
-  - https://dev.tapjoy.com/jp/support/Info-sent-to-Tapjoy?fbclid=IwAR0kHaPlyxlOG6Il6maqUcoeyzfO9atcEUsmGY8bdHiIhqyvupALwAVSKIs
 - Nend
   - https://github.com/fan-ADN/nendSDK-Android/wiki/nendSDK-データ収集項目
 - Pangle
