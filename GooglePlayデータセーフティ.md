@@ -86,10 +86,18 @@
 ## 各アドネットワークSDKの収集しているデータについて
 - UnityAds
   - https://docs.unity.com/ads/GoogleDataSafety.html
+- AdColony
+  - https://support.adcolony.com/helpdesk/google-data-safety-form-information/
 - Maio
   - https://github.com/imobile-maio/maio-iOS-SDK#収集しているデータについて
+- Vungle
+  - https://support.vungle.com/hc/en-us/articles/5035287250331-Google-Play-Data-Safety-Questionnaire-for-Liftoff-Monetize
+- Five
+  - https://adsnetwork-docs.linebiz.com/fivesdk-android/store-release/google-play-data-safety.html
 - Nend
   - https://github.com/fan-ADN/nendSDK-Android/wiki/nendSDK-データ収集項目
+- AmoAd
+  - https://github.com/amoad/amoad-android-sdk/wiki/SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89
 - Pangle
   - https://www.pangleglobal.com/integration/app-privacy-details-gp
 - AdMob
