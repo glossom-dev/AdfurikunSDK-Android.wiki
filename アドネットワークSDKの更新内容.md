@@ -1,5 +1,360 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.20.0
+
+### AppLovin
+
+#### 12.1.0
+- For automated Google CMP feature, will show Google CMP flow to COPPA users as well.
+- Add public utils API that checks for vendor consent status for a given Global Vendor ID.
+- Add support for Google's Additional Consent v2.
+- Update Open Measurement (OM SDK) to latest version 1.4.9 - could help with WebView crashes.
+- Add ProGuard rule to prevent minifying Google CMP classes which caused integration issues displaying in the Mediation Debugger.
+- Fix IllegalStateException: Failed to load new ad - this instance is already destroyed. #589
+- Remove target SDK version from Gradle file for Android Manifest compatibility. #584
+- Fix com.applovin.sdk.AppLovinAdSize.getLabel() NullPointerException. #590
+- Fix java.lang.ClassNotFoundException reported by #594.
+- Fix FireOS crash.
+
+#### 12.0.0
+- Add nullability annotations for MAX listener APIs.
+- Java 8 requirement.
+- Fix Fatal Exception: java.lang.OutOfMemoryError: pthread_create (1040KB stack) failed: Try again OOMs.
+- Fix ANRs caused by com.applovin.impl.sdk.a.f$1.run.
+- Fix for Fatal Exception: java.lang.RuntimeException: Canvas: trying to draw too large(xxx bytes) bitmap for native ads.
+- Various other fixes including several for black screens.
+- Fix template native ads using white text color on Android 6 making the text unreadable.
+- Fix Attempt to invoke virtual method 'java.lang.String com.applovin.impl.a.a.a.a.a()' on a null object reference crash.
+- Various changes
+
+#### 11.11.3
+- Fix NPE reported here: #534
+- Minor bug fixes and improvements.
+
+#### 11.11.2
+- Add support for fixes for increase of WebView crashes.
+- Fix ActionBar/ToolBar/TitleBar being displayed on fullscreen ads and blocking the close buttons.
+
+#### 11.11.1
+- Remove warning of not integrating Google certified CMP in the Mediation Debugger.
+
+#### 11.11.0
+- Various optimizations and ANR improvements.
+- Update Mediation Debugger to support showing Google-certified CMP info.
+- Deprecate various AppLovinAd APIs.
+- Support for Ad Review native ads.
+- Minor bug fixes and improvements.
+
+#### 11.10.1
+- Fix AppLovin Exchange native ads not rendering app icon or main image.
+- Add placement support for ad placer.
+- Mediation Debugger updates.
+
+#### 11.10.0
+- Various Mediation Debugger updates.
+- Add support for disabling Creative Debugger before SDK init.
+- Minor bug fixes and improvements.
+
+#### 11.9.0
+- Various Terms Flow changes.
+- Add support for <ClickThrough> tags for Direct Sold native ad VAST videos.
+- Add API for determining if device is currently in test mode via AppLovinSdkConfiguration#isTestModeEnabled().
+- Minor bug fixes and improvements.
+
+### UnityAds
+
+#### 4.9.2
+- No change.
+
+#### 4.9.1
+- Fixed an issue with the getToken listener timing out and responding with a null token.
+
+#### 4.9.0
+- Added increased banner demand.
+- Added support to test optional load flows which reduce the chance of timeout under high latency conditions.
+- Fixed a bug so banner no_fill responses don’t return as an internal error.
+- Fixed an issue with the example app banner hide button.
+- Fixed an issue with diagnostic metrics so they can now be sent.
+- Fixed an issue with the exception handler re-throwing unhandled exceptions.
+- Fixed an issue with a null pointer exception being thrown when an AdUnityActivity was destroyed.
+
+#### 4.8.0
+- Added the onBannerShown callback method so publishers using third-party mediation to get more accurate banner impression reporting.
+
+#### 4.7.1
+- Fixed a change that required a newer Gradle build version to be used to build the Android project which was incompatible with the Gradle version shipped with current LTS Unity Editors.
+
+#### 4.7.0
+- Added Java 8 as a minimum requirement for adding the Unity Ads SDK to your project.
+- Fixed a potential race condition in the VolumeChange internal listener.
+
+#### 4.6.1
+- Added Xcode 13 support.
+
+### Nend
+
+#### 10.0.0
+- 動画広告用オプション ユーザーIDUserId,ユーザー属性UserFeatureを非推奨に変更
+- 内部処理をAndroid 14向けに最適化
+- その他内部の軽微な修正
+
+### Pangle
+
+#### 5.5.0.9
+- Optimize known ANR problems
+- Occasional bug fixes
+
+#### 5.5.0.8
+- Occasional bug fixes
+
+#### 5.5.0.7
+- Optimize and improve SDK security
+- Occasional bug fixes
+
+#### 5.5.0.6
+- Occasional bug fixes
+
+#### 5.5.0.5
+- Occasional bug fixes
+
+#### 5.5.0.4
+- Occasional bug fixes
+
+#### 5.5.0.3
+- Fix ANR issue with isAllowBlindModeRequestAd
+- Fix the issue of dislike pop-up crashes on Android 4.4
+- Fix the issue of not displaying the volume button
+- Fix x86 model crash issue
+- Occasional bug fixes
+
+#### 5.4.1.1
+- Fixed the issue where some ads cannot be closed
+- Occasional bug fixes
+
+#### 5.4.1.0
+-  Fixed NPE in 'com. byte. sdk. openadsdk. core. video. nativevideo. NativeVideoTsView $4. onGlobalLayout' when removing video ad layout listening
+- Various optimizations and ANR improvements
+- Occasional bug fixes
+
+#### 5.4.0.9
+- Occasional bug fixes
+
+#### 5.4.0.8
+- Occasional bug fixes
+
+#### 5.4.0.2
+- SDK performance improvement
+- Support for Android 14
+- Occasional bug fixes
+
+#### 5.3.0.6
+- Fix issue with IV&RV video playback progress callback not being able to synchronize
+- Optimize Brazil Time Zone CCPA Compliance
+- Optimize log output
+- Occasional bug fixes
+
+#### 5.3.0.5
+- Occasional bug fixes
+
+#### 5.3.0.4
+- Occasional bug fixes
+
+#### 5.2.0.7
+- Optimize landing page performance
+- Occasional bug fixes
+
+#### 5.2.0.6
+- Delete TTBannerExpressAdImpl class
+- Remove Debug button function
+- Occasional bug fixes
+
+#### 5.2.0.5
+- Fix the issue where Bannerview will flash when re added to the layout
+- Occasional bug fixes
+
+#### 5.2.0.3
+- Optimize download class styles and download links
+- Optimize landing page performance
+- Occasional bug fixes
+
+#### 5.1.0.9
+- Fix the issue of clicking on x to pop up a disklike pop-up window and crashing
+- Occasional bug fixes
+
+#### 5.1.0.8
+- Update video media to 1.0.0.5-rc.25, and use the system player to directly load URLs for systems below 6.0
+- Occasional bug fixes
+
+#### 5.1.0.7
+- Occasional bug fixes
+
+#### 5.1.0.6
+- Eliminate the reporting of manifest information to avoid compliance issues
+- Occasional bug fixes
+
+#### 5.0.1.1
+- Fix the occasional occurrence issue of no reward callback after the completion of incentive video playback
+- Fix the issue of pushing feeddislike back to the background and replaying it
+- Occasional bug fixes
+
+#### 5.0.1.0
+- Occasional bug fixes
+
+#### 5.0.0.9
+- Fixed DSP HTML Banner NPE issue
+- Occasional bug fixes
+
+#### 5.0.0.8
+- Fixed activity onresume exception
+- Fix feed ad video type ANR problem
+- Occasional bug fixes
+
+#### 5.0.0.7
+- Fixed no click callback issue in banner video ads and DSP html ads
+- Added protect when loading large image
+- Occasional bug fixes
+
+#### 5.0.0.6
+- Fixed TTAppOpenAdActivity NPE 
+- Occasional bug fixes
+
+#### 4.9.0.0
+- Added protection to exceptions that may be triggered by PreferenceManager.getDefaultSharedPreferences
+- Fixed the width height abnormal calculation when display vertical ads in the full screen of horizontal screen
+- Occasional bug fixes
+
+#### 4.9.0.8
+- Fixed landing page scheme parsing exception
+- Miscellaneous bug fixed
+
+#### 4.9.0.7
+- Optimize the incentive to monitor the volume in full screen
+- Fixed video ANR
+- Optimize ad requests
+- Miscellaneous bug fixed
+
+#### 4.9.0.6
+- Fixed onAdClose NPE
+- Fixed Feed video 4G cannot play automatically
+- Fixed incentive fullscreen material cache ANR
+- Occasional bug fixes
+
+#### 4.8.1.0
+- Fixed AppSetIdAndScope exception.printStackTrace() ANR
+- Optimize an ANR in SPMultiHelperImpl
+
+#### 4.8.0.9
+- Try to fix registerViewForInteraction ANR
+- Fix OOM issue on feed ad video
+- Occasional bug fixes
+
+#### 4.8.0.8
+- Fixed occasional crash when using WebView in TTWebsiteActivity
+- Fixed the problem that the setting module may crash when the SDK version is upgraded to version 49 for the first time when the process starts
+- Fixed MAX aggregation media registerViewForInteraction ANR issue
+- Occasional bug fixes
+
+#### 4.8.0.7
+- Fixed NativeVideoTsView view.post oom issue
+- Fixed memory leak when displaying banner with AppCompatActivity
+- Fixed OOM caused by MRC logic
+
+#### 4.8.0.6
+- Fixed the problem findViewById is null after inflation
+- Miscellaneous bug fixed
+
+#### 4.7.0.9
+- Miscellaneous bug fixed
+
+#### 4.7.0.8
+- Miscellaneous bug fixed
+
+#### 4.7.0.7
+- Fixed the crash caused by jumping to google play on Android 13
+- Miscellaneous bug fixed
+
+#### 4.7.0.6
+- Miscellaneous bug fixed
+
+#### 4.7.0.5
+- Miscellaneous bug fixed
+
+#### 4.7.0.4
+- Miscellaneous bug fixed
+
+#### 4.7.0.3
+- Optimize SDK initialization
+- Adapt to special-shaped screen
+- Miscellaneous bug fixed
+
+#### 4.6.0.9
+- Miscellaneous bug fixed
+
+#### 4.6.0.5
+- Fixed webview ANR when onDestroy
+- Fixed occasional ANR issue caused by InternalContainer
+
+#### 4.6.0.4
+- Brand new API interface
+- Fix NoClassDefFoundError caused by AnimationText.a
+- Occasional bug fixes
+
+#### 4.5.0.6
+- Fix NoClassDefFoundError caused by AnimationText.a
+- Occasional bug fixed
+
+#### 4.5.0.5
+- Added interface for initializing active notification
+- Miscellaneous bug fixed
+
+### Mintegral
+
+#### 16.5.7
+- Support IAB TCString parsing
+
+#### 16.5.6
+- creative id call back
+- webview opt
+
+#### 16.5.5
+- Bug fix and performance improvement
+
+#### 16.5.4
+- splash support watermark
+- optimize buyeruid acquisitionc
+
+#### 16.5.3
+- Bug fix and performance improvement
+
+#### 16.5.2
+- opt track report
+- fix bugs
+
+#### 16.5.1
+- support Admob watermark
+- fix bugs
+- add the methods for ROAS
+- add ad choice
+
+#### 16.4.9
+- optimize banner and native impresion
+- fix bugs
+- modify the methods of ROAS
+
+#### 16.4.8
+- support ROAS
+- fix bugs
+
+### Fyber
+
+#### 8.2.4
+- Added support for VAST V3 progress tracking events
+- Updated OMSDK to v1.4.8
+- Ads loading improvements
+- Possible crash and init error related to 3rd party SDK
+- Possible ANR related to video UI
+- Various stability fixes and improvements
+
 ## Adfurikun 3.19.0
 
 ### AppLovin

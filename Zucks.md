@@ -72,3 +72,26 @@ dependencies {
     implementation 'net.zucks:zucks-ad-network-sdk:5.0.0'
 }
 ```
+
+##### ② クラッシュ対応
+
+##### ■ クラッシュ内容
+```
+Caused by: java.lang.NullPointerException: Null reference used for synchronization (monitor-enter)
+    at com.google.android.exoplayer2.trackselection.DefaultTrackSelector.setAudioAttributes(DefaultTrackSelector.java:2343)
+    at com.google.android.exoplayer2.ExoPlayerImpl.<init>(ExoPlayerImpl.java:397)
+    at com.google.android.exoplayer2.SimpleExoPlayer.<init>(SimpleExoPlayer.java:431)
+    at com.google.android.exoplayer2.ExoPlayer$Builder.buildSimpleExoPlayer(ExoPlayer.java:1159)
+    at com.google.android.exoplayer2.SimpleExoPlayer$Builder.build(SimpleExoPlayer.java:382)
+    at net.zucks.sdk.rewardedad.internal.player.VastPlayer.configurePlayer(Unknown Source:23)
+    at net.zucks.sdk.rewardedad.internal.player.VastPlayer.<init>(Unknown Source:52)
+    at net.zucks.sdk.rewardedad.internal.ZucksRewardedAdActivity.onCreate(Unknown Source:358)
+```
+
+##### ■ 対応方法
+
+ExoPlayerライブラリをr2.19.0未満にダウングレード
+
+#### 実装に関しての注意点
+
+- <span style="color:red;">targetSdkVersionを34以上に設定する場合は、build.gradleバージョン7.2.0以上に設定してください。</span>

@@ -91,19 +91,9 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 -keep public class * extends android.content.ContentProvider
 -keep public class * extends android.app.backup.BackupAgentHelper
 -keep public class * extends android.preference.Preference
--keep public class com.android.vending.licensing.ILicensingService
 
--keepattributes *Annotation*
 -keepattributes SourceFile,LineNumberTable
 -keepattributes Signature
-
--keep class com.google.ads.** { *; }
--keep class com.google.android.gms.ads.** { *; }
-
-# Support for Android Advertiser ID.
--keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
 
 # Needed to keep generic types and @Key annotations accessed via reflection
 -keepattributes Signature,RuntimeVisibleAnnotations,AnnotationDefault
@@ -129,15 +119,11 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 # Suppress notes on LicensingServices
 -dontnote **.ILicensingService
 
-# Suppress warnings on sun.misc.Unsafe
--dontnote sun.misc.Unsafe
--dontwarn sun.misc.Unsafe
-
 # <!-- 動画リワード ProGuard設定 ->
 # Support for Adfurikun Movie Reward
 -keep interface jp.tjkapp.adfurikunsdk.moviereward.**
 -keep class jp.tjkapp.adfurikunsdk.moviereward.** {
-    public *;
+	public *;
 }
 -dontwarn jp.tjkapp.adfurikunsdk.moviereward.**
 -dontwarn android.webkit.**
@@ -164,45 +150,17 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 ## UnityAds
 ## AARに含まれます。
 
-## Tapjoy
--keep class com.tapjoy.** { *; }
--keep class com.moat.** { *; }
--keepattributes JavascriptInterface
--keep class * extends java.util.ListResourceBundle {
-protected Object[][] getContents();
-}
--keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
-public static final *** NULL;
-}
--keepnames @com.google.android.gms.common.annotation.KeepName class *
--keepclassmembernames class * {
-@com.google.android.gms.common.annotation.KeepName *;
-}
--keepnames class * implements android.os.Parcelable {
-public static final ** CREATOR;
-}
--keep class com.google.android.gms.ads.identifier.** { *; }
--dontwarn com.tapjoy.**
-
 ## Maio
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
 -dontwarn jp.maio.**
 
 ##Five
--keep class com.five_corp.ad.**
+-keep class com.five_corp.ad.** { *; }
 
 ## nend
 -keep class net.nend.android.** { *; }
 -dontwarn net.nend.android.**
-
-## AdCorsa
--keep interface com.glossomads.**
--keep class com.glossomads.** { *; }
--dontwarn com.glossomads.**
--keep interface com.glossomadslib.**
--keep class com.glossomadslib.** { *; }
--dontwarn com.glossomadslib.**
 
 ## Afio
 -keep class com.amoad.** { *; }
@@ -211,31 +169,17 @@ public static final ** CREATOR;
 
 # Vungle
 -keep class com.vungle.warren.** { *; }
--dontwarn com.vungle.warren.error.VungleError$ErrorCode
 
-# Moat SDK
--keep class com.moat.** { *; }
--dontwarn com.moat.**
-
-# Okio
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-
-# Retrofit
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
-
-# Gson
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn sun.misc.**
--keep class com.google.gson.examples.android.model.** { *; }
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
+# AdMob
+-keep class com.google.ads.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
 
 # Google Android Advertising ID
 -keep class com.google.android.gms.internal.** { *; }
 -dontwarn com.google.android.gms.ads.identifier.**
+-keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
 
 # Pangle
 -keep class com.bytedance.sdk.** { *; }
