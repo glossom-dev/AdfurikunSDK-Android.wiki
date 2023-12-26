@@ -69,7 +69,7 @@ Could not find com.google.android.exoplayer:exoplayer-ui:2.8.4
 
 ```
 dependencies {
-    implementation 'net.zucks:zucks-ad-network-sdk:5.0.0'
+    implementation 'net.zucks:zucks-ad-network-sdk:6.0.1'
 }
 ```
 
@@ -89,8 +89,7 @@ Caused by: java.lang.NullPointerException: Null reference used for synchronizati
 ```
 
 ##### ■ 対応方法
-
-ExoPlayerライブラリをr2.19.0未満にダウングレード
+ExoPlayerライブラリ依存問題でクラッシュエラーが発生します。Zucks SDK 6.0.1以上に更新して下さい。
 
 #### 実装に関しての注意点
 
