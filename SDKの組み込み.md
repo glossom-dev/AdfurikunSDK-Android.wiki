@@ -5,8 +5,8 @@
 
 ### 0. 事前準備 ###
 
-- アプリのminSdkVersionを16(Android4.1)以上に設定、[詳しくは付録をご参考に](#appendix-C)
-- 事前にadfurikunSDK_Android_moviereward_x_y_z内のlibsフォルダーをアプリのroot/app直下に入れて下さい。
+- アドフリくん管理画面のダウンロードページから、アドフリくんAndroid SDKをダウンロードして下さい。
+- adfurikunSDK_Android_moviereward_x_y_z内のlibsフォルダーをアプリのroot/app直下に入れて下さい。
 
 ### **1. SDKの導入** <a id="setting-01"></a> ###
 
@@ -47,14 +47,20 @@ JARを使いたい方は：[付録Aをご参考に](#appendix-A)
 
 ### **2. AdNetworkの導入** <a id="setting-02"></a> ###
 
+「0. 事前準備」を行い、app内のlibsフォルダ内にadfurikunsdk-adnw-maven.gradleファイルがある事を確認して下さい。<br>
+build.gradleファイルに以下の記述を追加して下さい。
+
     //設定箇所root/app/build.gradle
     apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
 
-- Maven以外の導入方法はアドフリくん側サポート致しません、各AdNetwork公式ドキュメントをご参照ください
-- 上記のgradleファイルの内容をコピーし、applyしなく直接build.gradleにペーストしても問題ありません。
+- Maven以外の導入方法はアドフリくん側でサポートしておりません。各AdNetwork公式ドキュメントをご参照ください。
+- 上記のadfurikunsdk-adnw-maven.gradleファイルの内容をapplyせずに、直接build.gradleにコピー&ペーストしても問題ありません。
 - 使わないAdNetworkは各gradleファイルからコメントアウトをお願いします。
 
 ### **3. AndroidX Support Libraryの導入** <a id="setting-03"></a> ###
+
+「0. 事前準備」を行い、app内のlibsフォルダ内にadfurikunsdk-adnw-maven.gradleファイルがある事を確認して下さい。<br>
+build.gradleファイルに以下の記述を追加して下さい。
 
     //設定箇所root/app/build.gradle
     apply from: 'libs/adfurikunsdk-support-androidx.gradle'
