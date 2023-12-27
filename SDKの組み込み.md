@@ -5,7 +5,7 @@
 
 ### 0. 事前準備 ###
 
-- アドフリくん管理画面のダウンロードページから、アドフリくんAndroid SDKをダウンロードして下さい。
+- アドフリくん管理画面の[ダウンロードページ](https://adfurikun.jp/adfurikun/download)から、アドフリくんAndroid SDKをダウンロードして下さい。
 - adfurikunSDK_Android_moviereward_x_y_z内のlibsフォルダーをアプリのroot/app直下に入れて下さい。
 
 ### **1. SDKの導入** <a id="setting-01"></a> ###
@@ -59,7 +59,7 @@ build.gradleファイルに以下の記述を追加して下さい。
 
 ### **3. AndroidX Support Libraryの導入** <a id="setting-03"></a> ###
 
-「0. 事前準備」を行い、app内のlibsフォルダ内にadfurikunsdk-adnw-maven.gradleファイルがある事を確認して下さい。<br>
+「0. 事前準備」を行い、app内のlibsフォルダ内にadfurikunsdk-support-androidx.gradleファイルがある事を確認して下さい。<br>
 build.gradleファイルに以下の記述を追加して下さい。
 
     //設定箇所root/app/build.gradle
