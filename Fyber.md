@@ -24,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.fyber:marketplace-sdk:8.2.2'
+    implementation 'com.fyber:marketplace-sdk:8.2.4'
 }
 ```
 
@@ -53,3 +53,7 @@ proguard-rules.proに以下の内容を追加します。
 ```
 AARに含まれています。
 ```
+
+#### 実装に関しての注意点
+
+- <span style="color:red;">targetSdkVersionを34以上に設定する場合は、build.gradleバージョン7.2.0以上に設定してください。</span>

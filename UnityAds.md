@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.unity3d.ads:unity-ads:4.6.0'
+    implementation 'com.unity3d.ads:unity-ads:4.9.2'
 }
 ```
 
@@ -49,3 +49,7 @@ AAR内で定義されていますので、実行時にマージされて有効�
 ```
 AARに含まれています。
 ```
+
+#### 実装に関しての注意点
+
+- <span style="color:red;">UnityAds 4.7.0以上を導入する場合は、build.gradleバージョン4.2.0以上かつkotlin-gradle-pluginバージョンを1.7.0以上に設定してください。</span>

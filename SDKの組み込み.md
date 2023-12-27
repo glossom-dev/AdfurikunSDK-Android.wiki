@@ -5,8 +5,8 @@
 
 ### 0. 事前準備 ###
 
-- アプリのminSdkVersionを16(Android4.1)以上に設定、[詳しくは付録をご参考に](#appendix-C)
-- 事前にadfurikunSDK_Android_moviereward_x_y_z内のlibsフォルダーをアプリのroot/app直下に入れて下さい。
+- アドフリくん管理画面の[ダウンロードページ](https://adfurikun.jp/adfurikun/download)から、アドフリくんAndroid SDKをダウンロードして下さい。
+- adfurikunSDK_Android_moviereward_x_y_z内のlibsフォルダーをアプリのroot/app直下に入れて下さい。
 
 ### **1. SDKの導入** <a id="setting-01"></a> ###
 
@@ -47,14 +47,20 @@ JARを使いたい方は：[付録Aをご参考に](#appendix-A)
 
 ### **2. AdNetworkの導入** <a id="setting-02"></a> ###
 
+「0. 事前準備」を行い、app内のlibsフォルダ内にadfurikunsdk-adnw-maven.gradleファイルがある事を確認して下さい。<br>
+build.gradleファイルに以下の記述を追加して下さい。
+
     //設定箇所root/app/build.gradle
     apply from: 'libs/adfurikunsdk-adnw-maven.gradle'
 
-- Maven以外の導入方法はアドフリくん側サポート致しません、各AdNetwork公式ドキュメントをご参照ください
-- 上記のgradleファイルの内容をコピーし、applyしなく直接build.gradleにペーストしても問題ありません。
+- Maven以外の導入方法はアドフリくん側でサポートしておりません。各AdNetwork公式ドキュメントをご参照ください。
+- 上記のadfurikunsdk-adnw-maven.gradleファイルの内容をapplyせずに、直接build.gradleにコピー&ペーストしても問題ありません。
 - 使わないAdNetworkは各gradleファイルからコメントアウトをお願いします。
 
 ### **3. AndroidX Support Libraryの導入** <a id="setting-03"></a> ###
+
+「0. 事前準備」を行い、app内のlibsフォルダ内にadfurikunsdk-support-androidx.gradleファイルがある事を確認して下さい。<br>
+build.gradleファイルに以下の記述を追加して下さい。
 
     //設定箇所root/app/build.gradle
     apply from: 'libs/adfurikunsdk-support-androidx.gradle'
@@ -91,19 +97,9 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 -keep public class * extends android.content.ContentProvider
 -keep public class * extends android.app.backup.BackupAgentHelper
 -keep public class * extends android.preference.Preference
--keep public class com.android.vending.licensing.ILicensingService
 
--keepattributes *Annotation*
 -keepattributes SourceFile,LineNumberTable
 -keepattributes Signature
-
--keep class com.google.ads.** { *; }
--keep class com.google.android.gms.ads.** { *; }
-
-# Support for Android Advertiser ID.
--keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
 
 # Needed to keep generic types and @Key annotations accessed via reflection
 -keepattributes Signature,RuntimeVisibleAnnotations,AnnotationDefault
@@ -129,15 +125,11 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 # Suppress notes on LicensingServices
 -dontnote **.ILicensingService
 
-# Suppress warnings on sun.misc.Unsafe
--dontnote sun.misc.Unsafe
--dontwarn sun.misc.Unsafe
-
 # <!-- 動画リワード ProGuard設定 ->
 # Support for Adfurikun Movie Reward
 -keep interface jp.tjkapp.adfurikunsdk.moviereward.**
 -keep class jp.tjkapp.adfurikunsdk.moviereward.** {
-    public *;
+	public *;
 }
 -dontwarn jp.tjkapp.adfurikunsdk.moviereward.**
 -dontwarn android.webkit.**
@@ -164,45 +156,17 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 ## UnityAds
 ## AARに含まれます。
 
-## Tapjoy
--keep class com.tapjoy.** { *; }
--keep class com.moat.** { *; }
--keepattributes JavascriptInterface
--keep class * extends java.util.ListResourceBundle {
-protected Object[][] getContents();
-}
--keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
-public static final *** NULL;
-}
--keepnames @com.google.android.gms.common.annotation.KeepName class *
--keepclassmembernames class * {
-@com.google.android.gms.common.annotation.KeepName *;
-}
--keepnames class * implements android.os.Parcelable {
-public static final ** CREATOR;
-}
--keep class com.google.android.gms.ads.identifier.** { *; }
--dontwarn com.tapjoy.**
-
 ## Maio
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
 -dontwarn jp.maio.**
 
 ##Five
--keep class com.five_corp.ad.**
+-keep class com.five_corp.ad.** { *; }
 
 ## nend
 -keep class net.nend.android.** { *; }
 -dontwarn net.nend.android.**
-
-## AdCorsa
--keep interface com.glossomads.**
--keep class com.glossomads.** { *; }
--dontwarn com.glossomads.**
--keep interface com.glossomadslib.**
--keep class com.glossomadslib.** { *; }
--dontwarn com.glossomadslib.**
 
 ## Afio
 -keep class com.amoad.** { *; }
@@ -211,31 +175,17 @@ public static final ** CREATOR;
 
 # Vungle
 -keep class com.vungle.warren.** { *; }
--dontwarn com.vungle.warren.error.VungleError$ErrorCode
 
-# Moat SDK
--keep class com.moat.** { *; }
--dontwarn com.moat.**
-
-# Okio
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-
-# Retrofit
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
-
-# Gson
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn sun.misc.**
--keep class com.google.gson.examples.android.model.** { *; }
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
+# AdMob
+-keep class com.google.ads.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
 
 # Google Android Advertising ID
 -keep class com.google.android.gms.internal.** { *; }
 -dontwarn com.google.android.gms.ads.identifier.**
+-keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
 
 # Pangle
 -keep class com.bytedance.sdk.** { *; }
