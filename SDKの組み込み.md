@@ -267,12 +267,10 @@ NGの場合は、下記をご確認ください。
 
 #### B. 64Kを超えるメソット数に逹した時の設定 <a id="appendix-B"></a> ####
 
-- AdfurikunSDK1.13.0以降、64Kを超えるメソッド数に逹して、minSdkVersionが21以下の場合MultiDexの設定が必要です。詳しくは[Android公式ドキュメントをご参考に](https://developer.android.com/studio/build/multidex?hl=ja#about)
+- AdfurikunSDK1.13.0以降、64Kを超えるメソッド数に逹し、minSdkVersionが21以下の場合MultiDexの設定が必要です。詳しくは[Android公式ドキュメント](https://developer.android.com/studio/build/multidex?hl=ja#about) をご参考下さい。
 
-#### C. minSdkVersion / targetSdkVersion / compileSdkVersionの設定 <a id="appendix-C"></a> ####
+#### C. minSdkVersion / compileSdkVersionの設定 <a id="appendix-C"></a> ####
 
 - minSdkVersionはアプリが実行されるAndroidプラットフォーム最小バージョン、詳しくは[Android公式ドキュメントをご参考に](https://developer.android.com/studio/publish/versioning?hl=ja#minsdkversion)
 
-- targetSdkVersionについて、2018年8月から、GooglePlayストアに提出される全てのアプリとゲームは、APIレベル26以上（Android 8.0 Oreo）に設定することが[必須化になります](https://developers-jp.googleblog.com/2018/06/target-sdk-api-level-26-or-above.html)
-
-- compileSdkVersionは常に最新に設定した方がおすすめします
+- compileSdkVersionは最新のバージョンを推奨します。

@@ -11,7 +11,7 @@ var hasUserConsent: Boolean?
 `true` | 同意する
 `false` | 同意しない
 
-アプリユーザーのGDPR同意をを設定します。
+アプリユーザーのGDPR同意を設定します。
 
 ---
 
