@@ -5,7 +5,6 @@
 targetSdkVersionが34で、かつ以下のライブラリを導入しているアプリはbuild.gradleバージョン7.2.0以上に設定してください。
 
 ```
-・<androidPackage spec="net.zucks:zucks-ad-network-sdk:6.0.0"/>               <!-- Zucks -->
 ・<androidPackage spec="com.fyber:marketplace-sdk:8.2.3"/>                    <!-- Fyber -->
 ```
 

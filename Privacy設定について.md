@@ -27,7 +27,6 @@
  | :-: |
  |AppLovin|
  |UnityAds|
- |AdColony|
  |Vungle|
  |Pangle|
  |AdMob|
@@ -61,7 +60,6 @@ var isChildDirected: Boolean?
 | :-: |
 |AppLovin|
 |UnityAds|
-|AdColony|
 |Vungle|
 |Pangle|
 |AdMob|
@@ -95,7 +93,6 @@ var isGoogleFamiliesPolicy: Boolean?
 | :-: |
 |AppLovin|
 |UnityAds|
-|AdColony|
 |Vungle|
 |AdMob|
 |IronSource|
