@@ -1,5 +1,263 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.22.0
+
+### AppLovin
+
+#### 12.4.3
+- Fix NullPointerException when calling AppLovinSdkSetting#isVerboseLogging() and AppLovinPrivacySettings#setUserConsent().
+- Fix NoClassDefFoundError warning logs.
+
+#### 12.4.2
+- Fix SDK not calling SDK init completion callback if using new init APIs introduced in v12.4.0. 
+
+#### 12.4.0
+- Add new improved SDK Init APIs to enforce SDK initialization with all necessary parameters.
+- Deprecate video start/complete callbacks for rewarded interstitial listeners in adapter implementations.
+- If showing Creative Debugger while fullscreen ad is displayed, only show ad info for that current fullscreen ad.
+
+#### 12.3.1
+- Better interoperability with Ad Review SDK for detecting AppLovin Bidding and AppLovin Exchange creatives.
+- Fix temporary memory leak detected by LeakCanary.
+- Add potential ANR fix for banners/MRECs.
+- Other potential memory optimizations, by implementing better resource handling using try-with-resource statements.
+- For native template ads, fix options view potentially not being displayed for certain mediation partners.
+
+#### 12.3.0
+- Add support for disabling all user-level logs. See original issue raised on iOS here: AppLovin/AppLovin-MAX-SDK-iOS#294
+- Add support for App Set ID when enabling test mode using the 'AppLovinSdkSettings.setTestDeviceAdvertisingIdentifiers(...)` API.
+- Better handling of HttpUrlConnection by ensuring disconnect() is called on all instances.
+
+#### 12.2.0
+- Add public APIs for getting TCF consent statuses (TCF vendor, AC, purpose, special features).
+- Do not show CMP flow on every new session when test mode is enabled.
+- [Mediation Debugger] Update the list of google certified CMPs (02/14/2024)
+- [Mediation Debugger] Display Debug User Geography for Terms and Privacy Policy Flow.
+- [Mediation Debugger] Allow to open CMP and Missing networks for unsupported CMPs.
+- [Mediation Debugger] Show alert for network's Global Vendor ID or ATP ID in Configured CMP Networks screen.
+- Fix IllegalStateException: Service is not available crash.
+- Various NullPointerException fixes.
+- Fix IllegalArgumentException - com.applovin.impl.privacy.consentFlow.ConsentFlowStateMachine$1.onActivityResumed.
+
+### UnityAds
+
+#### 4.10.0
+- Fixed an error where banner loaded callbacks were triggered twice.
+- Fixed a java.lang.NoSuchMethodError issue that affected a subset of publishers using Unity Ads SDK 4.9.3.
+
+#### 4.9.3
+- Fixed an error related to missing Android Privacy Sandbox classes that occurred when running R8.
+- Fixed an IllegalStateException that occurred when calling getVersion before initializing the SDK.
+- Fixed a crash that occurred when flushing queued diagnostic metrics.
+- Fixed a build dependency issue that affected some publishers not using Gradle as the dependency management tool in SDK 4.9.2.
+
+### Vungle
+
+#### 7.3.2
+- Addressed a low-rate crash when downloading asset
+
+#### 7.3.1
+- Addressed a crash impacting a small group of users updating from very old versions
+
+#### 7.3.0
+- Performance improvements
+- Updated OMSDK to 1.4.11
+
+#### 7.1.0
+- Addition of new error codes
+- Allow passing context to playAd()
+- Various fixes and improvements
+
+#### 7.0.0
+- We rebranded adapter name from Vungle to Liftoff Monetize
+- Verified compatibility with Vungle SDK 7.0.0
+- Instance-based APIs instead of static APIs (as in 6.x SDK); we have also made them easier to use, easier to integrate, and with a separate class for each ad format
+- In addition to waterfall, we added support for real-time ads (without caching) for in-app bidding
+- Support multiple loading of ads; both for waterfall and in-app bidding
+- Faster initialization
+
+### Pangle
+
+#### 5.9.0.3
+- Optimize IV/RV cache logic
+
+#### 5.9.0.2
+- Optimizing video ads in native and banner scenes to avoid battery drain caused by screen not locking
+
+#### 5.8.1.0
+- Fix the occasional NullPointerException in the configuration SDK multi-process scenario
+
+#### 5.8.0.9
+- Compatible with scenarios where the App does not rely on the androidx.core: core: xxx library
+
+#### 5.8.0.8
+- Fix occasional NullPointerException during ads data storage phase
+
+#### 5.8.0.7
+- Fix occasional crash issue in dislike dialog
+- Optimize the banner to allow the screen to automatically turn off after playing the video
+- Optimize IV/RV show callback logic
+
+#### 5.8.0.6
+- Fix compatibility issues with upgrading from lower version 4.7 to 5.8 directly
+
+#### 5.8.0.5
+- Starting from version 5.8.0.5, Pangle SDK includes the com.google.android.gms.permission.AD_ID 
+- Occasional bug fixes
+
+#### 5.7.0.6
+- Fix compatibility issues with upgrading from lower version 4.7 to 5.8 directly
+
+#### 5.7.0.3
+- Occasional bug fixes
+
+#### 5.7.0.2
+- Occasional bug fixes
+
+#### 5.7.0.1
+- Fix issues with occasional close button and countdown display errors in endcard
+- Optimize log reporting
+- Optimize advertising styles
+- Occasional bug fixes
+
+#### 5.6.0.4
+- 【Important】We support Android 14 in versions 5.2.1.1/5.3.0.7/5.4.0.2/5.5.0.0 and above. If the project uses target version=34, we need to upgrade the Pangle SDK, otherwise it may cause crash issues.
+Enhancement and Others:
+- Occasional bug fixes
+
+#### 5.6.0.3
+- 【Important】We support Android 14 in versions 5.2.1.1/5.3.0.7/5.4.0.2/5.5.0.0 and above. If the project uses target version=34, we need to upgrade the Pangle SDK, otherwise it may cause crash issues.
+- Optimize buried point reporting
+- Optimize SDK security
+- Occasional bug fixes
+
+#### 5.6.0.2
+- 【Important】We support Android 14 in versions 5.2.1.1/5.3.0.7/5.4.0.2/5.5.0.0 and above. If the project uses target version=34, we need to upgrade the Pangle SDK, otherwise it may cause crash issues.
+- Fix the issue of no click callback after re-adding view to Banner
+- Occasional bug fixes
+
+#### 5.6.0.1
+- 【Important】We support Android 14 in versions 5.2.1.1/5.3.0.7/5.4.0.2/5.5.0.0 and above. If the project uses target version=34, we need to upgrade the Pangle SDK, otherwise it may cause crash issues.
+- Optimize known ANR problems
+- Occasional bug fixes
+
+### AdMob
+
+#### 23.0.0
+- Increased the minimum Android API level to 21.
+- To continue collecting user metrics in AdMob, link your AdMob app to Firebase and integrate the Google Analytics for Firebase SDK into your app.
+- Removed the deprecated MobileAds.enableSameAppKey() API and updated the alternative method MobileAds.putPublisherFirstPartyIdEnabled() to return a boolean about whether the control persistence is successful or not.
+- Native Ads:
+ - Removed AdLoader.forUnifiedNativeAd(). Use AdLoader.forNativeAd() instead.
+ - Removed AdLoader.forCustomTemplateAd(). Use AdLoader.forCustomFormatAd() instead.
+- Removed AdFormat.UNKNOWN with no replacement. Apps using QueryInfo.generate() must pass an ad format.
+- AdManagerAdRequest.Builder methods inherited from its parent can now be chained together to build an object from a single call. This required a change in the inheritance structure such that AdManagerAdRequest.Builder no longer inherits from AdRequest.Builder.
+- Adds MobileAds.registerCustomTabsSession() to improve monetization for ads in Custom Tabs. See Optimize Custom Tabs for more information.
+- Updated User Messaging Platform SDK dependency to version 2.2.0.
+
+#### 22.6.0
+- Deprecated MobileAds.setSameAppKeyEnabled() and renamed the method to MobileAds.putPublisherFirstPartyIdEnabled().
+- Deprecated AdFormat.UNKNOWN with no replacement. Apps using QueryInfo.generate() must pass an ad format.
+
+#### 22.5.0
+- Updated User Messaging Platform SDK dependency to version 2.1.0.
+- Added the setPublisherPrivacyPersonalizationState() method for the Publisher Privacy Treatment API (Beta).
+
+#### 22.4.0
+- Requires a minimum compileSdkVersion of 33.
+- Ad inspector: Added SDK support for requesting and showing ads requested through Ad Inspector UI.
+- Added a new QueryInfo.generate() method that takes an ad unit ID.
+- Enables initial testing of the Attribution Reporting Beta and Topics Beta privacy-preserving APIs. See the AdMob Privacy Sandbox on Android guide for more information.
+
+#### 22.3.0
+- Added support for creating adaptive sizes using AdSize.FULL_WIDTH as the width. Previously, ad sizes created using AdSize.FULL_WIDTH would be treated as AdSize.SMART_BANNER.
+
+#### 22.2.0
+- Deprecated AdRequest.Builder.addCustomEventExtrasBundle(). Extend Adapter and interact with the extra parameters through AdRequest.Builder.addNetworkExtrasBundle() instead.
+- Deprecated AdRequest.getCustomEventExtrasBundle(). Extend Adapter and interact with the extra parameters through AdRequest.getNetworkExtrasBundle() instead.
+
+#### 22.1.0
+- Ad inspector: Enabled ability to trigger ad requests from the ad inspector UI on devices that don't have Google Play services.
+
+#### 22.0.0
+- Removed NativeCustomFormatAd.getVideoController() and NativeCustomFormatAd.getVideoMediaView() in favor of NativeCustomFormatAd.getMediaContent().
+- Removed MobileAds.getVersionString() in favor of MobileAds.getVersion().
+- Removed AdRequest.Builder.setAdInfo() in favor of AdRequest.Builder.setAdString().
+- AdManager.Builder.setAdString() now returns an AdRequest.Builder type.
+- Removed MediationRewardedVideoAdAdapter and associated APIs in favor of Adapter.
+- Added AdRequest.getRequestAgent().
+- Mediation: The return value for Adapter.getVersionInfo() and Adapter.getSDKVersionInfo() changed from type com.google.android.gms.ads.mediation.VersionInfo to com.google.android.gms.ads.VersionInfo. We recommend adapters return the new type since com.google.android.gms.ads.mediation.VersionInfo is deprecated.
+
+#### 21.5.0
+- App Open Ads: Deprecated AppOpenAd.load() methods that accept an orientation input parameter and added new methods that don't take an orientation input. The new methods determine the orientation at request time, matching the behavior of other full-screen formats.
+- Mediation: Added mediation support for app open ads.
+- Removed the RECEIVE_BOOT_COMPLETED permission from the androidx.work:work-runtime dependency. If you're using Gradle versions earlier than 7.2.0 and require permission for your app, you may need to declare permission explicitly in your Android manifest.
+
+#### 21.4.0
+- The Ad Manager App ID is now required for all Ad Manager apps and requires the ca-app-pub-################~########## format. See Configure your app for more details.
+- Ad inspector: Extend SDK support for showing banner ads and native ads requested through the ad inspector UI.
+- Added support for Publisher first-party ID (formerly known as same app key) to help you deliver more relevant and personalized ads by using data collected from your apps.
+- Official release version for QueryInfo generation.
+
+### Mintegral
+
+#### 16.7.3
+- fix issues
+
+#### 16.7.2
+- fix issues
+
+#### 16.7.1
+- Click Path Opt
+
+#### 16.6.7
+- fix issues
+
+#### 16.6.6
+- Bug fix and performance improvement
+
+#### 16.6.5
+- optimize ui display effect
+- fix issues
+
+#### 16.6.4
+- Bug fix and performance improvement.
+
+#### 16.6.3
+- modify prompt words for skipping time
+- fix issues
+
+#### 16.6.2
+- isReady opt
+
+#### 16.6.1
+- fix issues
+
+#### 16.5.9
+- fix issues
+
+#### 16.5.8
+- update logo
+- ROAS support tradplus
+- fix issues
+
+### Fyber
+
+#### 8.2.7
+- Added support for reading TCF v2 consent values 
+- Added support for muteVideo API for rewarded placements
+- Added enhancements for DSA support
+- Various stability fixes and improvements
+
+#### 8.2.6
+- Various stability fixes and improvements
+
+#### 8.2.5
+- Updated OMSDK to v1.4.9
+- Improved handling of WebView crashes 
+- Fixed Possible memory leak
+- Various stability fixes and improvements
+
 ## Adfurikun 3.21.0
 
 ### Five
