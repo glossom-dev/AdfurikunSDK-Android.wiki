@@ -28,15 +28,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.google.android.gms:play-services-ads:21.3.0'
-    // Android OS 12対象アプリに追加する必要があります。
-    constraints {
-        implementation('androidx.work:work-runtime:2.7.0') {
-            because '''androidx.work:work-runtime:2.1.0 pulled from play-services-ads
-                   has a bug using PendingIntent without FLAG_IMMUTABLE or
-                   FLAG_MUTABLE and will fail in apps targeting S+.'''
-        }
-    }
+    implementation 'com.google.android.gms:play-services-ads:23.0.0'
 }
 ```
 
@@ -57,6 +49,15 @@ AAR内で定義されていますので、実行時にマージされて有効�
 ```
 AAR内で定義されていますので、実行時にマージされて有効になります。
 ```
+
+■ meta-data
+<span style="color:red;">21.4.0以上からAPPLICATION_IDを設定する必要があります。AdMobを配信していない場合は21.3.0に戻してください。</span>
+```
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy"/>
+```
+
 
 ##### ③ ProGuardの設定
 

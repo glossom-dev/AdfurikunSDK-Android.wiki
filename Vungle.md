@@ -22,18 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.vungle:vungle-android-sdk:6.12.1'
-}
-
-//com.google.android.gms:play-services-ads:x.y.zを設定しますと
-//以下のGooglePlayService設定は全部に含まれてます、設定不要です
-dependencies {
-    //推奨設定(Recommanded)
-    implementation 'com.google.android.gms:play-services-basement:15.0.1'
-
-    //任意設定(Optional)
-    implementation 'com.google.android.gms:play-services-ads-identifier:15.0.1'
-    implementation 'com.google.android.gms:play-services-location:15.0.1'
+    implementation 'com.vungle:vungle-ads:7.3.2'
 }
 ```
 
