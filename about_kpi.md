@@ -46,7 +46,7 @@ AdfurikunEventSender.sendApplicationLog(
   movieReward.play(customParam)
  ```
 
- Custom ParameterはDictionaryタイプでキーは別途決められたものはありませんので、実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは下記になります。
+ Custom ParameterはMapタイプでキーは別途決められたものはありませんので、実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは下記になります。
 
  |キー|説明|
  | :--: | :-- |
