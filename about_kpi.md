@@ -42,8 +42,8 @@ AdfurikunEventSender.sendApplicationLog(
  再生関数のCustom Parameterという引数を使って追加情報送信ができます。
 
  ```Kotlin
-   val customParam = mapOf<String, String>("user_hash" to "abcdef")
-    movieReward.play(customParam)
+  val customParam = mapOf<String, String>("user_hash" to "abcdef")
+  movieReward.play(customParam)
  ```
 
  Custom ParameterはDictionaryタイプでキーは別途決められたものはありませんので、実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは下記になります。
