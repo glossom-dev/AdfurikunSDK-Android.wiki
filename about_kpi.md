@@ -34,3 +34,20 @@ AdfurikunEventSender.sendApplicationLog(
         appId
 )
 ```
+
+## 再生時の追加情報送信
+
+ 再生情報の中にアプリケーションのユーザ情報など追加情報を設定することでKPI分析を行う際により正確・多様な分析ができるようになります。
+
+ 再生関数のCustom Parameterという引数を使って追加情報送信ができます。
+
+ ```Kotlin
+   val customParam = mapOf<String, String>("user_hash" to "abcdef")
+    movieReward.play(customParam)
+ ```
+
+ Custom ParameterはDictionaryタイプでキーは別途決められたものはありませんので、実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは下記になります。
+
+ |キー|説明|
+ | :--: | :-- |
+ |user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
