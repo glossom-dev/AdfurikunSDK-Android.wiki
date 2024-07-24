@@ -145,17 +145,6 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 -keep class com.applovin.** { *; }
 -dontwarn com.applovin.**
 
-## Adcolony
--keep class com.adcolony.sdk.** {*;}
--keepclassmembers class * {
-    @android.webkit.JavascriptInterface <methods>;
-}
- # targetSdkVersionが24以下の設定にしている場合は、以下の記述が必要です。
--dontwarn android.app.Activity
-
-## UnityAds
-## AARに含まれます。
-
 ## Maio
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
@@ -164,17 +153,10 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 ##Five
 -keep class com.five_corp.ad.** { *; }
 
-## nend
--keep class net.nend.android.** { *; }
--dontwarn net.nend.android.**
-
 ## Afio
 -keep class com.amoad.** { *; }
 -keep interface com.amoad.** { *; }
 -dontwarn com.amoad.**
-
-# Vungle
--keep class com.vungle.warren.** { *; }
 
 # AdMob
 -keep class com.google.ads.** { *; }
