@@ -1,5 +1,158 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.23.0
+
+### AppLovin
+
+#### 12.6.0
+- Replace targeting data APIs with new numeric segments targeting APIs. For migration instructions, please see here.
+- Initial support for YSO Network and PubMatic.
+- Improvements for ensuring users are rewarded.
+- Fix placement / custom data potentially not being respected.
+- Fix IllegalArgumentException - y must be < bitmap.height() crash.
+- Fix Terms and Privacy Policy Flow alert to have title's minHeight suggested by Play Store team.
+
+#### 12.5.0
+- Remove requirement of passing an Activity instance for MAX fullscreen ad APIs. Activity parameter be required when calling show(...) instead.
+- Fix NPE crash: Caused by java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Object com.applovin.impl.sdk.k.a(com.applovin.impl.oj)' on a null object reference.
+- Various new SDK init API fixes.
+- Removed configureSettings function from AppLovinSdkInitializationConfiguration. Please use AppLovinSdk.getInstance( this ).getSettings() to modify the SDK settings.
+
+### UnityAds
+
+#### 4.12.0
+- Enhanced support and targeting for multi-store campaigns where applicable.
+- Removed dependency on Koin that led to transitive dependency resolution issues when using EDM4U.
+- Fixed a crash that occurred when reading corrupted cached data.
+
+#### 4.11.3
+- Fixed a potential race condition causing a NullPointerException in the AndroidSessionRepository init block.
+- Removed all BOM dependencies from the Unity Ads SDK.
+
+#### 4.11.2
+- Adjusted a Kotlin dependency version that was changed in 4.11.0 that led to an infinite loop when resolving Unity Ads dependencies with the EDM4U package resolver.
+
+#### 4.11.1
+- Fixed a build issue that led to a missing dependency at runtime.
+
+#### 4.11.0
+- Fixed an Out of Memory Exceptionthat occurred during initialization.
+- Fixed a crash that occurred when HTTP response headers were corrupted.
+
+### Pangle
+
+#### 6.1.0.9
+- Optimize ad redirection
+
+#### 6.1.0.8
+- Fix experience issues caused by cached ads
+
+#### 6.1.0.7
+- Fix occasional ANR issues
+- Optimize the success rate of advertising rendering
+
+#### 6.1.0.6
+- Fix occasional ANR issues
+
+#### 6.1.0.5
+- Optimize landing page experience
+- Optimize memory
+
+#### 6.0.0.8
+- Optimize landing page experience
+
+#### 6.0.0.7
+- Optimize RV reward distribution
+- Optimize landing page preloading capability
+
+#### 6.0.0.5
+- Optimize RV video loading logic
+-
+#### 6.0.0.4
+- Optimizing token acquisition performance
+- Optimization of logic for obtaining open ads
+
+#### 6.0.0.3
+- Optimize the debug log output during the pub access phase
+
+### Mintegral
+
+#### 16.8.1
+- Fix known issues.
+- SDK optimization.
+
+#### 16.7.9
+- fix issues
+- opt resource download
+
+#### 16.7.8
+- fix issues
+- Check whether the user has installed a specific advertising package to enhance the user's advertising experience.
+
+#### 16.7.7
+- fix issues
+- opt dsp show
+
+#### 16.7.6
+- fix issues
+- fix issues
+
+#### 16.7.5
+- fix issues
+- opt dsp show
+
+#### 16.7.4
+- fix issues
+- update omsdk
+
+### Fyber
+
+#### 8.3.0
+- Added support for resource-less companion click tracking
+- Added support for DV360 with Admob v23+
+- Updated OMSDK to v1.5.0
+- Removed setKeywords API (deprecated since v8.0.0)
+- VAST video UX improvements
+- Various stability fixes and improvements
+
+### Five
+
+#### 20240808
+- v2.8.20240806バージョンには動画ファイルを再生できなくなるバグが確認されたため、v2.8.20240722バージョンをv2.8.20240808バージョンとして再リリースしました。
+
+#### 20240806
+- 対象APIレベル（targetSdkVersion）34に対応しました。
+- FiveAdInterface.getStateAPIを非推奨化しました。
+- com.google.android.material:materialへの依存を追加しました。
+- 内部ロジックを改善しました。
+
+#### 20240722
+- minSdkVersionを19から21に引き上げました。
+- SDK初回起動時に、SDK初期化直後にloadAdAsyncを呼ぶとBadSlotIdエラーで失敗することがある問題を修正しました。
+- 内部ロジックを改善しました。
+
+#### 20240515
+- 特定の環境下でクラッシュするバグを修正しました。
+- androidx.preference:preferenceへの依存を追加しました。
+- FiveAd.getSdkVersion() APIを非推奨化しました。代わりに FiveAd.getSdkSemanticVersion() APIをご利用ください。
+
+### Afio
+
+#### 5.2.26
+- バナー広告描画時キャッシュを削除する処理を追加
+- 2度目の描画時にキャッシュが残って即座にadcallされないケースがあるので追加
+- max,admobメディエーションでキャッシュが残っていて更新がスムーズにいかないケースがあったので修正しました！
+- 既存のキャッシュを使用する初期化処理はそのまま残す
+
+### AdMob
+
+#### 23.2.0
+- Added AdView.isCollapsible() to indicate whether the last loaded banner is collapsible.
+
+#### 23.1.0
+- Requires a minimum compileSdkVersion of 34.
+- Native Mediation adapters: Deprecated loadNativeAd and loadRtbNativeAd() in favor of loadNativeAdMapper() and loadRtbNativeAdMapper(). Adapters should migrate to using these new load methods and related objects.
+
 ## Adfurikun 3.22.0
 
 ### AppLovin

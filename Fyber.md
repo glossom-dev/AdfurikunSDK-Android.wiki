@@ -24,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.fyber:marketplace-sdk:8.2.7'
+    implementation 'com.fyber:marketplace-sdk:8.3.0'
 }
 ```
 

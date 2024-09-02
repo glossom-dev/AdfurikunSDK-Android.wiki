@@ -26,11 +26,11 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.mbridge.msdk.oversea:reward:16.7.31'            // リワード広告
-    implementation 'com.mbridge.msdk.oversea:newinterstitial:16.7.31'   // インタースティシャル広告
-    implementation 'com.mbridge.msdk.oversea:mbnativeadvanced:16.7.31'  // ネイティブ広告
-    implementation 'com.mbridge.msdk.oversea:mbbanner:16.7.31'          // バナー・レクタングル広告
-    implementation 'com.mbridge.msdk.oversea:mbsplash:16.7.31'          // アプリ起動時広告
+    implementation 'com.mbridge.msdk.oversea:reward:16.8.1'            // リワード広告
+    implementation 'com.mbridge.msdk.oversea:newinterstitial:16.8.1'   // インタースティシャル広告
+    implementation 'com.mbridge.msdk.oversea:mbnativeadvanced:16.8.1'  // ネイティブ広告
+    implementation 'com.mbridge.msdk.oversea:mbbanner:16.8.1'          // バナー・レクタングル広告
+    implementation 'com.mbridge.msdk.oversea:mbsplash:16.8.1'          // アプリ起動時広告
 }
 ```
 
