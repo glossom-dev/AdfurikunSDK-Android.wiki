@@ -88,43 +88,6 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 <summary><u><b>ProGuard内容</b></u></summary>
 
 ```pro
--dontskipnonpubliclibraryclassmembers
-
--keep public class * extends android.app.Activity
--keep public class * extends android.app.Application
--keep public class * extends android.app.Service
--keep public class * extends android.content.BroadcastReceiver
--keep public class * extends android.content.ContentProvider
--keep public class * extends android.app.backup.BackupAgentHelper
--keep public class * extends android.preference.Preference
-
--keepattributes SourceFile,LineNumberTable
--keepattributes Signature
-
-# Needed to keep generic types and @Key annotations accessed via reflection
--keepattributes Signature,RuntimeVisibleAnnotations,AnnotationDefault
-
--keepclassmembers class * {
-  @com.google.api.client.util.Key <fields>;
-}
-
-# Needed by google-http-client-android when linking against an older platform version
-
--dontwarn com.google.api.client.extensions.android.**
-
-# Needed by google-api-client-android when linking against an older platform version
-
--dontwarn com.google.api.client.googleapis.extensions.android.**
-
-# Needed by google-play-services when linking against an older platform version
-# -dontwarn com.google.android.gms.**
-
-# com.google.client.util.IOUtils references java.nio.file.Files when on Java 7+
--dontnote java.nio.file.Files, java.nio.file.Path
-
-# Suppress notes on LicensingServices
--dontnote **.ILicensingService
-
 # <!-- 動画リワード ProGuard設定 ->
 # Support for Adfurikun Movie Reward
 -keep interface jp.tjkapp.adfurikunsdk.moviereward.**
@@ -138,7 +101,6 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 -keep interface com.unity3d.player.**
 -keep class com.unity3d.player.**
 -dontwarn com.unity3d.player.**
--dontnote
 
 ## Applovin
 -keep interface com.applovin.sdk.**
@@ -164,10 +126,10 @@ gradleファイルに記載しているバージョンと同じかそれ以上�
 
 # Google Android Advertising ID
 -keep class com.google.android.gms.internal.** { *; }
--dontwarn com.google.android.gms.ads.identifier.**
 -keep class com.google.android.gms.common.GooglePlayServicesUtil { *; }
 -keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { *; }
 -keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { *; }
+-dontwarn com.google.android.gms.ads.identifier.**
 
 # Pangle
 -keep class com.bytedance.sdk.** { *; }
