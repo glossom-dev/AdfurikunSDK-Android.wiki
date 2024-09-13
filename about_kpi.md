@@ -51,3 +51,5 @@ AdfurikunEventSender.sendApplicationLog(
  |キー|説明|
  | :--: | :-- |
  |user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
+
+＊
