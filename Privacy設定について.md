@@ -49,7 +49,7 @@
 var isChildDirected: Boolean?
 ```
 
-`childDirected ` | ユーザが13歳未満かを設定
+`childDirected` | ユーザが13歳未満かを設定
 :--- | :---
 `YES` | COPPAに準じて個人情報を使わず広告を流すように設定
 `NO` | COPPAの対象外になるため、個人情報を使っての広告再生ができる
@@ -82,7 +82,7 @@ var isChildDirected: Boolean?
 var isGoogleFamiliesPolicy: Boolean?
 ```
 
-`googleFamiliesPolicy ` | ユーザが13歳未満の子供向けに作られているアプリかを設定
+`googleFamiliesPolicy` | ユーザが13歳未満の子供向けに作られているアプリかを設定
 :--- | :---
 `YES` | Google Families Policyに準じて個人情報を使わず広告を流すように設定（13 歳未満の子供向け・子供を含むすべての人に向け）
 `NO` | Google Families Policyの対象外になるため、個人情報を使っての広告再生ができる
