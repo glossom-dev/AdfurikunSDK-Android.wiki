@@ -1,6 +1,6 @@
-## Mintegral
+# Mintegral
 
-#### 利用可能な広告種類
+## 利用可能な広告種類
 
 - リワード広告
 - インタースティシャル広告
@@ -9,12 +9,11 @@
 - レクタングル広告
 - アプリ起動時広告
 
-#### 導入手順
+## 導入手順
+> [!NOTE]
+> 既に[こちら](アドフリくんSDKの導入)の方法で導入している場合、以下の手順は不要です。
 
-公式手順
-https://dev.mintegral.com/doc/index.html?file=sdk-m_sdk-android&lang=en
-
-##### ① Mintegral SDKをアプリのプロジェクトへ導入
+### ① Mintegral SDKをアプリのプロジェクトへ導入
 
 build.gradleに下記の内容を追加してください。
 
@@ -34,28 +33,10 @@ dependencies {
 }
 ```
 
-##### ② AndroidManifest.xmlに記述を追加
-
-以下の内容を追加します。
-
-■ uses-permission
-
-```xml
-AAR内で定義されていますので、実行時にマージされて有効になります。
+### ② ProGuardの設定
+```
+MintegralのSDKに設定ファイルが存在するため、対応は不要です。
 ```
 
-- <span style="color:red;">uses-permission 内の他のSDKにて記述済の設定は省略して下さい。</span>
-
-■ activity
-
-```xml
-AAR内で定義されていますので、実行時にマージされて有効になります。
-```
-
-##### ③ ProGuardの設定
-
-proguard-rules.proに以下の内容を追加します。
-
-```
-AARに含まれています。
-```
+## 参考資料
+- [Mintegral公式マニュアル: Mintegral SDK Integration - Android](https://dev.mintegral.com/doc/index.html?file=sdk-m_sdk-android&lang=en)

@@ -1,19 +1,10 @@
-## 実装要件
+## 基本要件
 
-[SDK導入方法](アドフリくんSDKの導入#2-adnetworkの導入-)を従って、一括でアドネットワーク設定出来ます、
-他に別設定要りません。ここに記載しているものは各アドネットワークの参考情報です
+* Android OS 5.0 (API Level 21) 以上
+* Android Studio 2022年以降のバージョン<br>
+　※Android Studio以外の開発環境（Eclipseなど）はサポート対象外です。
 
-### 基本要件
-
-* OS 5.0 (API Level 21) 以上
-* Google Play services Ads(必須)<br>
-* AndroidStudioは2022年以降のリリースバージョン<br>
-<a id="support-development"></a>※開発環境はAndroid Studioのみサポートしております。Eclipseでの開発はサポートしておりません。
-<br>※Google Play services ADsがない場合、広告が出ないことがあります。
-
-
-### アドネットワーク要件
-
+## 各アドネットワーク要件
 
 アドネットワーク | Version  | 対応OS                   | GradlePluginVersion | リワード広告 | インタースティシャル広告 | ネイティブ広告 |  バナー  | レクタングル  | アプリ起動時広告  |
 :------------ |:---------|:-----------------------|:------------|:------------|:------------|:------------|:------------|:------------|:------------:
@@ -28,3 +19,14 @@ AdMob        | 23.2.0   | OS 4.4(API Level 19)以上 | 4.2.0以上 |○|○|○|
 IronSource   | 7.4.0    | OS 4.4(API Level 19)以上 | 3.4.3以上 |○|○|×|○|○|×
 Mintegral    | 16.8.1   | OS 4.4(API Level 19)以上 | 3.4.3以上 |○|○|○|○|○|○
 Fyber        | 8.3.0    | OS 4.4(API Level 19)以上 | 7.2.0以上 |○|○|×|○|○|×
+
+## 検証環境
+
+アドフリくんSDKは以下の環境で検証済みです。
+
+* IDE
+    * Android Studio 2023.1.1
+* 検証端末
+    * Android OS 15 Beta 4
+    * Android OS 14
+    * Android OS 12

@@ -1,9 +1,10 @@
-gradleの以下記載のバージョンが20.4.0未満の場合(アドフリくんSDK3.11.0未満)は、
+gradle にて implementation されている`com.google.android.gms:play-services-ads`のバージョンが20.4.0未満の場合<br>
+(つまり、アドフリくんSDKのバージョン3.11.0を使用している場合)
 ```
-implementation 'com.google.android.gms:play-services-ads:
+implementation 'com.google.android.gms:play-services-ads:{バージョン番号}'
 ```
 
-AndroidManifest.xmlに以下パーミッションを追加する必要があります。
+AndroidManifest.xmlに、以下のパーミッションを追加する必要があります。
 ```
 <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 ```

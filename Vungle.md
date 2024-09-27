@@ -1,16 +1,15 @@
-## Vungle
+# Vungle
 
-#### 利用可能な広告種類
+## 利用可能な広告種類
 
 - リワード広告
 - インタースティシャル広告
 
-#### 導入手順
+## 導入手順
+> [!NOTE]
+> 既に[こちら](アドフリくんSDKの導入)の方法で導入している場合、以下の手順は不要です。
 
-公式手順
-https://support.vungle.com/hc/en-us/articles/360002922871-Get-Started-with-Vungle-Android-or-Amazon-SDK-v-6
-
-##### ① Vungle SDKをアプリのプロジェクトへ導入
+### ① Vungle SDKをアプリのプロジェクトへ導入
 
 build.gradleに下記の内容を追加してください。
 
@@ -26,9 +25,10 @@ dependencies {
 }
 ```
 
-##### ② AndroidManifest.xmlに記述を追加
+### ② AndroidManifest.xmlに記述を追加
 
-以下の内容を追加します。
+以下の内容を追加します。<br>
+※既に記述されている場合は省略して下さい。
 
 ■ uses-permission
 
@@ -38,23 +38,17 @@ dependencies {
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-- <span style="color:red;">uses-permission 内の他のSDKにて記述済の設定は省略して下さい。</span>
-
-■ activity
-
-```xml
-AAR内で定義されていますので、実行時にマージされて有効になります。
+### ③ ProGuardの設定
+```
+VungleのSDKに設定ファイルが存在するため、対応は不要です。
 ```
 
-③ **ProGuardの設定**<br>
-
-```pro
-AARに含まれています。
-```
-
+## 注意点
 ### 配信条件に関して
-
-- Vungleの動画広告は、現状 **Android 4.4** 以上の端末にのみ配信する設定になっております。こちらは動画リワード・インタースティシャルに共通した仕様です。
-
+Vungleの動画広告は、現状 **Android 4.4** 以上の端末にのみ配信する設定になっております。<br>
+こちらは動画リワード・インタースティシャルに共通した仕様です。
 ### 複数枠対応
-- Vungleのバナー広告は、現在 VungleSDKの技術的問題で複数枠について対応しておりません。
+現在Vungleでは、VungleSDKの技術的問題で[同アドネットワークの複数枠(マルチゾーン)設定](同アドネットワークの複数枠(マルチゾーン)設定)に対応しておりません。
+
+## 参考資料
+- [Vungle公式マニュアル: Integrate Vungle SDK for Android or Amazon](https://support.vungle.com/hc/en-us/articles/360002922871-Integrate-Vungle-SDK-for-Android-or-Amazon)
