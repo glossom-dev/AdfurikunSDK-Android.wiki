@@ -65,7 +65,7 @@
 |Adapter|該当のアドネットワークSDKが導入されていません。<br>[[アドフリくんSDKの導入]]の手順をやり直すか、<br>[[アドネットワークごとの実装方法と注意点]]を参考に、個別にアドネットワークSDKを導入してください。<br>|
 |Activity|Activitesの項目に必須なActivityが表示されます。<br>--MISSINGと表示されているActivityをAndroidManifest.xmlに追加してください。|
 |MetaData|MetaDataの項目に必須なMetaDataが表示されます。<br>--MISSINGと表示されているMetaDataをAndroidManifest.xmlに追加してください。|
-|Permission|Permissionの項目に必須なPermissionが表示されます。<br>--MISSINGと表示されているPermissionをAndroidManifest.xml追加してください。|
+|Permission|Permissionの項目に必須なPermissionが表示されます。<br>--MISSINGと表示されているPermissionをAndroidManifest.xmlに追加してください。|
 
 > [!NOTE]
 > アドフリくんで使用できる全てのアドネットワークの検証結果が出力されます。<br>
