@@ -1,30 +1,70 @@
-# AdMob(GAM) Custom Component連携について
-### ネイティブ広告
-広告が表示されるAdfurikunNativeAdを使う方法以外にもUIを構成するComponentを利用してアプリケーションのUIと合わせて広告表示をCustomizeすることが出来ます。
+# AdMob(GAM)のネイティブ広告のカスタマイズ表示
 
-#### Custom Component情報取得
+AdMob(GAM)のネイティブ広告では、[[インフィード広告実装方法]]で説明した標準的な表示方法に加えて、<br>
+AdMobが提供するUIコンポーネント（以下、カスタムコンポーネント）を使用することで、<br>
+アプリケーションのデザインに合わせた柔軟な広告表示が可能です。
 
-次のパラメータで取得した広告情報からCustom Componentがサポートされているか否かを判断することが出来ます。
+## カスタムコンポーネントの取得
 
-**AdfurikunNativeAdInfo.parts**
+ロードされたネイティブ広告がカスタムコンポーネントをサポートしているかどうかは、<br>
+`AdfurikunNativeAdLoadListener.onNativeAdLoadFinish`関数の引数`adInfo`から確認できます。<br>
+- `adInfo.parts`が`null`でない場合、その広告はカスタムコンポーネントをサポートしています。<br>
+- `adInfo.parts`を`AdMobParts`にキャストし、<br>
+  その後`AdMobParts.detail`を`com.google.android.gms.ads.nativead.NativeAd`<br>
+  （AdMobバージョン20.0.0未満の場合は`UnifiedNativeAd`）にキャストすることで、<br>
+  カスタムコンポーネントの詳細を取得できます。
 
-結果nullではないの場合、結果をObjectからAdMobPartsにキャストしますと、Custom Component情報になります。
-```java
-// adInfoはコールバックonNativeAdLoadFinishで返すAdfurikunNativeAdInfoのインスタンスです
-val result : Object = adInfo.parts
-if (result != null) {
-    val components = result as AdMobParts
+### 実装例
 
-    // AdMobのComponents情報を取る
-    val nativeAd : UnifiedNativeAd = components.detail as UnifiedNativeAd
-}
+<details open>
+<summary><u><b>新しいAdMobバージョン(20.0.0以上)を使用している場合</b></u></summary>
+
+```Java
+private AdfurikunNativeAdLoadListener mLoadListener = new AdfurikunNativeAdLoadListener() {
+    @Override
+    public void onNativeAdLoadFinish(AdfurikunNativeAdInfo adInfo, String appId) {
+        val parts : Object = adInfo.parts
+        if (parts != null) {
+            val components = parts as AdMobParts
+    
+            // AdMobのカスタムコンポーネントを取得
+            val nativeAd : com.google.android.gms.ads.nativead.NativeAd = components.detail as com.google.android.gms.ads.nativead.NativeAd
+// ...
 ```
-#### Custom Componentの組立て
-Custom Component情報から画面を構成するパーツを使ってCustomizeすることが出来ます。
-詳しくはAdMobの公式ドキュメントをご参照ください https://developers.google.com/admob/android/native/advanced?hl=ja<br>
-<span style="color:red;">※アドフリくんのViewable Impressionを発生させるためにAdMobPartsの```setVimpTargetView```に広告ビューをセットアップする必要があります。</span>
 
-#### 新しいバージョン(20.0.0以上)
+</details>
+
+<details>
+<summary><u><b>古いAdMobバージョン(20.0.0未満)を使用している場合</b></u></summary>
+
+```Java
+private AdfurikunNativeAdLoadListener mLoadListener = new AdfurikunNativeAdLoadListener() {
+    @Override
+    public void onNativeAdLoadFinish(AdfurikunNativeAdInfo adInfo, String appId) {
+        val parts : Object = adInfo.parts
+        if (parts != null) {
+            val components = parts as AdMobParts
+    
+            // AdMobのComponents情報を取る
+            val nativeAd : UnifiedNativeAd = components.detail as UnifiedNativeAd
+// ...
+```
+
+</details>
+
+## カスタムコンポーネントを使用した広告表示の実装
+`com.google.android.gms.ads.nativead.NativeAd`<br>
+（AdMobバージョン20.0.0未満の場合は`UnifiedNativeAd`）から、<br>
+広告を構成する各パーツ（静止画、テキスト、URLなど）を取得し、表示をカスタマイズできます。<br>
+詳細については、[AdMobの公式ドキュメント](https://developers.google.com/admob/android/native/advanced?hl=ja)をご確認ください。
+
+さらに、ユーザーが広告を視聴したかどうかを判定するためには、<br>
+`AdMobParts`の`setVimpTargetView`関数に、広告の表示ビューを引数として渡す必要があります。
+
+### 実装例
+
+<details open>
+<summary><u><b>新しいAdMobバージョン(20.0.0以上)を使用している場合</b></u></summary>
 
 ```java
     fun adMobRegisterViewFromNativeAd(context: Context, adMobParts: AdMobParts?, adfurikunNativeAd: AdfurikunNativeAd? = null): View? {
@@ -91,9 +131,10 @@ Custom Component情報から画面を構成するパーツを使ってCustomize�
         return null
     }
 ```
-<br>
+</details>
 
-#### 古いバージョン(20.0.0未満)
+<details>
+<summary><u><b>古いAdMobバージョン(20.0.0未満)を使用している場合</b></u></summary>
 
 ```java
     fun adMobRegisterViewFromNativeAd(context: Context, adMobParts: AdMobParts?, nativeAd: AdfurikunNativeAd? = null): View? {
@@ -156,27 +197,39 @@ Custom Component情報から画面を構成するパーツを使ってCustomize�
         return null
     }
 ```
-詳しい内容は、SDK Sample（KotlinSample）ProjectにあるNativeAdUtils.ktを参考してください。
 
-#### AdChoices配置設定について
-広告読み込みを開始する前にBundleの形でAdChoices配置情報を渡す必要があります。
-<span style="color:red;">※デフォルトでは右上に配置されます。</span>
+</details>
 
-AdChoices配置値 | 説明
+> [!NOTE]
+> 詳しい実装例は、[サンプルアプリのプロジェクトフォルダ](サンプルアプリのビルド#サンプルアプリのプロジェクトフォルダ)の<br>
+> `jp/tjkapp/adfurikunmovierewardsample/NativeAdUtils.kt`を参考してください。
+
+## AdChoicesアイコンの配置設定
+`AdfurikunNativeAd`クラスの初期化時に、AdChoicesアイコンの配置情報を指定した<br>
+`Bundle`インスタンスを作成し、`addCustomEventExtras`関数を使って渡す必要があります。<br>
+特に指定しない場合、デフォルトでアイコンは右上に表示されます。
+
+AdChoicesの配置オプション | 説明
 :--- | :---
 NativeAdOptions.ADCHOICES_TOP_LEFT | 左上
-NativeAdOptions.ADCHOICES_TOP_RIGHT | 右上
+NativeAdOptions.ADCHOICES_TOP_RIGHT | 右上（デフォルト）
 NativeAdOptions.ADCHOICES_BOTTOM_LEFT | 左下
 NativeAdOptions.ADCHOICES_BOTTOM_RIGHT | 右下
 
+### 実装例
+
 ```java
+val nativeAd = AdfurikunNativeAd(activity, "広告枠ID", width, height)
+        
 val option = Bundle()
-option.putInt("adChoices_placement", AdChoices配置値)
-// アドネットワークキー設定について（AdMob：6019、GAM：6060)
+option.putInt("adChoices_placement", "AdChoicesの配置オプション")
+        
+// アドネットワークキー設定について（AdMob：6019, GAM：6060)
 val adNetworkKey = Bundle()
 adNetworkKey.putBundle("6060", option)
+        
 val parent = Bundle()
 parent.putBundle("adnetwork_parameter", adNetworkKey)
-val nativeAd = AdfurikunNativeAd(activity, "appId", width, height)
+        
 nativeAd.addCustomEventExtras(parent)
 ```
