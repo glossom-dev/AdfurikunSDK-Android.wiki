@@ -1,6 +1,8 @@
 # KPI集計について
 
-アドフリくんでは、アプリケーションのアクションをEventとして送信して、KPI分析のデータとして活用することができます。下記の機能についての詳細内容はお問い合わせください。
+アドフリくんSDKでは、アプリケーションで特定のアクションが発生した際、<br>
+そのイベントをアドフリくんのサーバーに送信し、KPI分析のデータとして活用することができます。<br>
+こちらの機能の詳細については、サポートにお問い合わせください。
 
 ## Method説明
 ```Kotlin
@@ -9,9 +11,9 @@ AdfurikunEventSender object
 fun sendApplicationLog(log: ApplicationLog, appId: String)
 ```
 
-ADFEventSenderオブジェクトのMethodとして**sendApplicationLog**という関数があります。enum typeのApplicationLog Typeで定義されているアプリケーションのアクションをパラメータとして呼び出すとアドフリくんSDKはKPI分析用のEventを送信します。
-
-ApplicationLogについては下記のテーブルをご参考ください。
+`AdfurikunEventSender`オブジェクトに`sendApplicationLog`という関数があります。<br>
+`enum class ApplicationLog`で定義されたアクションが発生した際、<br>
+対応する値をパラメータとして指定して関数を呼び出すことで、アドフリくんSDKがKPI分析用のイベントを送信します。
 
 ### アプリケーションアクションの定義について
 
@@ -26,8 +28,8 @@ ApplicationLogについては下記のテーブルをご参考ください。
 |PAGE_ON_SHOW_CM|アプリ側で広告設置しているページが表示された時|
 
 
-## Sample Code
-
+### 実装例
+広告を再生するボタンが表示された際に、以下の処理が行われるように実装します。
 ```Kotlin
 AdfurikunEventSender.sendApplicationLog(
         AdfurikunEventSender.ApplicationLog.SHOW_CM_POPUP,
@@ -37,17 +39,17 @@ AdfurikunEventSender.sendApplicationLog(
 
 ## 再生時の追加情報送信
 
- 再生情報の中にアプリケーションのユーザ情報など追加情報を設定することでKPI分析を行う際により正確・多様な分析ができるようになります。
+広告の再生関数を呼ぶ際、アプリのユーザ情報などの追加情報を`customParams`引数に渡すことで、<br>
+アドフリくんのサーバーに送信され、KPI分析を行う際により正確・多様な分析ができるようになります。
 
- 再生関数のCustom Parameterという引数を使って追加情報送信ができます。
+```Kotlin
+ val customParam = mapOf<String, String>("user_hash" to "abcdef")
+ movieReward.play(customParam)
+```
 
- ```Kotlin
-  val customParam = mapOf<String, String>("user_hash" to "abcdef")
-  movieReward.play(customParam)
- ```
+`customParams`引数はMapタイプで、キーは別途決められたものはありませんので、<br>
+実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは以下の通りです。
 
- Custom ParameterはMapタイプでキーは別途決められたものはありませんので、実装の前にGlossomの担当者とご相談下さい。また、よく使われるキーは下記になります。
-
- |キー|説明|
- | :--: | :-- |
- |user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
+|キー|説明|
+| :--: | :-- |
+|user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
