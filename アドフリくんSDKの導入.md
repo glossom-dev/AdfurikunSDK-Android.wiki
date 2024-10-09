@@ -52,6 +52,12 @@
     apply from: 'libs/adfurikunsdk-support-androidx.gradle'
 ```
 
+- `root/gradle.properties`に以下の記述を追加して下さい。（既に記述済みの場合は不要です）
+```
+android.useAndroidX=true
+android.enableJetifier=true
+```
+
 ## 4. AdMob関連の設定
 
 ### AdMobを利用する場合
