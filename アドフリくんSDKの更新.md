@@ -23,6 +23,11 @@ dependencies {
     implementation 'jp.adfully:adfurikunsdk:x.y.z'
 }
 ```
+
+## ProGuardの設定の更新
+ProGuardを有効にしている場合、proguard-rules.proに記載されたアドフリくんSDK関連の設定を<br>
+[ProGuardの設定](https://github.com/gree-glossom/gls-adfurikunsdk-android-manual/wiki/アドフリくんSDKの導入#5-proguardの設定)の記載の通りに更新してください。
+
 ## 各アドネットワークのアップデートの注意点
 アドネットワークによっては、SDKの更新時に特別な注意が必要な場合があります。<br>
 [[アドネットワークごとの実装方法と注意点]]の各アドネットワークのページに記載されている「注意点」をご確認ください。
