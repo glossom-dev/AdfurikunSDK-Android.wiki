@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.vungle:vungle-ads:7.3.2'
+    implementation 'com.vungle:vungle-ads:7.4.2'
 }
 ```
 

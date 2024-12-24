@@ -1,5 +1,216 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.24.0
+
+### Afio
+
+#### 5.2.27
+- インターステシャル動画広告の非表示時のコールバックが一部呼ばれない不具合を修正
+
+### Five
+
+#### 20240827
+- v2.8.20240806バージョンで発生した動画ファイルを再生できなくなるバグを修正しました。
+- v2.8.20240806バージョンで更新された以下のアップデートを含んでいます。
+  - 対象APIレベル（targetSdkVersion）34に対応しました。
+  - FiveAdInterface.getState APIを非推奨化しました。
+  - com.google.android.material:materialへの依存を追加しました。
+  - 内部ロジックを改善しました。
+
+### Fyber
+
+#### 8.3.3
+- Possible ClassCastException crash related to loading VAST ads in Waterfall
+
+#### 8.3.2
+Added support for Android Privacy Sandbox - Topics API:
+```
+<uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" />
+```
+Added support for Android Privacy Sandbox - Attribution Reporting API:
+```
+<uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+```
+- Added support for AppSetId collection
+- Added support for VAST “skip” tracking event
+- Update targetSdkVersion to 35
+- Set Java source and target compatibility to 1.8 (Java 8)
+- VAST companion UX improvements
+- Various stability fixes and improvements
+
+#### 8.3.1
+- Improved viewability detection of banner ads
+
+### InMobi
+
+#### 10.7.8
+* Support for Publisher Signals
+  * APIs added
+    * InMobiSdk
+      * `fun putPublisherSignals(signals: Map<String, Any>?)`
+      * `fun getPublisherSignals(): Map<String, Any>?`
+      * `fun resetPublisherSignals()`
+* Bug Fixes
+
+### IronSource
+
+#### 8.4.0
+- Android SDK artifacts will be  hosted on MavenCentral in addition to is.com
+- Improve interstitial loading when using LevelPlay with Ad Unit API
+- LevelPlayAdInfo update to include getAdUnitName
+- Impression data API will include getAdFormat,  getAdUnitName and getAdUnitId
+- Add deprecation notice to banner APIs without Ad Unit param  (ironSource package)
+- Add deprecation notice to impressionData.getAdUnit (replaced by getAdFormat) and  impressionData.getLifetimeRevenue()
+- Improve ANRs related to SDK initialization
+
+#### 8.3.0
+- Introduce new APIs for LevelPlay interstitial ads supporting multiple ad units (Alpha)
+- Introduce a new API SetNetworkData to share key-value information directly with networks’ adapters
+
+#### 8.2.1
+- Bug fix related to loading MREC when using LevelPlay Banner API (with Ad Unit ID)
+
+#### 8.2.0
+- Fixed an exception in the CrashReporter when attempting to get the application context.
+- Fixed potential wrong log values related to TCF consent configuration
+- Added adaptive banner support for Levelplay Banner API (with Ad Unit ID)
+
+#### 8.1.0
+- Introduce new APIs for LevelPlay initialization and banner ads supporting Ad Unit (Alpha)
+- Introduce new APIs for ironSource Ads bidding
+- Resolved WebView vulnerability warning message related to the Test Suite
+
+#### 8.0.0
+- Improve banner refresh mechanism (beta)
+- The minimum supported Android OS version is now 4.4 (API level 19)
+- The minimum compatible AdQuality SDK version is 7.19.0
+- The minimum compatible HyperMX adapter version is now 4.3.8
+- Fix potential crashes
+- Find all deprecated and removed APIs <a href="https://developers.is.com/ironsource-mobile/android/8-0-0-api-changes/">here</a><br>.
+
+#### 7.9.0
+- Added crash protection while destroying banners (raised in 7.8.0+)
+- Resolve potential crashes
+
+#### 7.8.1
+- Fix bug related to display ironSource ads when using adaptive banners
+
+#### 7.8.0
+- Improving the banner adaptive support of Google Ad Manager and AdMob through the introduction of a new API
+- Improve consent visibility for publishers using Google CMP (Consent management platform)
+- Bug fix related to complete callback reporting
+- Improve bidding data readiness for ironSource Ads under external mediations
+
+#### 7.7.0
+- Support for Google CMP (Consent management platform)
+
+#### 7.6.1
+- Fixed potential obfuscation collision
+- Bug fix for interstitial and rewarded video under external mediations
+
+#### 7.6.0
+- Optimized loading for interstitial ads.
+- The ironSource SDK now auto initializes the Ad Quality SDK
+- Minimum Kotlin version 1.7.0
+- Support Android API level 33
+- Resolved missing Ad Info content on Load Success Callbacks
+- Resolve hidden X button on ironSource Full Screen Ads
+- Add crash protections
+
+#### 7.5.2
+- Bug fix related to APS integration (Banners, Interstitial and Rewarded Video)
+- Bug fix for using interstitial under external mediations
+- Bug fix related to banner integration under external mediations
+
+#### 7.5.1
+- Bug fix related to the Ad Quality single init activation
+- Fix potential crash when banner is destroyed for the ironSource network
+- Test suite bug fix
+
+#### 7.5.0
+- Interstitial ad upgrades that improve loading and reduce latency
+- Add protection to avoid crashes related to miss configuration issues in Ad Quality
+- Changes in the LURL notifications error code Ids sent to bidding networks
+
+### Maio
+
+#### 2.0.2
+- onClose処理を修正
+
+#### 2.0.1
+- 8.1以下初期化処理クラッシュを修正 
+- ANRによりのクラッシュを修正 
+- ErrorCodeにメジャーコード取得処理
+
+### Mintegral
+
+#### 16.8.8
+- Fix known issues.
+
+#### 16.8.7
+- Merge module
+- Update TargetSDK Version to 33
+
+#### 16.8.6
+- Fix known issues.
+- SDK optimization.
+
+#### 16.8.5
+- Fix known issues.
+
+#### 16.8.4
+- Fix known issues.
+- Fix memory leaks of webview.
+- SDK optimization.
+
+#### 16.8.3
+- Fix known issues.
+
+#### 16.8.2
+- Fix known issues.
+- SDK optimization.
+
+### UnityAds
+
+#### 4.12.4
+- Fixed a crash that occurred when flushing diagnostics events.
+- Fixed a crash that occurred during communication with the Google Play Billing Library.
+- Fixed an issue where the internal state was not set prior to calling IUnityAdsInitializationListener, leading to later session errors.
+
+#### 4.12.3
+- Fixed an issue that caused a NullPointerException on banner show.
+- Fixed an issue with ShowOptions serialization which sometimes caused a crash.
+- Fixed a race condition in getToken that led to null tokens being returned in some cases.
+- Adjusted packaging to allow for better minification when using ProGuard.
+
+#### 4.12.2
+- Fixed an issue with Proguard minification leading to runtime exceptions.
+- Fixed an issue where the billing service disconnections could lead to a crash in some configurations.
+- Fixed an issue where when the activity is destroyed from external sources, the Ad Player still responds with a complete event.
+- Fixed an issue where ad show failures would prevent subsequent ad shows from starting.
+- Fixed an issue where the ad display orientation would not update from the device leading to incorrect end card orientations.
+
+#### 4.12.1
+- Optimized data cache behavior.
+- Improved data fetching timing and efficiency for some services.
+- Improved the Acquire Optimization feature performance.
+
+### Vungle
+
+#### 7.4.2
+Bid token API improvement
+Bug fixes and stability improvements
+
+#### 7.4.1
+- Optimization in SDK initialization
+- Update OMSDK to version 1.5.0
+- Bug fixes and stability improvements
+
+#### 7.4.0
+- InLine ads support
+- First Party Data support
+- Bug fixes and stability improvements
+
 ## Adfurikun 3.23.0
 
 ### AppLovin

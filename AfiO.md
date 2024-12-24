@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.amoad:amoad-sdk:5.2.26'
+    implementation 'com.amoad:amoad-sdk:5.2.27'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
 }
 ```

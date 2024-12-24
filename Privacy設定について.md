@@ -25,14 +25,15 @@
 
  |アドネットワーク|
  | :-: |
+ |AdMob| 
  |AppLovin|
- |UnityAds|
- |Vungle|
- |Pangle|
- |AdMob|
+ |Fyber|
+ |InMobi|
  |IronSource|
  |Mintegral|
- |Fyber|
+ |Pangle|
+ |UnityAds|
+ |Vungle|
 
 
 ## COPPA関連設定方法
@@ -58,14 +59,15 @@ var isChildDirected: Boolean?
 
 |アドネットワーク|
 | :-: |
-|AppLovin|
-|UnityAds|
-|Vungle|
-|Pangle|
 |AdMob|
+|AppLovin|
+|Fyber|
+|InMobi|
 |IronSource|
 |Mintegral|
-|Fyber|
+|Pangle|
+|UnityAds|
+|Vungle|
 
 
 ## Google Families Policy関連設定方法
@@ -91,9 +93,10 @@ var isGoogleFamiliesPolicy: Boolean?
 
 |アドネットワーク|
 | :-: |
+|AdMob|
 |AppLovin|
+|Fyber|
+|InMobi|
+|IronSource|
 |UnityAds|
 |Vungle|
-|AdMob|
-|IronSource|
-|Fyber|

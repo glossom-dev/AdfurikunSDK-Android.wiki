@@ -12,8 +12,6 @@
 | 削除のリクエスト方法 | - |
 
 ## 取得する各ユーザーデータの種類
-
-## 取得する各ユーザーデータの種類
 |カテゴリ|収集有無 / 用途|共有有無 / 用途|一時的処理|収集の必須or選択|
 |:----|:----|:----|:----|:----|
 | | | | | | |
@@ -84,23 +82,25 @@
 |デバイスまたはその他の識別子|収集 / 広告、マーケティング|共有 / 広告、マーケティング|いいえ|必須|
 
 ## 各アドネットワークSDKの収集しているデータについて
-- UnityAds
-  - https://docs.unity.com/ads/GoogleDataSafety.html
-- Maio
-  - https://github.com/imobile-maio/maio-iOS-SDK#収集しているデータについて
-- Vungle
-  - https://support.vungle.com/hc/en-us/articles/5035287250331-Google-Play-Data-Safety-Questionnaire-for-Liftoff-Monetize
-- Five
-  - https://adsnetwork-docs.linebiz.com/fivesdk-android/store-release/google-play-data-safety.html
-- AmoAd
-  - https://github.com/amoad/amoad-android-sdk/wiki/SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89
-- Pangle
-  - https://www.pangleglobal.com/integration/app-privacy-details-gp
 - AdMob
   - https://support.google.com/admob/answer/9755590?hl=ja
-- ironSource
-   - https://developers.is.com/ironsource-mobile/general/googles-data-safety-questionnaire-full/
+- Afio
+  - https://github.com/amoad/amoad-android-sdk/wiki/SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89
+- Five
+  - https://adsnetwork-docs.linebiz.com/fivesdk-android/store-release/google-play-data-safety.html
+- Fyber
+  - https://www.digitalturbine.com/privacy-policy/
+- InMobi
+  - https://advertising.inmobi.com/privacy-policy
+- IronSource
+  - https://developers.is.com/ironsource-mobile/general/googles-data-safety-questionnaire-full/
+- Maio
+  - https://github.com/imobile-maio/maio-Android-SDK#収集しているデータについて
 - Mintegral
   - https://dev.mintegral.com/doc/index.html?file=sdk-m_sdk-android&lang=en
-- Fyber
-   - https://www.digitalturbine.com/privacy-policy/
+- Pangle
+  - https://www.pangleglobal.com/integration/app-privacy-details-gp
+- UnityAds
+  - https://docs.unity.com/ads/GoogleDataSafety.html
+- Vungle
+  - https://support.vungle.com/hc/en-us/articles/5035287250331-Google-Play-Data-Safety-Questionnaire-for-Liftoff-Monetize

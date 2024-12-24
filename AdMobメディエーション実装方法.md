@@ -6,8 +6,10 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 
 ## AdMobメディエーション作成 <a id="admob-01"></a> ##
 ① メニューからメディエーションを選択して「メディエーショングループを作成」を行います。<br>
-② 広告フォーマットとプラットフォームを選択します。
 ![AdMob](images/admob/AdMobMediation1.png)
+
+② 広告フォーマットとプラットフォームを選択します。
+![AdMob](images/admob/AdMobMediation2.png)
 ### 広告種類によるAdMobの広告フォーマット
 
 |広告種類|AdMobの広告フォーマット|
@@ -20,10 +22,10 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 
 
 ③ 広告のソースから「カスタムイベントを追加」を行います。
-![AdMob](images/admob/AdMobMediation2.png)
+![AdMob](images/admob/AdMobMediation3.png)
 
 ④ カスタムイベントの「ラベル」と「eCPM」を設定します。
-![AdMob](images/admob/AdMobMediation3.png)
+![AdMob](images/admob/AdMobMediation4.png)
 
 ⑤ 以下の「広告種類によるClass nameとParameter」を参考に、広告ユニットのマッピングから「Class name」と「Parameter」を設定します。
 ### 広告種類によるClass nameとParameter
@@ -38,7 +40,7 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 |レクタングル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobRectangle|アドフリくんの広告枠ID|
 |モバイルバナー|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobBanner|アドフリくんの広告枠ID|
 
-![AdMob](images/admob/AdMobMediation4.png)
+![AdMob](images/admob/AdMobMediation5.png)
 
 ## 各広告の実装例
 

@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.unity3d.ads:unity-ads:4.12.0'
+    implementation 'com.unity3d.ads:unity-ads:4.12.4'
 }
 ```
 

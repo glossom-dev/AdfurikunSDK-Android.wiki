@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.ironsource.sdk:mediationsdk:7.4.0'
+    implementation 'com.ironsource.sdk:mediationsdk:8.4.0'
 }
 ```
 
