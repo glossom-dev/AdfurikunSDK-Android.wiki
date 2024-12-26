@@ -19,7 +19,7 @@ Maio         | 2.0.2        | OS 4.4(API Level 19)以上 | 3.4.3以上 |○|○|
 Mintegral    | 16.8.8       | OS 4.4(API Level 19)以上 | 3.4.3以上 |○|○|○|○|○|○
 Pangle       | 6.1.0.9      | OS 4.4(API Level 19)以上 | 3.4.3以上 |○|○|○|○|○|○
 UnityAds     | 4.12.4       | OS 4.4(API Level 19)以上 | 4.0.0以上 |○|○|×|○|×|×
-Vungle       | 7.4.2        | OS 4.4(API Level 19)以上 | |○|○|×|×|×|×
+Vungle       | 7.4.2        | OS 4.4(API Level 19)以上 | |○|○|×|○|○|×
 
 ## 検証環境
 
