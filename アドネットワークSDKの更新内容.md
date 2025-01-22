@@ -1,5 +1,21 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 3.24.1
+
+### Fyber
+
+#### 8.3.5
+ - Fixed usage of Android Advertising ID to be compliant with Google Play Ads policy
+
+#### 8.3.4
+ - Improved display ads rendering
+ - Improved full-screen ads rendering
+ - An issue with redirect URLs that contain FYBER_OPEN_BROWSER
+ - Encoding issue with tracking events in iframe and GIF endcards
+ - Possible memory leak
+ - Possible crash related to play-services-ads-identifier:18.2.0 on devices running Android 7 and earlier
+ - Various stability fixes and improvements
+
 ## Adfurikun 3.24.0
 
 ### Afio
