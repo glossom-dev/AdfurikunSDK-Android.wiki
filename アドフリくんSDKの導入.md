@@ -158,13 +158,7 @@ class SampleApplication : Application() {
 
 ## 付録 ##
 
-### A. 64Kを超えるメソッド数に逹した時の設定 <a id="appendix-A"></a> ###
-
-アドフリくんSDKはバージョン1.13.0以降、メソッドの総数が65536を超えました。<br>
-アプリの`minSdkVersion`が20以下に設定されている場合、multidexサポートライブラリが必要になります。<br>
-詳しくは[Android公式ドキュメント](https://developer.android.com/studio/build/multidex?hl=ja#about)をご参考にしてください。
-
-### B. minSdkVersion / compileSdkVersionの設定 <a id="appendix-B"></a> ###
+### A. minSdkVersion / compileSdkVersionの設定 <a id="appendix-B"></a> ###
 
 - `minSdkVersion`(または`minSdk`)は、アプリがサポートする最小限のAndroid OSバージョンを指定します。<br>
   詳しくは[Android公式ドキュメント](https://developer.android.com/studio/publish/versioning?hl=ja#minsdkversion)をご参考にしてください。
