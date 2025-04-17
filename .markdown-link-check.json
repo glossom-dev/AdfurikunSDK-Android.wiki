@@ -1,7 +1,0 @@
-{
-  "checkRelative": true,
-  "baseUrl": ".",
-  "retryOn429": true,
-  "aliveStatusCodes": [200],
-  "timeout": "10s"
-}
