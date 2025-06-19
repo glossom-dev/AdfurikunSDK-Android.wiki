@@ -1,25 +1,37 @@
 問い合わせ時など、詳細なデバッグログが必要の際は、以下の方法で出力をお願いします。
 
-### アドフリくんSDK 3.19.3以上の場合
+### アドフリくんSDK 4.0.0以上の場合
+
+アドフリくんの各広告種類のインスタンスを生成する前に、<br>
+AdfurikunSdk クラスの`setLogLevel`メソッドを呼び出し、ログレベルを設定します。
+
+
+```Kotlin
+fun setLogLevel(logLevel: LogLevel)
+```
+
+LogLevel | ログレベル
+:--- | :---
+`VERBOSE` | 全ログを出力
+`DEBUG` | Debugログを出力
+`INFO` | Informationログを出力
+`WARNING` | 警告ログを出力
+`ERROR` | エラーログを出力
+`SEVERE` | クリティカルログを出力
+`NONE` | ログ出力しない
+
+デフォルトのログレベルは`NONE`になっています。<br>
+アドフリくんの詳細な動作を確認するためには`VERBOSE`に設定してください。
+
+---
+
+### アドフリくんSDK 4.0.0未満の場合
 
 アドフリくんの各広告種類のインスタンスを生成する前に、以下の実装を追加します。
 
 ```
 AdfurikunSdk.setDebugMode(true);
 AdfurikunSdk.setDetailLog(true);
-```
-
-### アドフリくんSDK 3.19.3未満の場合
-
-Manifestファイルに以下を追記します。
-
-```
-<meta-data
-    android:name="adfurikun_detail_log"
-    android:value="true" />
-<meta-data
-    android:name="adfurikun_test"
-    android:value="true" />
 ```
 
 > [!CAUTION]

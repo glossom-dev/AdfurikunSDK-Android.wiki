@@ -17,11 +17,11 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    maven {url "https://jitpack.io" }
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.vungle:vungle-ads:7.4.2'
+    implementation 'com.vungle:vungle-ads:7.5.0'
 }
 ```
 

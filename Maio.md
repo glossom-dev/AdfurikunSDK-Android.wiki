@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.maio:android-sdk-v2:2.0.2@aar'
+    implementation 'com.maio:android-sdk-v2:2.0.4@aar'
 }
 ```
 

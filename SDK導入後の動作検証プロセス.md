@@ -10,36 +10,20 @@
 
 - アプリ起動時にLogcatに出力される、下記のようなログをチェックします。
 ```
-    ************ AdfurikunAdNetworkChecker start ************
-    *********** AppLovin ***********
-    Adapter -- VERIFIED
-    AdNetwork Key : 6000
-    Sdk Version : 12.6.0
-    *** Permission ***
-    android.permission.INTERNET -- VERIFIED
-    android.permission.ACCESS_NETWORK_STATE -- VERIFIED
-    *** Result ***
-    Adapter : OK
-    Activity : OK
-    MetaData : OK
-    Permission : OK
-    *********** Unity Ads ***********
-    Adapter -- VERIFIED
-    AdNetwork Key : 6001
-    Sdk Version : 4.12.0
-    *** Permission ***
-    android.permission.INTERNET -- VERIFIED
-    android.permission.ACCESS_NETWORK_STATE -- VERIFIED
-    *** Result ***
-    Adapter : OK
-    Activity : OK
-    MetaData : OK
-    Permission : OK
-    *********** maio ***********
-    ・
-    ・
-    ・
-    ******** AdfurikunAdNetworkChecker finish ********
+************ AdfurikunAdNetworkChecker start ************
+*********** AppLovin ***********
+Adapter: VERIFIED
+AdNetwork Key: 6000
+Version: 13.2.0
+*********** Unity Ads ***********
+Adapter: VERIFIED
+AdNetwork Key: 6001
+Version: 4.14.2
+*********** maio ***********
+・
+・
+・
+************* AdfurikunAdNetworkChecker end *************
 ```
 - こちらのログから、導入されている各アドネットワークSDKの動作に関する検証結果が確認できます。<br>
   アプリで実際に使用するアドネットワークについて、次の4項目が全て'OK'であることをご確認ください。

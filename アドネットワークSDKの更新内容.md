@@ -1,5 +1,341 @@
 # アドネットワークSDKの更新内容
 
+## Adfurikun 4.0.0
+
+### AppLovin SDKをアップデート（13.2.0）
+
+#### 13.2.0
+- Set minSdk version to 19.
+- Deprecate public APIs that take in Context and/or AppLovinSdk argument.
+- Delete old SDK initialization APIs.
+- Remove catching of exceptions in ad callbacks.
+- Adaptive banner updates to support more networks, please check out our latest docs for details.
+- Update MaxAdView / MAAdView public API to use configuration object to configure adaptive ad views.
+- Fix debug user geography not passed to Google UMP when set via init APIs.
+- Treat test users as non-gdpr if debugUserGeography is set to other.
+- Fix lock screen fullscreen ads failing to display.
+- Fix NoSuchMethodError when creating a segment collection builder.
+
+#### 13.1.0
+- Update AppLovinSdk#getAvailableMediatedNetworks() API to include init status.
+- Deprecate MaxAd#getAdReviewCreativeId() API.
+- Remove deprecated Terms flow.
+- Various crash fixes.
+
+#### 13.0.1
+- Remove Terms Flow.
+- Fix AppLovin Exchange Native Ads always return aspect ratio 0 in MaxNativeAd#getMediaContentAspectRatio().
+- Fix issue in external mediations: No static method builder(Ljava/lang/String;Landroid/content/Context;)Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration$Builder; in class Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;.
+
+#### 13.0.0
+- Removed COPPA support.
+- Remove several deprecated APIs.
+- Fix unable to select native networks in test mode in Mediation Debugger.
+
+### Afio SDKをアップデート（5.2.30）
+
+#### 5.2.30
+- 広告配信用APIのドメインを変更
+
+#### 5.2.29
+- 一部動画で再生完了通知ができていない不具合を修正しました。
+- 既存機能に影響はございません。
+
+### Fyber SDKをアップデート（8.3.7）
+
+#### 8.3.7
+- Playable full-screen ads improvements
+- VAST Companion improvements
+- Removed AppSetId collection
+- Crash related to a certain scenario of VAST ads: java.lang.IllegalStateException: The specified child already has a parent. You must call removeView() on the child's parent first
+- Crash related to webview on certain devices: java.lang.NullPointerException: Attempt to invoke interface method'java.lang.String org.chromium.content_public.browser.WebContents.getUrl()' on a null object reference
+- Various stability fixes
+
+#### 8.3.6
+- Enhanced VAST ads experience
+- Ad rendering in edge-to-edge mode on Android 15 devices
+- Various stability fixes
+
+### InMobi SDKをアップデート（10.8.3）
+
+#### 10.8.3
+- Added support for MRAID 3.0
+- Includes support for exposureChange, MRAID_ENV, audioVolumeChange APIs
+- Minor upgrades in ad experience
+- Upgraded Open Measurement ( OM ) SDK to 1.5.2
+- Improved memory management
+- Deprecation of getSignals and PreloadManager API
+- APIs Deprecated
+  - InMobiBanner
+    - public String getSignals()
+    - public PreloadManager getPreloadManager()
+  - InMobiInterstitial
+    - public String getSignals()
+    - public PreloadManager getPreloadManager()
+  - InMobiNative
+    - public String getSignals()
+    - public PreloadManager getPreloadManager()
+- Bug Fixes
+
+#### 10.8.2
+- Added support for Android 35
+- Bug Fixes
+
+#### 10.8.0
+- Bug Fixes
+
+### IronSource SDKをアップデート（8.8.0）
+
+#### 8.8.0
+- Improve banner refresh rate accuracy when using Multiple Ad Units APIs. Note: This may change the refresh rate as experienced by users today.
+- Fix AdInfo callbacks alignment with ILR postbacks for banners in Multiple Ad Units APIs
+- Fix duplicate callbacks for rewarded ads in Multiple Ad Units APIs
+
+#### 8.7.0
+- Add an identifier to each ad object created under Ad Unit API integration
+- Add Xcode 16.1 support
+- Change the minimum supported iOS version to iOS 13
+- Improve performance for rewarded ads under Ad Units APIs
+- Fix crashes for iOS 17 users
+- Fix a bug related to custom networks display in Test Suite
+
+#### 8.6.1
+- Fix banner refresh logic when using short intervals for Ad Units APIs
+- Fix missing LevelPlayAdInfo data when loading the first banner using Ad Units APIs
+
+#### 8.6.0
+- Performance improvements for Rewarded Ads when using the Ad Units APIs
+- SDK requires min Xcode 16
+- Reduce load time of banner and interstitial ads when using the Ad Units APIs
+- Add Creative ID as part of ILR callbacks
+- Fix Pause API to be supported before and after Load (prevent auto refresh of banner ads)
+- Prevent banner automatic refresh in Test Suite
+- Fix a bug, allow Account and App Level Info to be shared correctly with custom adapters
+- Fix a bug, related to duplicate NURL reporting, when using the Ad Unit APIs
+- Resolved an issue where a banner could be loaded but not visible in the Test Suite
+
+#### 8.5.1
+- Fix a potential bug that might degrade performance when using Multiple Ad Unit APIs on SDK 8.3.0+
+
+#### 8.5.0
+- Rewarded support for multiple ad units (alpha)
+- Integration test suite support for Rewarded multiple ad units
+- LevelPlay Ad Info callbacks will support estimated CPM for the Google network. The Impression data callback (ILR) will continue to include the exact bid
+- Update Open Measurement SDK version to 1.5.2
+- Xcode 16 support
+- Add deprecation notice to the Age and Gender segment APIs
+- Add deprecation notice to interstitial APIs without Ad Unit param
+
+#### 8.4.0
+- Support for adapter ranges: each ad network adapter will now be compatible with a range of ironSource SDK versions.
+- Improve interstitial loading when using LevelPlay with Ad Unit API
+- LevelPlayAdInfo update to include getAdUnitName
+- Impression data API will include ad_format, ad_unit_name and ad_unit_id, add deprecation to ad_unit parameter (replaced by ad_format)
+- Add deprecation notice to banner APIs without Ad Unit param  (ironSource package)
+- Fixed a bug preventing Banner iOS for being refreshed when using LevelPlay with Ad Unit API
+- Fixed a bug related to event reporting when using LevelPlay with Ad Unit API
+- Fix a bug, to ensure delegate nativeAdDidFailToLoad will be fired correctly
+- Added iOS support for Xcode 15.4.
+
+#### 8.3.0
+- Introduce new APIs for LevelPlay interstitial ads supporting multiple ad units (Alpha)
+- Introduce a new API SetNetworkData to share key-value information directly with networks’ adapters
+- Resolved an issue where exiting the Test Suite on iOS could lead to a crash
+
+#### 8.2.0
+- Resolved an issue where using the Test Suite in landscape orientation on iOS could lead to a crash.
+- Fixed potential wrong log values related to TCF consent configuration
+- Fixed potential crashes
+- Added adaptive banner support for Levelplay Banner API (with Ad Unit ID)
+
+### Mintegral SDKをアップデート（16.9.7）
+
+#### 16.9.7
+1. fix issues
+
+#### 16.9.6
+1. fix issues
+2. fix issues
+
+#### 16.9.5 
+1. fix issues
+
+#### 16.9.4
+1. fix issues
+
+#### 16.9.3
+1. fix issues
+
+#### 16.9.2
+1. fix issues
+
+#### 16.9.1
+1. Bug fix and performance improvement.
+
+#### 16.8.9
+1. Opt Metric.
+2. Fix bugs.
+
+### Pangle SDKをアップデート（7.1.0.8）
+
+#### 7.1.0.8
+- Enhancement and Others
+> Optimize advertising style
+
+#### 7.1.0.7
+- Enhancement and Others
+> Fix the problem of 'Caused by: java.lang.UnsatisfiedLinkError: dlopen failed 'libtt_ugen_layout.so' not found' caused by calling getDecorView
+
+#### 7.1.0.6
+- Enhancement and Others
+> Supplement biddingtoken information
+
+#### 7.1.0.5
+- Enhancement and Others
+> Fix the occasional 'java.lang.RuntimeException: Window couldn't find content container view' problem caused by calling getDecorView
+
+#### 7.1.0.4
+- 【Important】There are multiple API changes starting from v7.1.x.x. For details, please see the integration docs.
+  https://www.pangleglobal.com/integration/integrate-pangle-sdk-for-android
+  https://www.pangleglobal.com/integration/android-initialize-pangle-sdk
+  https://www.pangleglobal.com/integration/android-banner-ads-sdk
+  https://www.pangleglobal.com/zh/integration/error-code
+  Enhancement and Others
+> Starting from v7.1.x.x, use implementation ('com.pangle.global:pag-sdk:7.1.x.x') import pangle sdk; deprecated ('com.pangle.global:ads-sdk:x.x.x.x')
+> Adaptive Banner Ads: We have added adaptive banner ads to enhance advertising effectiveness. The PAGBannerSize class now includes the following methods:
+- getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, width)
+- getCurrentOrientationInlineAdaptiveBannerAdSize(context, width)
+- getInlineAdaptiveBannerAdSize(width, maxHeight)
+The PAGBannerAd class now includes a new method: getBannerSize();
+> Added API PAGConfig.Builder().setPAConsent(PAGConstant.PAGPAConsentType.PAG_PA_CONSENT_TYPE_CONSENT)
+> Added errorcode -19、10004，Please refer to the documentation for details.
+> Deprecated apis setChildDirected(@PAGConstant.PAGChildDirectedType int coppa)、setDoNotSell(@PAGConstant.PAGDoNotSellType int ccpa)
+> Fixed the titlebar issue of ad display
+> Optimize banner audio mode
+
+#### 6.5.0.8
+- Enhancement and Others
+> Fixed the titlebar issue of ad display
+> Optimized ad memory usage
+
+#### 6.5.0.6
+- Enhancement and Others
+> Added recyclerView control to monitor tracking points
+> Optimized the default bottom-line value of app measurement
+
+#### 6.5.0.5
+- Enhancement and Others
+> Fixed issues where listening for volume changes and retrieving video duration occasionally caused ANR
+
+#### 6.5.0.4
+- Enhancement and Others:
+> Compatible with Android 15: Removed the call to 'getNavigationBarColor' API to improve compatibility.
+
+#### 6.5.0.3
+- Enhancement and Others:
+> Optimize the problem of the close button being blocked on occasional models
+> Optimize ad image loading memory
+
+#### 6.4.0.7
+- Enhancement and Others:
+> Optimize the problem of the close button being blocked on occasional models
+
+#### 6.4.0.6
+- Enhancement and Others:
+> Optimize the display of virtual navigation key scenes
+
+#### 6.4.0.5
+- Enhancement and Others:
+> Optimize RV reward issuance time
+
+#### 6.4.0.4
+- Enhancement and Others:
+> Optimize the playable ad video material
+
+#### 6.4.0.3
+- Enhancement and Others:
+> Optimize ad display style
+> Optimize occasional NPE issues
+
+#### 6.4.0.2
+- Enhancement and Others:
+> Add better support for native running on 16KB devices. For more info, see here: https://developer.android.com/guide/practices/page-sizes#build
+> Optimize occasional NPE and ANR issues
+> Optimize image loading memory
+
+#### 6.3.0.4
+- Enhancement and Others:
+> Optimize the logic of ads preloading
+> Occasional bug fixes
+
+#### 6.3.0.3
+- Enhancement and Others:
+> Optimize the return of native ad titles and descriptions
+> Optimize the video playback experience
+
+#### 6.3.0.2
+- Enhancement and Others:
+> Open ads supports client bidding
+> Optimization of ads style and rendering capability
+> SDK performance optimization
+
+#### 6.2.0.8
+- Enhancement and Others:
+> Occasional bug fixes
+
+#### 6.2.0.7
+- Enhancement and Others:
+> Optimize log output
+
+#### 6.2.0.6
+- Enhancement and Others:
+> Fix the error log output problem when upgrading from v5.7.0.0 to v5.9.0.0 and above
+
+#### 6.2.0.5
+- Enhancement and Others:
+> Fix occasional IndexOutOfBoundsException and NullPointerException issues
+
+#### 6.2.0.4
+- Enhancement and Others:
+> Fix experience issues caused by cached ads
+
+#### 6.1.0.9
+- Enhancement and Others:
+> Optimize ad redirection
+
+### UnityAds SDKをアップデート（4.14.2）
+
+#### 4.14.2
+- Enhanced error reporting for publisher edge cases.
+- Upgraded Protobuf dependency from v3.21.12 to v3.25.6 to address a known security vulnerability.
+
+#### 4.14.0
+- Added the feature to promote an offerwall from within video placements.
+
+#### 4.13.2
+- No change.
+
+#### 4.13.1
+- Fixed a crash that could occur when attempting to re-initialize the SDK inside the initialization complete callback.
+
+#### 4.13.0
+- Fixed a potential Null Pointer Error for Banners.
+- Fixed a potential deserialization issue in the Android Player.
+- Improved reporting for initialization failures.
+- Fixed an issue with operative message event retries following an error message.
+- Improved data requests to simplify reporting complexity.
+
+#### 4.12.5
+- Fixed an issue to improve internal counters.
+
+### Vungle SDKをアップデート（7.5.0）
+
+#### 7.5.0
+- SDK Updates and Bug Fixes
+
+#### 7.4.3
+- SDK Updates and Bug Fixes
+
 ## Adfurikun 3.24.1
 
 ### Fyber

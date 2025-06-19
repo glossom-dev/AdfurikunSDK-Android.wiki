@@ -6,12 +6,12 @@
 
 ## Method説明
 ```Kotlin
-AdfurikunEventSender object
+AdfurikunApplicationLogSender object
 
 fun sendApplicationLog(log: ApplicationLog, appId: String)
 ```
 
-`AdfurikunEventSender`オブジェクトに`sendApplicationLog`という関数があります。<br>
+`AdfurikunApplicationLogSender`オブジェクトに`sendApplicationLog`という関数があります。<br>
 `enum class ApplicationLog`で定義されたアクションが発生した際、<br>
 対応する値をパラメータとして指定して関数を呼び出すことで、アドフリくんSDKがKPI分析用のイベントを送信します。
 
@@ -31,8 +31,8 @@ fun sendApplicationLog(log: ApplicationLog, appId: String)
 ### 実装例
 広告を再生するボタンが表示された際に、以下の処理が行われるように実装します。
 ```Kotlin
-AdfurikunEventSender.sendApplicationLog(
-        AdfurikunEventSender.ApplicationLog.SHOW_CM_POPUP,
+AdfurikunApplicationLogSender.sendApplicationLog(
+        AdfurikunApplicationLogSender.ApplicationLog.SHOW_CM_POPUP,
         appId
 )
 ```
@@ -53,3 +53,18 @@ AdfurikunEventSender.sendApplicationLog(
 |キー|説明|
 | :--: | :-- |
 |user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
+
+## DAUの計測
+
+アプリケーション起動時に`AdfurikunSdk.logApplicationLaunched`関数を呼び出す事で、より正確なDAUを計測できます。
+
+```Kotlin
+    val appIdList = mutableListOf("000000000", "111111111", "222222222")
+    val userId = "test_user_id"
+    AdfurikunSdk.logApplicationLaunched(appIdList, userId)
+```
+
+|パラメータ|説明|
+| :--: | :-- |
+|appIdList|DAUを計測する全ての広告枠IDを含む配列|
+|userId|アプリケーション側で発行する、ユーザーを一意に識別するID。<br>`null`を指定した場合は、アドフリくんSDK側で自動的に発行されるIDが使用されます|

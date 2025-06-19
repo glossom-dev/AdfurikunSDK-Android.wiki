@@ -19,11 +19,11 @@ build.gradleに下記の内容を追加してください。
 
 ```groovy
 repositories {
-    maven { url 'https://android-sdk.is.com/' }
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.ironsource.sdk:mediationsdk:8.4.0'
+    implementation 'com.unity3d.ads-mediation:mediation-sdk:8.8.0'
 }
 ```
 
