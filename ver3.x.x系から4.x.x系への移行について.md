@@ -2,6 +2,23 @@
 ver3.x.x系から4.x.x系への移行に際して、一部のAPIが変更または廃止されました。<br>
 以下の内容を確認し、必要に応じてコードの修正を行ってください。
 
+## 全広告タイプ
+### 廃止されるAPI
+* `AdfurikunMovieReward`
+* `AdfurikunInter`
+* `AdfurikunAppOpenAd`
+* `AdfurikunNativeAd`
+* `AdfurikunBanner`
+* `AdfurikunRectangle`
+
+上記のクラスで下記のAPIが廃止になります。
+アプリ側で呼び出している場合は、ソースコードから除去してください。
+
+- `onStart()`
+- `onResume()`
+- `onPause()`
+- `onStop()`
+
 ## リワード広告
 ### 変更されるAPI
 `AdfurikunMovieReward`
