@@ -14,11 +14,11 @@ Applovin     | 13.2.0       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ 
 Five         | 2.8.20240827 | OS 5.0(API Level 21)以上 | ○ | ○ | × | × | × | ×
 Fyber        | 8.3.7        | OS 4.1(API Level 16)以上 | ○ | ○ | × | ○ | ○ | ×
 InMobi       | 10.8.3       | OS 4.1(API Level 16)以上 | ○ | ○ | × | ○ | ○ | ×
-IronSource   | 8.8.0        | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
+IronSource   | 8.10.0       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
 Maio         | 2.0.4        | OS 4.4(API Level 19)以上 | ○ | ○ | × | × | × | ×
 Mintegral    | 16.9.7       | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
 Pangle       | 7.1.0.8      | OS 4.1(API Level 16)以上 | ○ | ○ | ○ | ○ | ○ | ○
-UnityAds     | 4.14.2       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
+UnityAds     | 4.16.1       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
 Vungle       | 7.5.0        | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ | ○ | ×
 
 ## 検証環境
