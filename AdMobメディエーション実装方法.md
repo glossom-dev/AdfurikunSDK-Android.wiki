@@ -16,6 +16,7 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 | :-: | :-: |
 |動画リワード|リワード|
 |インタースティシャル|インタースティシャル|
+|アプリ起動時広告|アプリ起動|
 |ネイティブ|ネイティブアドバンス|
 |レクタングル|バナー|
 |モバイルバナー|バナー|
@@ -36,579 +37,153 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 | :-: | :-: | :-: |
 |動画リワード|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobReward|アドフリくんの広告枠ID|
 |インタースティシャル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobInterstitial|アドフリくんの広告枠ID|
+|アプリ起動時広告|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobAppOpenAd|アドフリくんの広告枠ID|
 |ネイティブ|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobNativeAd|アドフリくんの広告枠ID|
 |レクタングル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobRectangle|アドフリくんの広告枠ID|
 |モバイルバナー|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobBanner|アドフリくんの広告枠ID|
 
 ![AdMob](images/admob/AdMobMediation5.png)
 
-## 各広告の実装例
+## AdMobの実装
 
-### 新しいバージョン(20.0.0以上)
+AdMobの実装方法通りにアプリケーションの方で実装をしてください。<br>
+[AdMobの実装マニュアル](https://developers.google.com/admob/android/quick-start?hl=ja)<br>
 
-① 動画リワード<a id="admob-02"></a>
-```java
-// RewardedAdインスタンス変数を定義
-RewardedAd mRewardedAd;
-// 読み込み状態通知リスナーを定義
-RewardedAdLoadCallback mLoadListener = new RewardedAdLoadCallback() {
-        @Override
-        public void onAdLoaded(@NonNull RewardedAd rewardedAd) {
-			// 広告読み込み完了時に呼ばれる。
-			mRewardedAd = rewardedAd;
-        }
+## アドフリくんSDKの機能設定
 
-        @Override
-        public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-			// 広告読み込み失敗時に呼ばれる。
-			mRewardedAd = null;
-        }
-};
-// 獲得した報酬状態通知リスナーを定義
-OnUserEarnedRewardListener mRewardedListener = new OnUserEarnedRewardListener() {
-        @Override
-        public void onUserEarnedReward(@NonNull RewardItem rewardItem) {
-            // 広告再生完了時に呼ばれる。
-        }
-};
-// 再生状態通知リスナーを定義
-FullScreenContentCallback mPlayListener = new FullScreenContentCallback() {
-        @Override
-        public void onAdShowedFullScreenContent() {
-            // 広告再生開始時に呼ばれる。
-        }
+AdMobメディエーションでアドフリくんSDKがサポートする機能を使う場合には、AdfurikunAdnetworkExtra Classを使うことで実装ができます。
 
-        @Override
-        public void onAdDismissedFullScreenContent() {
-            // 広告を閉じた時に呼ばれる。
-			mRewardedAd = null;
-        }
+1. AdfurikunAdMobOptions Objectを生成して必要なPropertyを設定します。
 
-        @Override
-        public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
-            // 広告再生失敗時に呼ばれる。
-			mRewardedAd = null;
-        }
-};
+```Kotlin
+val adfAdMobRequest = AdfurikunAdMobOptions()
+adfAdMobRequest.setDebugMode(true)
+adfAdMobRequest.setLoadTimeout(3.0f)
 ```
 
-```java
-●広告の読み込みを開始する
-if (mRewardedAd == null) {
-    RewardedAd.load(this, 広告ユニットID, AdManagerAdRequest.Builder().build(), loadListener);
-}
-●広告の再生開始する
-if (mRewardedAd != null) {
-	mRewardedAd.setFullScreenContentCallback(mPlayListener);
-	mRewardedAd.show(activity, mRewardedListener);
-}
+アドフリくんの機能とPropertyは次のようになっています。
+
+---
+
+```Kotlin
+fun setDebugMode(isDebugMode: Boolean)
 ```
-<br>
-② インタースティシャル<a id="admob-03"></a><br>
+Debug Log出力有無を設定します。アドフリくんの動作を確認するためにはTrueに設定してください。
 
-```java
-// InterstitialAdインスタンス変数を定義
-InterstitialAd mInterstitialAd;
-// 読み込み状態通知リスナーを定義
-InterstitialAdLoadCallback mLoadListener = new InterstitialAdLoadCallback() {
-        @Override
-        public void onAdLoaded(@NonNull InterstitialAd interstitialAd) {
-			// 広告読み込み完了時に呼ばれる。
-			mInterstitialAd = interstitialAd;
-        }
+---
 
-        @Override
-        public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-			// 広告読み込み失敗時に呼ばれる。
-			mInterstitialAd = null;
-        }
-};
-// 再生状態通知リスナーを定義
-FullScreenContentCallback mPlayListener = new FullScreenContentCallback() {
-        @Override
-        public void onAdShowedFullScreenContent() {
-            // 広告再生開始時に呼ばれる。
-        }
-
-        @Override
-        public void onAdDismissedFullScreenContent() {
-            // 広告を閉じた時に呼ばれる。
-			mInterstitialAd = null;
-        }
-
-        @Override
-        public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
-            // 広告再生失敗時に呼ばれる。
-			mInterstitialAd = null;
-        }
-};
+```Kotlin
+fun setLoadTimeout(timeout: Float)
 ```
+広告読み込みのタイムアウトを設定します。単位は秒になっています。
 
-```java
-●広告の読み込みを開始する
-if (mInterstitialAd == null) {
-    InterstitialAd.load(this, 広告ユニットID, AdManagerAdRequest.Builder().build(), loadListener);
-}
-●広告の再生開始する
-if (mInterstitialAd != null) {
-	mInterstitialAd.setFullScreenContentCallback(mPlayListener);
-	mInterstitialAd.show(activity);
-}
+---
+
+```Kotlin
+fun setHasUserConsent(hasUserConsent: Boolean)
 ```
-<br>
+GDPR関連の設定を行います。EU圏内のユーザーの場合のみ設定が必要で、それ以外の地域では設定を行わないか、null を指定してください。
 
-③ ネイティブ<a id="admob-04"></a><br>
+パラメータ | 説明
+ :--- | :---
+ `true` | EU 圏内のユーザーが個人情報の使用に同意している
+ `false` | EU 圏内のユーザーが個人情報の使用に同意していない
 
-```java
-// AdLoaderインスタンス変数を定義
-AdLoader mAdLoader;
-// 広告読み込み状態通知リスナーを定義
-NativeAd.OnNativeAdLoadedListener mLoadListener = new NativeAd.OnNativeAdLoadedListener() {
-        @Override
-        public void onNativeAdLoaded(NativeAd nativeAd) {
-			// 広告読み込み完了時に呼ばれる。
-			// NativeAd利用して広告を組み立てる。
-			// https://developers.google.com/admob/android/native/templates
-        }
-}
-// 広告表示状態通知リスナーを定義
-AdListener mShowListener = new AdListener() {
-        @Override
-        public void onAdLoaded() {
-			// 広告読み込み完了時に呼ばれる。（OnNativeAdLoadedListener利用するため使わない）
-        }
+---
 
-        @Override
-        public void onAdFailedToLoad(LoadAdError adError) {
-			// // 広告読み込み失敗時に呼ばれる。
-        }
-
-        @Override
-        public void onAdOpened() {
-			// 広告表示時に呼ばれる。
-        }
-
-		@Override
-        public void onAdImpression() {
-			// 広告表示時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClosed() {
-			// 広告を閉じた時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClicked() {
-			// 広告をクリックした時に呼ばれる。
-        }
-}
-@Override
-protected void onCreate(Bundle bundle) {
-	●ネイティブのインスタンス生成と通知リスナーの設定
-	// ネイティブのインスタンスを生成
-	mAdLoader = AdLoader.Builder(context, 広告ユニットID)
-			// 広告読み込み状態通知リスナーを設定
-			.forNativeAd(mLoadListener)
-			// 広告表示状態通知リスナーを設定
-			.withAdListener(mShowListener)
-			.build();
-}
+```Kotlin
+fun setChildDirected(isChildDirected: Boolean)
 ```
-```java
-●広告の読み込みを開始する
-if (!mAdLoader.isLoading()) {
-	Bundle customEventExtras = new Bundle();
-	customEventExtras.putInt(AdfurikunAdMobNativeAd.CUSTOM_EVENT_KEY_WIDTH, width);
-	customEventExtras.putInt(AdfurikunAdMobNativeAd.CUSTOM_EVENT_KEY_HEIGHT, height);
-	AdRequest adRequest = AdRequest.Builder()
-			.addCustomEventExtrasBundle(AdfurikunAdMobNativeAd.class, customEventExtras)
-			.build();
-	mAdLoader.loadAd(adRequest);
-}
+COPPA関連内容を設定します。COPPA対応が必要な場合のみ設定をしてください。
+
+パラメータ | 説明
+:--- | :---
+`true` | COPPA に準拠し、個人情報を使用せずに広告を配信する
+`false` | COPPA の対象外として、個人情報を利用した広告配信が可能になる
+
+---
+
+```Kotlin
+fun setGoogleFamiliesPolicy(isGoogleFamiliesPolicy: Boolean)
 ```
-<span style="color:red;">※ネイティブは読み込み時に広告サイズをアダプター側に渡す必要があります。</span><br><br>
-④ レクタングル・バナー<a id="admob-05"></a><br>
+Google Families Policy関連内容を設定します。Google Families Policy対応が必要な場合のみ設定をしてください。
 
-```java
-// PublisherAdViewインスタンス変数を定義
-AdManagerAdView mAdManagerAdView;
-// 状態通知リスナーを定義
-AdListener mListener = new AdListener() {
-         @Override
-        public void onAdLoaded() {
-			// 広告読み込み完了時に呼ばれる。
-        }
+パラメータ | 説明
+:--- | :---
+`true` | Google Families Policy に準拠し、個人情報を使用せずに広告を配信する<br>（13 歳未満の子供向け、または子供を含むすべてのユーザー向けアプリ）
+`false` | Google Families Policy の対象外として、個人情報を利用した広告配信が可能になる
 
-        @Override
-        public void onAdFailedToLoad(LoadAdError adError) {
-			// // 広告読み込み失敗時に呼ばれる。
-        }
+---
 
-        @Override
-        public void onAdOpened() {
-			// 広告表示時に呼ばれる。
-        }
+```Kotlin
+fun setApplicationForChild(isApplicationForChild: Boolean)
+```
+アプリケーションが子供向けの場合、特定のAdnetworkが動作しないようにします。
 
-		@Override
-        public void onAdImpression() {
-			// 広告表示時に呼ばれる。
-        }
+現在のアドフリくんSDKでは次のアドネットワークが対象になります。
 
-        @Override
-        public void onAdClosed() {
-			// 広告を閉じた時に呼ばれる。
-        }
+停止されるアドネットワーク | 
+:--- | 
+AppLovin | 
 
-        @Override
-        public void onAdClicked() {
-			// 広告をクリックした時に呼ばれる。
-        }
-}
+---
 
-@Override
-protected void onCreate(Bundle bundle) {
-	●レクタングル・バナーのインスタンス生成と通知リスナーの設定
-	// レクタングル・バナーのインスタンスを生成
-	mAdManagerAdView = new AdManagerAdView(context);
-	// 広告サイズを設定（レクタングル：AdSize.MEDIUM_RECTANGLE、バナー：AdSize.BANNER）
-	mAdManagerAdView.setAdSizes(広告サイズ);
-	// 広告ユニットIDを設定
-	mAdManagerAdView.setAdUnitId(広告ユニットID);
-	// 状態通知リスナーを設定
-	mAdManagerAdView.setAdListener(mListener);
-	// レクタングル・バナービューを貼る
-	containerView.addView(mPublisherAdView);
-}
+```Kotlin
+fun setCustomParams(customParams: Map<String, String>?)
+```
+再生時に送信する分析用のデータを設定します。設定が必要な場合は、アドフリくん担当者と相談のうえでご利用ください。
+
+---
+
+```Kotlin
+fun setSoundState(soundState: Boolean)
+```
+広告の音を出力設定をします。デフォルト設定ではリワード、インタースティシャルは音有り、ネイティブは音無しです。
+
+パラメータ | 説明
+:--- | :---
+`true` | 再生時にMute状態にする
+`false` | 音が出るようにする
+
+---
+
+```Kotlin
+fun setNativeAdSize(width: Int, height: Int)
+```
+ネイティブ広告のサイズ設定をします。
+
+パラメータ | 説明
+:--- | :---
+`width` | 広告の横幅
+`height` | 広告の縦幅
+
+---
+
+AdMobがTest Modeとして動作すると、アドフリくんも同じくTest Modeとして動作します。Test Modeをオンにする方法についてはAdMobのマニュアルを参考してください。
+
+2. 生成したObjectをAdManagerAdRequest Objectに設定します。
+
+前の手順で生成したAdfurikunAdMobOptions ObjectをGADRequest Objectに設定します。
+
+```Kotlin
+val builder = AdManagerAdRequest.Builder()
+val adfAdMobRequest = AdfurikunAdMobOptions()
+builder.addNetworkExtrasBundle(AdfurikunAdMobReward::class.java, adfAdMobRequest.createExtrasBundle())
 ```
 
-```java
-●Activityのライフサイクルに合わせて状態を管理
-@Override
-protected void onResume() {
-	super.onResume();
-    mAdManagerAdView.resume();
-}
-@Override
-protected void onPause() {
-	mAdManagerAdView.pause();
-	super.onPause();
-}
-@Override
-protected void onDestroy() {
-	mAdManagerAdView.destroy();
-	super.onDestroy();
-}
-```
+広告種類 | AdapterClass
+:--- | :---
+動画リワード | AdfurikunAdMobReward::class.java
+インタースティシャル | AdfurikunAdMobInterstitial::class.java
+アプリ起動時広告 | AdfurikunAdMobAppOpenAd::class.java
+ネイティブ | AdfurikunAdMobNativeAd::class.java
+レクタングル | AdfurikunAdMobRectangle::class.java
+モバイルバナー | AdfurikunAdMobBanner::class.java
 
-```java
-●広告の読み込みを開始する
-if (!mAdManagerAdView.isLoading()) {
-	AdManagerAdRequest adRequest = AdManagerAdRequest.Builder().build();
-	mAdManagerAdView.loadAd(adRequest);
-}
-```
-<br>
+3. 各広告タイプの読み込みを行う際にAdManagerAdRequestをパラメータとして設定します。
 
-### 古いバージョン(20.0.0未満)
+広告の読み込みを行うときのパラメータとしてAdManagerAdRequestを設定します。
 
-① 動画リワード<a id="admob-02"></a>
-```java
-// RewardedVideoAdインスタンス変数を定義
-RewardedVideoAd mRewardedVideoAd;
-// 状態通知リスナーを定義
-RewardedVideoAdListener mListener = new RewardedVideoAdListener() {
-        @Override
-        public void onRewardedVideoAdLoaded() {
-			// 広告読み込み完了時に呼ばれる。
-        }
-
-        @Override
-        public void onRewardedVideoAdFailedToLoad(int errorCode) {
-			// 広告読み込み失敗時に呼ばれる。
-        }
-
-        @Override
-        public void onRewardedVideoAdOpened() {
-			// 広告表示時に呼ばれる。
-        }
-
-        @Override
-        public void onRewardedVideoStarted() {
-			// 広告再生開始時に呼ばれる。
-        }
-
-        @Override
-        public void onRewardedVideoCompleted() {
-			// 広告再生完了時に呼ばれる。
-        }
-
-        @Override
-        public void onRewardedVideoAdClosed() {
-			// 広告を閉じた時に呼ばれる。
-        }
-
-        @Override
-        public void onRewarded(RewardItem rewardItem) {
-			// 動画リワード広告がリワードをトリガーした時に呼ばれる。
-        }
-
-        @Override
-        public void onRewardedVideoAdLeftApplication() {
-			// 広告がアプリケーションを離れた時に呼ばれる。
-        }
-}
-@Override
-protected void onCreate(Bundle bundle) {
-	●動画リワードのインスタンス生成と通知リスナーの設定
-	// 動画リワードのインスタンスを生成
-	mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(context);
-	// 状態通知リスナーを設定
-	mRewardedVideoAd.setRewardedVideoAdListener(mListener);
-}
-```
-
-```java
-●Activityのライフサイクルに合わせて状態を管理
-@Override
-protected void onResume() {
-	super.onResume();
-    mRewardedVideoAd.resume(context);
-}
-@Override
-protected void onPause() {
-	mRewardedVideoAd.pause(context);
-	super.onPause();
-}
-@Override
-protected void onDestroy() {
-	mRewardedVideoAd.destroy(context);
-	super.onDestroy();
-}
-```
-
-```java
-●広告の読み込みを開始する
-if (!mRewardedVideoAd.isLoaded()) {
-	AdRequest adRequest = AdRequest.Builder().build();
-	mRewardedVideoAd.loadAd(広告ユニットID, adRequest);
-}
-●広告の再生開始する
-if (mRewardedVideoAd.isLoaded()) {
-	mRewardedVideoAd.show();
-}
-```
-<br>
-② インタースティシャル<a id="admob-03"></a><br>
-
-```java
-// InterstitialAdインスタンス変数を定義
-InterstitialAd mInterstitialAd;
-// 状態通知リスナーを定義
-AdListener mListener = new AdListener() {
-        @Override
-        public void onAdLoaded() {
-			// 広告読み込み完了時に呼ばれる。
-        }
-
-        @Override
-        public void onAdFailedToLoad(int errorCode) {
-			// // 広告読み込み失敗時に呼ばれる。
-        }
-
-        @Override
-        public void onAdOpened() {
-			// 広告表示時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClosed() {
-			// 広告を閉じた時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClicked() {
-			// 広告をクリックした時に呼ばれる。
-        }
-
-        @Override
-        public void onAdLeftApplication() {
-			// 広告がアプリケーションを離れた時に呼ばれる。
-        }
-}
-@Override
-protected void onCreate(Bundle bundle) {
-	●インタースティシャルのインスタンス生成と通知リスナーの設定
-	// インタースティシャルのインスタンスを生成
-	mInterstitialAd = new InterstitialAd(context);
-	// 広告ユニットIDを設定
-	mInterstitialAd.setAdUnitId(広告ユニットID);
-	// 状態通知リスナーを設定
-	mInterstitialAd.setAdListener(mListener);
-}
-```
-
-```java
-●広告の読み込みを開始する
-if (!mInterstitialAd.isLoaded() && !mInterstitialAd.isLoading()) {
-	AdRequest adRequest = AdRequest.Builder().build();
-	mInterstitialAd.loadAd(adRequest);
-}
-●広告の再生開始する
-if (mInterstitialAd.isLoaded()) {
-	mInterstitialAd.show();
-}
-```
-<br>
-③ ネイティブ<a id="admob-04"></a><br>
-
-```java
-// AdLoaderインスタンス変数を定義
-AdLoader mAdLoader;
-// 広告読み込み状態通知リスナーを定義
-UnifiedNativeAd.OnUnifiedNativeAdLoadedListener mLoadListener = new UnifiedNativeAd.OnUnifiedNativeAdLoadedListener() {
-        @Override
-        public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
-			// 広告読み込み完了時に呼ばれる。
-			// UnifiedNativeAd利用して広告を組み立てる。
-			// https://developers.google.com/admob/android/native/advanced
-        }
-}
-// 広告表示状態通知リスナーを定義
-AdListener mShowListener = new AdListener() {
-        @Override
-        public void onAdLoaded() {
-			// 広告読み込み完了時に呼ばれる。（OnUnifiedNativeAdLoadedListener利用するため使わない）
-        }
-
-        @Override
-        public void onAdFailedToLoad(int errorCode) {
-			// // 広告読み込み失敗時に呼ばれる。
-        }
-
-        @Override
-        public void onAdOpened() {
-			// 広告表示時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClosed() {
-			// 広告を閉じた時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClicked() {
-			// 広告をクリックした時に呼ばれる。
-        }
-
-        @Override
-        public void onAdLeftApplication() {
-			// 広告がアプリケーションを離れた時に呼ばれる。
-        }
-}
-@Override
-protected void onCreate(Bundle bundle) {
-	●ネイティブのインスタンス生成と通知リスナーの設定
-	// ネイティブのインスタンスを生成
-	mAdLoader = AdLoader.Builder(context, 広告ユニットID)
-			// 広告読み込み状態通知リスナーを設定
-			.forUnifiedNativeAd(mLoadListener)
-			// 広告表示状態通知リスナーを設定
-			.withAdListener(mShowListener)
-			.build();
-}
-```
-
-```java
-●広告の読み込みを開始する
-if (!mAdLoader.isLoading()) {
-	Bundle customEventExtras = new Bundle();
-	customEventExtras.putInt(AdfurikunAdMobNativeAd.CUSTOM_EVENT_KEY_WIDTH, width);
-	customEventExtras.putInt(AdfurikunAdMobNativeAd.CUSTOM_EVENT_KEY_HEIGHT, height);
-	AdRequest adRequest = AdRequest.Builder()
-			.addCustomEventExtrasBundle(AdfurikunAdMobNativeAd.class, customEventExtras)
-			.build();
-	mAdLoader.loadAd(adRequest);
-}
-```
-<span style="color:red;">※ネイティブは読み込み時に広告サイズをアダプター側に渡す必要があります。</span><br><br>
-④ レクタングル・バナー<a id="admob-05"></a><br>
-
-```java
-// PublisherAdViewインスタンス変数を定義
-PublisherAdView mPublisherAdView;
-// 状態通知リスナーを定義
-AdListener mListener = new AdListener() {
-        @Override
-        public void onAdLoaded() {
-			// 広告読み込み完了時に呼ばれる。
-        }
-
-        @Override
-        public void onAdFailedToLoad(int errorCode) {
-			// // 広告読み込み失敗時に呼ばれる。
-        }
-
-        @Override
-        public void onAdOpened() {
-			// 広告表示時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClosed() {
-			// 広告を閉じた時に呼ばれる。
-        }
-
-        @Override
-        public void onAdClicked() {
-			// 広告をクリックした時に呼ばれる。
-        }
-
-        @Override
-        public void onAdLeftApplication() {
-			// 広告がアプリケーションを離れた時に呼ばれる。
-        }
-}
-
-@Override
-protected void onCreate(Bundle bundle) {
-	●レクタングル・バナーのインスタンス生成と通知リスナーの設定
-	// レクタングル・バナーのインスタンスを生成
-	mPublisherAdView = new PublisherAdView(context);
-	// 広告サイズを設定（レクタングル：AdSize.MEDIUM_RECTANGLE、バナー：AdSize.BANNER）
-	mPublisherAdView.setAdSizes(広告サイズ);
-	// 広告ユニットIDを設定
-	mPublisherAdView.setAdUnitId(広告ユニットID);
-	// 状態通知リスナーを設定
-	mPublisherAdView.setAdListener(mListener);
-	// レクタングル・バナービューを貼る
-	containerView.addView(mPublisherAdView);
-}
-```
-
-```java
-●Activityのライフサイクルに合わせて状態を管理
-@Override
-protected void onResume() {
-	super.onResume();
-    mPublisherAdView.resume();
-}
-@Override
-protected void onPause() {
-	mPublisherAdView.pause();
-	super.onPause();
-}
-@Override
-protected void onDestroy() {
-	mPublisherAdView.destroy();
-	super.onDestroy();
-}
-```
-
-```java
-●広告の読み込みを開始する
-if (!mPublisherAdView.isLoading()) {
-	AdRequest adRequest = PublisherAdRequest.Builder().build();
-	mPublisherAdView.loadAd(adRequest);
-}
+```Kotlin
+RewardedAd.load(context, adUnitId, builder.build(), loadCallback)
 ```
