@@ -47,10 +47,10 @@ dependencies {
 #### AdMobを利用しない場合
 上記の記述は不要です。<br>
 代わりに、`root/app/libs/adfurikunsdk-support-androidx.gradle`に記載されている<br>
-`com.google.android.gms:play-services-ads`のバージョンを21.3.0に戻してください。
+`com.google.android.gms:play-services-ads`の依存関係を以下のようにコメントアウトしてください。
 ```
 dependencies {
-    implementation 'com.google.android.gms:play-services-ads:21.3.0'
+    // implementation 'com.google.android.gms:play-services-ads:23.2.0'
 }
 ```
 
