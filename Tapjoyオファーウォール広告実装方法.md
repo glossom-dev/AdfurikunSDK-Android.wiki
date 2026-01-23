@@ -3,8 +3,8 @@
 追加した広告枠の設定画面に入り、「オファーウォール利用申請」を選択する事でTapjoyオファーウォールの広告枠が発行されます。
 
 # Tapjoyオファーウォール広告を実装
-Tapjoy SDKの導入、オファーウォール広告表示の実装を行います。詳細は、[Tapjoyのドキュメント](https://dev.tapjoy.com/jp/android-sdk/Quickstart)を参考にして下さい。<br>
-また、サーバ間の成果通知の実装については、[こちら](https://dev.tapjoy.com/jp/support/Self-Managed-Currency)を参考にして下さい。<br>
+Tapjoy SDKの導入、オファーウォール広告表示の実装を行います。詳細は、[公式ドキュメント](https://docs.unity.com/en-us/grow/offerwall/android)を参考にして下さい。<br>
+また、サーバ間の成果通知の実装については、[こちら](https://docs.unity.com/ja-jp/grow/offerwall/monetization/virtual-currency/self-managed-currency)を参考にして下さい。<br>
 ※ 本ドキュメントの動作確認TapjoySDKバージョン: 13.4.1
 
 ## Tapjoy SDK導入
@@ -40,8 +40,12 @@ Tapjoy SDK Keyはアドフリくん管理画面で発行された「sdk_key」�
 <details open>
 <summary><u><b>Kotlin</b></u></summary>
 
-```swift
+```Kotlin
     val connectFlags = Hashtable<String, Any>()
+    //デバッグログを出力。開発用途にのみ有効にします｡ パブリッシュする前に必ず無効にして下さい｡
+    connectFlags[TapjoyConnectFlag.TJC_OPTION_LOGGING_LEVEL] = TJLogLevel.DEBUG
+    //Self‑Managed 通貨を使用する場合は、connect フラグを使ってユーザー ID を設定する必要があります。
+    connectFlags[TapjoyConnectFlag.USER_ID] = "USER_ID_GOES_HERE"
     Tapjoy.connect(applicationContext, "Tapjoy SDK Key", connectFlags, object : TJConnectListener() {
             override fun onConnectSuccess() {
             
@@ -58,8 +62,12 @@ Tapjoy SDK Keyはアドフリくん管理画面で発行された「sdk_key」�
 <details>
 <summary><u><b>Java</b></u></summary>
 
-```objc
+```Java
     Hashtable<String, Object> connectFlags = new Hashtable<String, Object>();
+    //デバッグログを出力。開発用途にのみ有効にします｡ パブリッシュする前に必ず無効にして下さい｡
+    connectFlags.put(TapjoyConnectFlag.TJC_OPTION_LOGGING_LEVEL, TJLogLevel.DEBUG);
+    //Self‑Managed 通貨を使用する場合は、connect フラグを使ってユーザー ID を設定する必要があります。
+    connectFlags.put(TapjoyConnectFlag.USER_ID, "USER_ID_GOES_HERE");
     Tapjoy.connect(getContext().getApplicationContext(), "Tapjoy SDK Key", connectFlags, new TJConnectListener() {
         @Override
         public void onConnectSuccess() {
