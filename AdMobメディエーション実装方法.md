@@ -3,46 +3,9 @@ AdMobメディエーションを利用してアドフリくんの広告を表示
 実装手順に従い、各広告を導入してください。<br>
 追加情報については、[AdMob公式ガイド](https://developers.google.com/admob/android/mediate)を参照してください。
 
-
-## AdMobメディエーション作成 <a id="admob-01"></a> ##
-① メニューからメディエーションを選択して「メディエーショングループを作成」を行います。<br>
-![AdMob](images/admob/AdMobMediation1.png)
-
-② 広告フォーマットとプラットフォームを選択します。
-![AdMob](images/admob/AdMobMediation2.png)
-### 広告種類によるAdMobの広告フォーマット
-
-|広告種類|AdMobの広告フォーマット|
-| :-: | :-: |
-|動画リワード|リワード|
-|インタースティシャル|インタースティシャル|
-|アプリ起動時広告|アプリ起動|
-|ネイティブ|ネイティブアドバンス|
-|レクタングル|バナー|
-|モバイルバナー|バナー|
-
-
-③ 広告のソースから「カスタムイベントを追加」を行います。
-![AdMob](images/admob/AdMobMediation3.png)
-
-④ カスタムイベントの「ラベル」と「eCPM」を設定します。
-![AdMob](images/admob/AdMobMediation4.png)
-
-⑤ 以下の「広告種類によるClass nameとParameter」を参考に、広告ユニットのマッピングから「Class name」と「Parameter」を設定します。
-### 広告種類によるClass nameとParameter
-
-* Class nameは[iOS](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMobメディエーション実装方法#広告種類によるclass-nameとparameter)と異なるのでご注意下さい。
-
-|広告種類|Class name|Parameter|
-| :-: | :-: | :-: |
-|動画リワード|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobReward|アドフリくんの広告枠ID|
-|インタースティシャル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobInterstitial|アドフリくんの広告枠ID|
-|アプリ起動時広告|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobAppOpenAd|アドフリくんの広告枠ID|
-|ネイティブ|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobNativeAd|アドフリくんの広告枠ID|
-|レクタングル|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobRectangle|アドフリくんの広告枠ID|
-|モバイルバナー|jp.tjkapp.adfurikunsdk.moviereward.AdfurikunAdMobBanner|アドフリくんの広告枠ID|
-
-![AdMob](images/admob/AdMobMediation5.png)
+ ## AdMob管理画面でメディエーションを作成<a id="admob-01"></a>
+ 
+ [AdMob管理画面でメディエーションを作成](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMob管理画面でメディエーションを作成)ページを参考に作成してください。
 
 ## AdMobの実装
 
@@ -187,3 +150,7 @@ builder.addNetworkExtrasBundle(AdfurikunAdMobReward::class.java, adfAdMobRequest
 ```Kotlin
 RewardedAd.load(context, adUnitId, builder.build(), loadCallback)
 ```
+
+## アドフリくん広告の表示確認手順
+ 
+ [AdMobメディエーション広告表示確認手順](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMobメディエーション広告表示確認手順)ページを参考に広告の表示確認を行なってください。

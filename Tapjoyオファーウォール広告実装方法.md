@@ -40,12 +40,8 @@ Tapjoy SDK Keyはアドフリくん管理画面で発行された「sdk_key」�
 <details open>
 <summary><u><b>Kotlin</b></u></summary>
 
-```Kotlin
+```swift
     val connectFlags = Hashtable<String, Any>()
-    //デバッグログを出力。開発用途にのみ有効にします｡ パブリッシュする前に必ず無効にして下さい｡
-    connectFlags[TapjoyConnectFlag.TJC_OPTION_LOGGING_LEVEL] = TJLogLevel.DEBUG
-    //Self‑Managed 通貨を使用する場合は、connect フラグを使ってユーザー ID を設定する必要があります。
-    connectFlags[TapjoyConnectFlag.USER_ID] = "USER_ID_GOES_HERE"
     Tapjoy.connect(applicationContext, "Tapjoy SDK Key", connectFlags, object : TJConnectListener() {
             override fun onConnectSuccess() {
             
@@ -62,12 +58,8 @@ Tapjoy SDK Keyはアドフリくん管理画面で発行された「sdk_key」�
 <details>
 <summary><u><b>Java</b></u></summary>
 
-```Java
+```objc
     Hashtable<String, Object> connectFlags = new Hashtable<String, Object>();
-    //デバッグログを出力。開発用途にのみ有効にします｡ パブリッシュする前に必ず無効にして下さい｡
-    connectFlags.put(TapjoyConnectFlag.TJC_OPTION_LOGGING_LEVEL, TJLogLevel.DEBUG);
-    //Self‑Managed 通貨を使用する場合は、connect フラグを使ってユーザー ID を設定する必要があります。
-    connectFlags.put(TapjoyConnectFlag.USER_ID, "USER_ID_GOES_HERE");
     Tapjoy.connect(getContext().getApplicationContext(), "Tapjoy SDK Key", connectFlags, new TJConnectListener() {
         @Override
         public void onConnectSuccess() {

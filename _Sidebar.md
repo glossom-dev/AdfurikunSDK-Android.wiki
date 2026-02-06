@@ -33,7 +33,9 @@
 * [[同アドネットワークの複数枠(マルチゾーン)設定]]
 * [[アドネットワークごとの実装方法と注意点]]
 * AdMobメディエーション
+  * [AdMob管理画面でメディエーションを作成](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMob管理画面でメディエーションを作成)
   * [[AdMobメディエーション実装方法]]
+  * [AdMobメディエーション広告表示確認手順](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMobメディエーション広告表示確認手順)
 
 ### よくある質問
 * [[広告取得に失敗する場合]]
