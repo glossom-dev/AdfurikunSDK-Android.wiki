@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.fyber:marketplace-sdk:8.3.7'
+    implementation 'com.fyber:marketplace-sdk:8.4.2'
 }
 ```
 
@@ -31,9 +31,6 @@ dependencies {
 ```
 FyberのSDKに設定ファイルが存在するため、対応は不要です。
 ```
-
-## 注意点
-`targetSdkVersion`を34以上に設定する場合は、`build.gradle`のバージョンを7.2.0以上に設定してください。
 
 ## 参考資料
 - [Fyber公式マニュアル: Integrating the Android SDK](https://developer.digitalturbine.com/hc/en-us/articles/360010822437-Integrating-the-Android-SDK)

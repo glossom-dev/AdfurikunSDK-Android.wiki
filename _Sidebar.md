@@ -38,15 +38,14 @@
   * [AdMobメディエーション広告表示確認手順](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMobメディエーション広告表示確認手順)
 
 ### よくある質問
-* [[広告取得に失敗する場合]]
+* [広告取得に失敗する場合](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/広告取得に失敗する場合)
 * [FAQ](https://support.adfurikun.jp/hc/ja)
 
 ### その他
 * [[サンプルアプリのビルド]]
-* [[エラーコードリファレンス]]
+* [[エラークラスの説明]]
+* [エラーコードリファレンス](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/エラーコードリファレンス)
 * [[GooglePlayデータセーフティ]]
-* [[Android12以上対応]]
-* [[Android14以上対応]]
 * [[WebViewアプリ連携方法]]
 * [[自動モードから手動モードへの移行手順]]
 * カルーセル広告

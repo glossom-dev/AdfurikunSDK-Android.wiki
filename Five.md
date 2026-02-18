@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.linecorp.adsnetwork:fivead:2.8.20240827'
+    implementation 'com.linecorp.adsnetwork:fivead:2.9.20251028'
 }
 ```
 

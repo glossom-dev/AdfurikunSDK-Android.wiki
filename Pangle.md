@@ -25,24 +25,11 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.pangle.global:pag-sdk:7.1.0.8'
+    implementation 'com.pangle.global:pag-sdk:7.8.0.8'
 }
 ```
 
-### ② AndroidManifest.xmlに記述を追加
-
-以下の内容を追加します。
-
-■ provider
-```
-// 4.1.1.0より低いバージョンの場合、追加する必要があります。
-<provider
-    android:name="com.bytedance.sdk.openadsdk.multipro.TTMultiProvider"
-    android:authorities="${applicationId}.TTMultiProvider"
-    android:exported="false" />
-```
-
-### ③ ProGuardの設定
+### ② ProGuardの設定
 
 proguard-rules.proに以下の内容を追加します。
 

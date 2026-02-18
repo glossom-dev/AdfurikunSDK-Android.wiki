@@ -79,15 +79,23 @@ Google Families Policy関連内容を設定します。Google Families Policy対
 ---
 
 ```Kotlin
-fun setApplicationForChild(isApplicationForChild: Boolean)
+fun setUserIsMinor(userIsMinor: Boolean)
 ```
-アプリケーションが子供向けの場合、特定のAdnetworkが動作しないようにします。
+未成年（18歳未満）ユーザーに対する広告配信制限を設定します。<br>
+一部のアドネットワークには、利用規約により未成年の利用を禁止しているものがあります。<br>
+`true`に設定すると、未成年の利用が禁止されているアドネットワークの動作を無効化します。<br>
 
-現在のアドフリくんSDKでは次のアドネットワークが対象になります。
-
-停止されるアドネットワーク | 
-:--- | 
-AppLovin | 
+|アドネットワーク|
+|:---|
+|AdMob|
+|AppLovin|
+|Fyber|
+|InMobi|
+|IronSource|
+|Mintegral|
+|Pangle|
+|UnityAds|
+|Vungle|
 
 ---
 

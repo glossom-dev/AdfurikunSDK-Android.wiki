@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.unity3d.ads:unity-ads:4.16.1'
+    implementation 'com.unity3d.ads:unity-ads:4.16.5'
 }
 ```
 
@@ -28,8 +28,3 @@ dependencies {
 ```
 UnityAdsのSDKに設定ファイルが存在するため、対応は不要です。
 ```
-
-## 注意点
-UnityAds 4.7.0以上を導入する場合、以下の設定を行ってください。
-- build.gradle のバージョンを 4.2.0 以上
-- kotlin-gradle-plugin のバージョンを 1.7.0 以上

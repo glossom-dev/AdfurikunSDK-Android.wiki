@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.unity3d.ads-mediation:mediation-sdk:8.10.0'
+    implementation 'com.unity3d.ads-mediation:mediation-sdk:9.2.0'
 }
 ```
 

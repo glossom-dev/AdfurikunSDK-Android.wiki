@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.applovin:applovin-sdk:13.2.0'
+    implementation 'com.applovin:applovin-sdk:13.5.1'
 }
 ```
 
@@ -53,6 +53,3 @@ proguard-rules.proに以下の内容を追加します。
 アプリのパッケージ名がアドフリくんの管理画面で登録したパッケージ名と一致していない場合<br>
 Applovin広告は配信されません。必ず両者を一致させてください。<br>
 なお、Applovinの仕様により、パッケージ名の確認時には大文字と小文字の区別はされません。<br>
-### 配信条件に関して
-Applovinの動画広告は、現状 **Android 4.2 (API 17)** 以上の端末にのみ配信する設定になっております。<br>
-こちらは動画リワード・インタースティシャルに共通した仕様です。

@@ -27,9 +27,6 @@ dependencies {
 }
 ```
 
-`com.google.android.gms:play-services-ads`が20.5.0以上の場合<br>
-`com.android.tools.build:gradle`のバージョンを4.0.0以上に設定する必要があります。
-
 ### ② AndroidManifest.xmlに記述を追加
 
 以下の内容を追加します。

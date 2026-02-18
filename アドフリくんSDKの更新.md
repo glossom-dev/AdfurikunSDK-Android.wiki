@@ -16,13 +16,17 @@ dependencies {
 ```
 ## Mavenを使用して導入した場合
 
-`root/app/build.gradle`の下記の'x.y.z'の部分を<br>
+1. `root/app/build.gradle`の下記の'x.y.z'の部分を<br>
 更新後のアドフリくんのバージョン番号と一致するように書き換えてください。
 ```
 dependencies {
     implementation 'jp.adfully:adfurikunsdk:x.y.z'
 }
 ```
+2. `root/app/libs`内の`adfurikunsdk-adnw-maven.gradle`を<br>
+導入したアドフリくんSDKのバージョンに応じて、[こちら](アドネットワークSDKの導入・更新方法)の内容に書き換えてください。
+3. `root/app/libs`内の`adfurikunsdk-support-androidx.gradle`を<br>
+導入したアドフリくんSDKのバージョンに応じて、[こちら](AndroidX_Support_Libraryの導入・更新方法)の内容に書き換えてください。
 
 ## ProGuardの設定の更新
 ProGuardを有効にしている場合、proguard-rules.proに記載されたアドフリくんSDK関連の設定を<br>

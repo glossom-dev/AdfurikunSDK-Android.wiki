@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.inmobi.monetization:inmobi-ads-kotlin:10.8.3'
+    implementation 'com.inmobi.monetization:inmobi-ads-kotlin:11.1.0'
 }
 ```
 

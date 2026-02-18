@@ -4,6 +4,8 @@
 
 - リワード広告
 - インタースティシャル広告
+- レクタングル広告
+- バナー広告
 
 ## 導入手順
 > [!NOTE]
@@ -21,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.vungle:vungle-ads:7.5.0'
+    implementation 'com.vungle:vungle-ads:7.6.3'
 }
 ```
 

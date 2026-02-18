@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.mbridge.msdk.oversea:mbridge_android_sdk:16.9.71'
+    implementation 'com.mbridge.msdk.oversea:mbridge_android_sdk:17.0.61'
 }
 ```
 

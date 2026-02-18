@@ -1,6 +1,6 @@
 ## 基本要件
 
-* Android OS 6.0 (API Level 23) 以上
+* Android OS 7.0 (API Level 24) 以上
 * Android Studio 2022年以降のバージョン<br>
 　※Android Studio以外の開発環境（Eclipseなど）はサポート対象外です。
 
@@ -9,17 +9,17 @@
 アドネットワーク | Version      | 対応OS                   | リワード広告 | インタースティシャル広告 | ネイティブ広告 | バナー | レクタングル | アプリ起動時広告
 :------------|:-------------|:-----------------------|:------------:|:-----------------------:|:------------:|:------:|:-------------:|:-----------------:
 AdMob        | 23.2.0       | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
-Afio         | 5.2.30       | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ | × | ×
-Applovin     | 13.2.0       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
-Five         | 2.8.20240827 | OS 5.0(API Level 21)以上 | ○ | ○ | × | × | × | ×
-Fyber        | 8.3.7        | OS 4.1(API Level 16)以上 | ○ | ○ | × | ○ | ○ | ×
-InMobi       | 10.8.3       | OS 4.1(API Level 16)以上 | ○ | ○ | × | ○ | ○ | ×
-IronSource   | 8.10.0       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
-Maio         | 2.0.4        | OS 4.4(API Level 19)以上 | ○ | ○ | × | × | × | ×
-Mintegral    | 16.9.7       | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
-Pangle       | 7.1.0.8      | OS 4.1(API Level 16)以上 | ○ | ○ | ○ | ○ | ○ | ○
-UnityAds     | 4.16.1       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
-Vungle       | 7.5.0        | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ | ○ | ×
+Afio         | 5.2.31       | OS 4.0(API Level 14)以上 | ○ | ○ | ○ | × | × | ×
+Applovin     | 13.5.1       | OS 5.0(API Level 21)以上 | ○ | ○ | × | ○ | × | ×
+Five         | 2.9.20251028 | OS 5.0(API Level 21)以上 | ○ | ○ | × | × | × | ×
+Fyber        | 8.4.2        | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
+InMobi       | 11.1.0       | OS 5.0(API Level 21)以上 | ○ | ○ | × | ○ | ○ | ×
+IronSource   | 9.2.0        | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
+Maio         | 2.0.8        | OS 4.4(API Level 19)以上 | ○ | ○ | × | × | × | ×
+Mintegral    | 17.0.61      | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
+Pangle       | 7.8.0.8      | OS 5.0(API Level 21)以上 | ○ | ○ | ○ | ○ | ○ | ○
+UnityAds     | 4.16.5       | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
+Vungle       | 7.6.3        | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ | ○ | ×
 
 ## 検証環境
 
@@ -28,4 +28,4 @@ Vungle       | 7.5.0        | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ 
 * IDE
     * Android Studio 2023.1.1
 * 検証端末
-    * Android OS 15
+    * Android OS 16
