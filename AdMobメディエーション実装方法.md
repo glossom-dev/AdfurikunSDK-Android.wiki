@@ -1,164 +1,155 @@
 # AdMobメディエーションを利用した実装方法
-AdMobメディエーションを利用してアドフリくんの広告を表示することができます。<br>
-実装手順に従い、各広告を導入してください。<br>
-追加情報については、[AdMob公式ガイド](https://developers.google.com/admob/android/mediate)を参照してください。
 
- ## AdMob管理画面でメディエーションを作成<a id="admob-01"></a>
- 
- [AdMob管理画面でメディエーションを作成](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMob管理画面でメディエーションを作成)ページを参考に作成してください。
+AdMobメディエーションを経由して、アドフリくんの広告を配信するための実装手順です。<br>
+以下の手順に従って各広告の導入を進めてください。<br>
+詳細な仕様については、[AdMob公式ガイド](https://developers.google.com/admob/android/mediate)も併せてご参照ください。
 
-## AdMobの実装
+## 1. AdMob管理画面でのメディエーション作成
 
-AdMobの実装方法通りにアプリケーションの方で実装をしてください。<br>
-[AdMobの実装マニュアル](https://developers.google.com/admob/android/quick-start?hl=ja)<br>
+[AdMob管理画面でメディエーションを作成](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMob管理画面でメディエーションを作成) のページを参考に、配信枠の作成と設定を行ってください。
 
-## アドフリくんSDKの機能設定
+## 2. AdMob SDKの実装
 
-AdMobメディエーションでアドフリくんSDKがサポートする機能を使う場合には、AdfurikunAdnetworkExtra Classを使うことで実装ができます。
+アプリケーションへのAdMob SDKの組み込みは、公式のマニュアルに沿って実施してください。<br>
+参考: [AdMobの実装マニュアル](https://developers.google.com/admob/android/quick-start?hl=ja)
 
-1. AdfurikunAdMobOptions Objectを生成して必要なPropertyを設定します。
+## 3. 広告のロード
 
-```Kotlin
-val adfAdMobRequest = AdfurikunAdMobOptions()
-adfAdMobRequest.setDebugMode(true)
-adfAdMobRequest.setLoadTimeout(3.0f)
+### ① オプションの生成とリクエストへの付与
+
+`AdManagerAdRequest.Builder` を用意し、生成した `AdfurikunAdMobOptions` のインスタンスを付与します。この際、広告のフォーマットごとに対応するAdapterClassを指定してください。
+
+```kotlin
+val builder = AdManagerAdRequest.Builder()
+val options = AdfurikunAdMobOptions()
+
+// ※各プロパティの個別設定は任意です（詳細は手順②を参照）
+// options.setLoadTimeout(3.0f)
+
+// リクエストビルダーへBundleを追加する（例：リワード広告の場合）
+builder.addNetworkExtrasBundle(AdfurikunAdMobReward::class.java, options.createExtrasBundle())
 ```
 
-アドフリくんの機能とPropertyは次のようになっています。
+**フォーマット別のAdapterClass**
 
----
+| 広告種類 | 対応AdapterClass |
+|:---|:---|
+| 動画リワード | `AdfurikunAdMobReward::class.java` |
+| インタースティシャル | `AdfurikunAdMobInterstitial::class.java` |
+| アプリ起動時広告 | `AdfurikunAdMobAppOpenAd::class.java` |
+| ネイティブ | `AdfurikunAdMobNativeAd::class.java` |
+| レクタングル | `AdfurikunAdMobRectangle::class.java` |
+| モバイルバナー | `AdfurikunAdMobBanner::class.java` |
 
-```Kotlin
+### ② 拡張プロパティの設定（任意）
+
+アドフリくん独自の機能（プライバシー設定やデバッグモードなど）を利用する場合は、生成した `AdfurikunAdMobOptions` インスタンスに対して以下のパラメータを任意で設定してください。
+
+<details>
+<summary><u><b>利用可能なプロパティ一覧</b></u></summary>
+
+```kotlin
 fun setDebugMode(isDebugMode: Boolean)
 ```
-Debug Log出力有無を設定します。アドフリくんの動作を確認するためにはTrueに設定してください。
+Debug Logの出力有無を設定します。アドフリくんの動作を確認する際は `true` に設定してください。
 
----
-
-```Kotlin
+```kotlin
 fun setLoadTimeout(timeout: Float)
 ```
-広告読み込みのタイムアウトを設定します。単位は秒になっています。
+広告読み込みのタイムアウト時間を設定します（単位：秒）。
 
----
-
-```Kotlin
+```kotlin
 fun setHasUserConsent(hasUserConsent: Boolean)
 ```
-GDPR関連の設定を行います。EU圏内のユーザーの場合のみ設定が必要で、それ以外の地域では設定を行わないか、null を指定してください。
+GDPR関連の設定を行います。EU圏内のユーザーにのみ設定が必要で、それ以外の場合は設定不要または `null` を指定します。
+- `true`：個人情報の使用に同意している
+- `false`：個人情報の使用に同意していない
 
-パラメータ | 説明
- :--- | :---
- `true` | EU 圏内のユーザーが個人情報の使用に同意している
- `false` | EU 圏内のユーザーが個人情報の使用に同意していない
-
----
-
-```Kotlin
+```kotlin
 fun setChildDirected(isChildDirected: Boolean)
 ```
-COPPA関連内容を設定します。COPPA対応が必要な場合のみ設定をしてください。
+COPPA関連の設定を行います。対応が必要な場合のみ設定してください。
+- `true`：COPPAに準拠し、個人情報を使用せずに広告を配信する
+- `false`：COPPAの対象外として、個人情報を利用した広告配信が可能
 
-パラメータ | 説明
-:--- | :---
-`true` | COPPA に準拠し、個人情報を使用せずに広告を配信する
-`false` | COPPA の対象外として、個人情報を利用した広告配信が可能になる
-
----
-
-```Kotlin
+```kotlin
 fun setGoogleFamiliesPolicy(isGoogleFamiliesPolicy: Boolean)
 ```
-Google Families Policy関連内容を設定します。Google Families Policy対応が必要な場合のみ設定をしてください。
+Google Families Policy関連の設定を行います。対応が必要な場合のみ設定してください。
+- `true`：ポリシーに準拠し、個人情報を使用せずに広告を配信する（13歳未満、または全てのユーザー向けアプリ）
+- `false`：対象外として、個人情報を利用した広告配信が可能
 
-パラメータ | 説明
-:--- | :---
-`true` | Google Families Policy に準拠し、個人情報を使用せずに広告を配信する<br>（13 歳未満の子供向け、または子供を含むすべてのユーザー向けアプリ）
-`false` | Google Families Policy の対象外として、個人情報を利用した広告配信が可能になる
-
----
-
-```Kotlin
+```kotlin
 fun setUserIsMinor(userIsMinor: Boolean)
 ```
 未成年（18歳未満）ユーザーに対する広告配信制限を設定します。<br>
-一部のアドネットワークには、利用規約により未成年の利用を禁止しているものがあります。<br>
-`true`に設定すると、未成年の利用が禁止されているアドネットワークの動作を無効化します。<br>
+`true` に設定すると、利用規約で未成年の利用を禁止している以下のアドネットワークの動作を無効化します。（AdMob / AppLovin / Fyber / InMobi / IronSource / Mintegral / Pangle / UnityAds / Vungle）
 
-|アドネットワーク|
-|:---|
-|AdMob|
-|AppLovin|
-|Fyber|
-|InMobi|
-|IronSource|
-|Mintegral|
-|Pangle|
-|UnityAds|
-|Vungle|
-
----
-
-```Kotlin
+```kotlin
 fun setCustomParams(customParams: Map<String, String>?)
 ```
-再生時に送信する分析用のデータを設定します。設定が必要な場合は、アドフリくん担当者と相談のうえでご利用ください。
+再生時に送信する分析用データを設定します。ご利用の際はアドフリくん担当者までご相談ください。
 
----
-
-```Kotlin
+```kotlin
 fun setSoundState(soundState: Boolean)
 ```
-広告の音を出力設定をします。デフォルト設定ではリワード、インタースティシャルは音有り、ネイティブは音無しです。
+広告の音声出力について設定します。<br>
+※ デフォルトではリワード・インタースティシャルは「音あり」、ネイティブは「音なし」です。
+- `true`：再生時にミュート状態にする
+- `false`：音が出るようにする
 
-パラメータ | 説明
-:--- | :---
-`true` | 再生時にMute状態にする
-`false` | 音が出るようにする
-
----
-
-```Kotlin
+```kotlin
 fun setNativeAdSize(width: Int, height: Int)
 ```
-ネイティブ広告のサイズ設定をします。
+ネイティブ広告のサイズ（横幅・縦幅）を設定します。
 
-パラメータ | 説明
-:--- | :---
-`width` | 広告の横幅
-`height` | 広告の縦幅
+</details>
 
----
+### ③ パラメータを利用した広告の読み込み
 
-AdMobがTest Modeとして動作すると、アドフリくんも同じくTest Modeとして動作します。Test Modeをオンにする方法についてはAdMobのマニュアルを参考してください。
+手順①でオプションが付与された `AdManagerAdRequest`（`builder.build()`）を利用して、広告のロード処理を行います。
+広告フォーマットに合わせて、AdMobの各広告クラスの読み込み処理にこのリクエストを渡してください。
 
-2. 生成したObjectをAdManagerAdRequest Objectに設定します。
+**各パラメータの補足:**
+- `context`: 実行環境の `Context` または `Activity` のインスタンスを指定します。
+- `AD_UNIT_ID`: AdMob管理画面上で発行された、配信対象の「広告ユニットID」を指定します。
+- `listener` (`loadListener`, `adListener`など): 広告のロード成功・失敗状態の検知や、ユーザーのアクション（クリック等）のイベントを受け取るためのコールバック／リスナーです。AdMob側の仕様に沿って実装したものを渡してください。
 
-前の手順で生成したAdfurikunAdMobOptions ObjectをGADRequest Objectに設定します。
+以下は各フォーマットでの読み込みの例です。
 
-```Kotlin
-val builder = AdManagerAdRequest.Builder()
-val adfAdMobRequest = AdfurikunAdMobOptions()
-builder.addNetworkExtrasBundle(AdfurikunAdMobReward::class.java, adfAdMobRequest.createExtrasBundle())
+```kotlin
+// 例: リワード広告の読み込み
+RewardedAd.load(context, AD_UNIT_ID, builder.build(), listener)
+
+// 例: インタースティシャル広告の読み込み
+InterstitialAd.load(context, AD_UNIT_ID, builder.build(), listener)
+
+// 例: アプリ起動時広告の読み込み
+AppOpenAd.load(context, AD_UNIT_ID, builder.build(), listener)
+
+// 例: ネイティブ広告の読み込み
+val adLoader = AdLoader.Builder(context, AD_UNIT_ID)
+    .forNativeAd(loadListener)
+    .withAdListener(adListener)
+    .build()
+adLoader.loadAd(builder.build())
+
+// 例: レクタングル広告の読み込み
+val rectAdView = AdManagerAdView(context).apply {
+    setAdSizes(AdSize.MEDIUM_RECTANGLE)
+    adUnitId = AD_UNIT_ID
+    adListener = listener
+}
+rectAdView.loadAd(builder.build())
+
+// 例: バナー広告の読み込み
+val bannerAdView = AdManagerAdView(context).apply {
+    setAdSizes(AdSize.BANNER)
+    adUnitId = AD_UNIT_ID
+    adListener = listener
+}
+bannerAdView.loadAd(builder.build())
 ```
 
-広告種類 | AdapterClass
-:--- | :---
-動画リワード | AdfurikunAdMobReward::class.java
-インタースティシャル | AdfurikunAdMobInterstitial::class.java
-アプリ起動時広告 | AdfurikunAdMobAppOpenAd::class.java
-ネイティブ | AdfurikunAdMobNativeAd::class.java
-レクタングル | AdfurikunAdMobRectangle::class.java
-モバイルバナー | AdfurikunAdMobBanner::class.java
-
-3. 各広告タイプの読み込みを行う際にAdManagerAdRequestをパラメータとして設定します。
-
-広告の読み込みを行うときのパラメータとしてAdManagerAdRequestを設定します。
-
-```Kotlin
-RewardedAd.load(context, adUnitId, builder.build(), loadCallback)
-```
-
-## アドフリくん広告の表示確認手順
- 
- [AdMobメディエーション広告表示確認手順](https://github.com/glossom-dev/AdfurikunSDK-iOS/wiki/AdMobメディエーション広告表示確認手順)ページを参考に広告の表示確認を行なってください。
+## テストモードに関する補足
+AdMob側がテストモードで動作している場合、アドフリくん側のSDKも自動的に連動してテストモードとして動作する仕様になっています。
