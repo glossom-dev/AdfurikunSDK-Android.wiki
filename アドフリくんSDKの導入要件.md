@@ -15,7 +15,6 @@ Applovin     | 13.5.1          | OS 5.0(API Level 21)以上 | ○ | ○ | × | �
 Five         | 2.9.20251028    | OS 5.0(API Level 21)以上 | ○ | ○ | × | × | × | ×
 Fyber        | 8.4.2           | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
 InMobi       | 11.1.0          | OS 5.0(API Level 21)以上 | ○ | ○ | × | ○ | ○ | ×
-IronSource   | 9.2.0           | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
 Maio         | 2.0.8           | OS 4.4(API Level 19)以上 | ○ | ○ | × | × | × | ×
 Mintegral    | 17.0.61         | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
 Pangle       | 7.8.0.8         | OS 5.0(API Level 21)以上 | ○ | ○ | ○ | ○ | ○ | ○

@@ -32,7 +32,7 @@ dependencies {
 以下の内容を追加します。
 
 ■ meta-data<br>
-バージョン3.22.0以降のアドフリくんSDKでは、AdMobから割り当てられたアプリIDを設定する必要があります。<br>
+AdMobから割り当てられたアプリIDを設定する必要があります。<br>
 以下のコードを AndroidManifest.xml に追加し、`ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy`を<br>
 実際のアプリIDに置き換えてください。アプリIDの取得方法は[公式マニュアル](https://support.google.com/admob/answer/7356431?hl=ja)をご参照ください。
 ```

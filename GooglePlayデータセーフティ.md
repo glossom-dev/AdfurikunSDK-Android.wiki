@@ -92,8 +92,6 @@
   - https://www.digitalturbine.com/privacy-policy/
 - InMobi
   - https://advertising.inmobi.com/privacy-policy
-- IronSource
-  - https://developers.is.com/ironsource-mobile/general/googles-data-safety-questionnaire-full/
 - Maio
   - https://github.com/imobile-maio/maio-Android-SDK#収集しているデータについて
 - Mintegral

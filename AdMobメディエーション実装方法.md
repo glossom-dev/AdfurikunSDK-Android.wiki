@@ -90,8 +90,8 @@ Google Families Policy関連の設定を行います。対応が必要な場合�
 fun setUserIsMinor(userIsMinor: Boolean)
 ```
 未成年（18歳未満）ユーザーに対する広告配信制限を設定します。<br>
-`true` に設定すると、利用規約で未成年の利用を禁止している以下のアドネットワークの動作を無効化します。（AdMob / AppLovin / Fyber / InMobi / IronSource / Mintegral / Pangle / UnityAds / Vungle）
-
+`true` に設定すると、各アドネットワークの利用規約に従って配信を制限、または無効化します。<br>
+詳しくは[[こちら | Privacy設定について#未成年ユーザーに対する特定アドネットワークの配信制限無効化について]]を参照してください。
 ```kotlin
 fun setCustomParams(customParams: Map<String, String>?)
 ```

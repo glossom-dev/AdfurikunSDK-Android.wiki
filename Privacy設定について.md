@@ -21,20 +21,18 @@ EU 圏内のユーザーに対してのみ、同意状況に応じてこの API 
 
  ### GDPR に対応しているアドネットワーク
 
- |アドネットワーク|
+|アドネットワーク|
  | :-: |
- |AdMob| 
- |AppLovin|
- |Fyber|
- |InMobi|
- |IronSource|
- |Mintegral|
- |Pangle|
- |UnityAds|
- |Vungle|
+|AdMob| 
+|AppLovin|
+|Fyber|
+|InMobi|
+|Mintegral|
+|Pangle|
+|UnityAds|
+|Vungle|
 
-
-## COPPA関連の設定方法
+## COPPA
 
 アプリをリリースするにあたり、COPPA への対応が必要な場合は、以下の API を使用して設定を行ってください。<br>
 なお、COPPA への対応が不要な場合は、本 API を呼び出さないでください。
@@ -52,19 +50,27 @@ var isChildDirected: Boolean?
 `true` | COPPA に準拠し、個人情報を使用せずに広告を配信する
 `false` | COPPA の対象外として、個人情報を利用した広告配信が可能になる
 
-### COPPA に対応しているアドネットワーク
+### 動作が無効化されるアドネットワーク
 
-|アドネットワーク| 補足
-|:---|:---
+以下のアドネットワークは、`isChildDirected`を`true`に設定すると広告配信が無効化されます。
+
+|アドネットワーク|
+|:---|
+|AppLovin|
+|Pangle|
+|Vungle|
+
+### 個人情報を使用せずに広告を配信するアドネットワーク
+
+以下のアドネットワークは、`isChildDirected`を`true`に設定すると個人情報を使用しない形で広告を配信します。
+
+|アドネットワーク|
+|:---|
 |AdMob|
-|AppLovin|※`true`の場合は機能が無効化され、一切配信のない状態になります。
 |Fyber|
 |InMobi|
-|IronSource|
 |Mintegral|
-|Pangle|
 |UnityAds|
-|Vungle|
 
 ## Google Families Policy 関連の設定方法
 
@@ -84,41 +90,61 @@ var isGoogleFamiliesPolicy: Boolean?
 `true` | Google Families Policy に準拠し、個人情報を使用せずに広告を配信する<br>（13 歳未満の子供向け、または子供を含むすべてのユーザー向けアプリ）
 `false` | Google Families Policy の対象外として、個人情報を利用した広告配信が可能になる
 
-### Google Families Policy 対応するアドネットワーク
+### 動作が無効化されるアドネットワーク
 
-アドネットワーク| 補足
-:--- | :---
-AdMob|
-AppLovin|※`true`の場合は機能が無効化され、一切配信のない状態になります。
-Fyber|
-InMobi|
-IronSource|
-UnityAds|
-Vungle|
+以下のアドネットワークは、`isGoogleFamiliesPolicy`を`true`に設定すると広告配信が無効化されます。
 
-## 未成年ユーザーに対する、特定アドネットワークの無効化について
+|アドネットワーク|
+|:---|
+|AppLovin|
+|Pangle|
+|Vungle|
 
-ユーザーが未成年（18歳未満）の場合、以下の API を使用して設定を行ってください。<br>
-利用規約により未成年の利用を禁止されているアドネットワークの動作を封鎖することができます。
+### 個人情報を使用せずに広告を配信するアドネットワーク
 
-### API の使用方法
-
-`AdfurikunSdk`クラスの以下のメソッドを使用して、未成年ユーザーに対して特定アドネットワークの動作を無効化します。
-
- ```kotlin
- fun setUserIsMinor()
- ```
-
-### 対応するアドネットワーク
+以下のアドネットワークは、`isGoogleFamiliesPolicy`を`true`に設定すると個人情報を使用しない形で広告を配信します。
 
 |アドネットワーク|
 |:---|
 |AdMob|
-|AppLovin|
 |Fyber|
 |InMobi|
-|IronSource|
 |Mintegral|
-|Pangle|
 |UnityAds|
+
+
+## 未成年ユーザーに対する、特定アドネットワークの配信制限・無効化について
+
+ユーザーが未成年（18 歳未満）の場合、以下の API を使用して設定を行ってください。<br>
+この設定により、利用規約で未成年の利用が禁止されているアドネットワークを無効化し、広告の配信を停止することができます。<br>
+また、一部のアドネットワークについては、個人情報を使用しない形での広告配信に切り替わります。
+
+### API の使用方法
+
+`AdfurikunSdk`クラスの以下のメソッドを呼び出すことで、未成年ユーザーへの配信制限を適用します。
+
+```kotlin
+fun setUserIsMinor()
+```
+
+### 動作が無効化されるアドネットワーク
+
+以下のアドネットワークは、`setUserIsMinor()` を呼び出すと広告配信が無効化されます。
+
+|アドネットワーク|
+|:---|
+|AppLovin|
+|Pangle|
 |Vungle|
+
+### 個人情報を使用せずに広告を配信するアドネットワーク
+
+以下のアドネットワークは、`setUserIsMinor()` を呼び出すと個人情報を使用しない形で広告を配信します。
+
+|アドネットワーク|
+|:---|
+|AdMob|
+|Fyber|
+|InMobi|
+|Mintegral|
+|UnityAds|
