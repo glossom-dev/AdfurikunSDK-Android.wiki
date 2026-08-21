@@ -121,6 +121,15 @@ dependencies {
 -keep class com.applovin.** { *; }
 -dontwarn com.applovin.**
 
+## UnityAds
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+-keep class * extends androidx.work.ListenableWorker {
+<init>(android.content.Context, androidx.work.WorkerParameters);
+}
+-keep class * extends androidx.work.InputMerger {
+<init>();
+}
+
 ## Maio
 -keep class jp.maio.** { *; }
 -keep interface jp.maio.** { *; }
