@@ -29,8 +29,7 @@ dependencies {
 導入したアドフリくんSDKのバージョンに応じて、[こちら](AndroidX_Support_Libraryの導入・更新方法)の内容に書き換えてください。
 
 ## ProGuardの設定の更新
-ProGuardを有効にしている場合、proguard-rules.proに記載されたアドフリくんSDK関連の設定を<br>
-[ProGuardの設定](https://github.com/gree-glossom/gls-adfurikunsdk-android-manual/wiki/アドフリくんSDKの導入#5-proguardの設定)の記載の通りに更新してください。
+ProGuardを有効にしている場合、設定を[[ProGuardの設定]]の記載の通りに更新してください。
 
 ## 各アドネットワークのアップデートの注意点
 アドネットワークによっては、SDKの更新時に特別な注意が必要な場合があります。<br>

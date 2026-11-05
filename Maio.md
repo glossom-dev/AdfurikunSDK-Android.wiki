@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 
 ## 導入手順
@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.maio:android-sdk-v2:2.0.8@aar'
+    implementation 'com.maio:android-sdk-v2:2.0.9@aar'
 }
 ```
 

@@ -28,9 +28,13 @@ EU 圏内のユーザーに対してのみ、同意状況に応じてこの API 
 |Fyber|
 |InMobi|
 |Mintegral|
-|Pangle|
 |UnityAds|
 |Vungle|
+
+> [!NOTE]
+> Pangle は、アドフリくんSDK 4.5.0 以降、`hasUserConsent` の設定が反映されません。<br>
+> 4.5.0 で使用する Pangle SDK (8.2.0.4) では、GDPR の同意状況を設定する API が提供されていないためです。<br>
+> アドフリくんSDK 4.4.0 以前では、Pangle にも反映されます。
 
 ## COPPA
 

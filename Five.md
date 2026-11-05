@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 
 ## 導入手順
@@ -19,7 +19,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.linecorp.adsnetwork:fivead:2.9.20251028'
+    implementation 'com.linecorp.adsnetwork:fivead:3.1.1'
 }
 ```
 

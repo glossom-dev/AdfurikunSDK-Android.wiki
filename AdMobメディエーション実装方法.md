@@ -1,7 +1,6 @@
-# AdMobメディエーションを利用した実装方法
+# AdMobメディエーション実装方法
 
-AdMobメディエーションを経由して、アドフリくんの広告を配信するための実装手順です。<br>
-以下の手順に従って各広告の導入を進めてください。<br>
+AdMobメディエーションを実装するための手順です。<br>
 詳細な仕様については、[AdMob公式ガイド](https://developers.google.com/admob/android/mediate)も併せてご参照ください。
 
 ## 1. AdMob管理画面でのメディエーション作成
@@ -10,17 +9,23 @@ AdMobメディエーションを経由して、アドフリくんの広告を配
 
 ## 2. AdMob SDKの実装
 
-アプリケーションへのAdMob SDKの組み込みは、公式のマニュアルに沿って実施してください。<br>
+アプリケーションへのAdMob SDKの導入は、公式のマニュアルに沿って実施してください。<br>
 参考: [AdMobの実装マニュアル](https://developers.google.com/admob/android/quick-start?hl=ja)
 
-## 3. AdMob MCMでのアドネットワーク導入
+---
+
+> [!NOTE]
+> 以降の手順（3、4、およびテストモードの補足）は、AdMobメディエーションにアドフリくんを連携する場合のみ対応してください。<br>
+> アドフリくんを連携しない場合は、実施不要です。
+
+## 3. AdMob MCMでのアドネットワーク導入（アドフリくんを連携する場合のみ）
 
 [[AdMobMCMでのアドネットワーク導入手順]]のページを参考に、AdMob MCMでのアドネットワークの追加と設定を行ってください。<br>
 同ページの手順を実施することで、以下の必要なSDK・アダプタの導入がすべて完了します。
 - アドフリくんSDK
 - 各アドネットワークSDK（および メディエーションアダプタ）
 
-## 4. 広告のロード
+## 4. 広告のロード（アドフリくんを連携する場合のみ）
 
 ### ① オプションの生成とリクエストへの付与
 
@@ -33,20 +38,20 @@ val options = AdfurikunAdMobOptions()
 // ※各プロパティの個別設定は任意です（詳細は手順②を参照）
 // options.setLoadTimeout(3.0f)
 
-// リクエストビルダーへBundleを追加する（例：リワード広告の場合）
+// リクエストビルダーへBundleを追加する（例：動画リワード広告の場合）
 builder.addNetworkExtrasBundle(AdfurikunAdMobReward::class.java, options.createExtrasBundle())
 ```
 
 **フォーマット別のAdapterClass**
 
-| 広告種類 | 対応AdapterClass |
-|:---|:---|
-| 動画リワード | `AdfurikunAdMobReward::class.java` |
+| 広告種類             | 対応AdapterClass                         |
+| :------------------- | :--------------------------------------- |
+| 動画リワード         | `AdfurikunAdMobReward::class.java`       |
 | インタースティシャル | `AdfurikunAdMobInterstitial::class.java` |
-| アプリ起動時広告 | `AdfurikunAdMobAppOpenAd::class.java` |
-| ネイティブ | `AdfurikunAdMobNativeAd::class.java` |
-| レクタングル | `AdfurikunAdMobRectangle::class.java` |
-| モバイルバナー | `AdfurikunAdMobBanner::class.java` |
+| アプリ起動時広告     | `AdfurikunAdMobAppOpenAd::class.java`    |
+| ネイティブ           | `AdfurikunAdMobNativeAd::class.java`     |
+| レクタングル         | `AdfurikunAdMobRectangle::class.java`    |
+| モバイルバナー       | `AdfurikunAdMobBanner::class.java`       |
 
 ### ② 拡張プロパティの設定（任意）
 
@@ -58,7 +63,8 @@ builder.addNetworkExtrasBundle(AdfurikunAdMobReward::class.java, options.createE
 ```kotlin
 fun setDebugMode(isDebugMode: Boolean)
 ```
-Debug Logの出力有無を設定します。アドフリくんの動作を確認する際は `true` に設定してください。
+Debug Logの出力有無を設定します。アドフリくんの動作を確認する際は `true` に設定してください。<br>
+※ 本番のリリースビルド時には、必ず削除やコメントアウトをお願いいたします。
 
 ```kotlin
 fun setLoadTimeout(timeout: Float)
@@ -101,7 +107,7 @@ fun setCustomParams(customParams: Map<String, String>?)
 fun setSoundState(soundState: Boolean)
 ```
 広告の音声出力について設定します。<br>
-※ デフォルトではリワード・インタースティシャルは「音あり」、ネイティブは「音なし」です。
+※ デフォルトでは動画リワード・インタースティシャルは「音あり」、ネイティブは「音なし」です。
 - `true`：再生時にミュート状態にする
 - `false`：音が出るようにする
 
@@ -109,6 +115,26 @@ fun setSoundState(soundState: Boolean)
 fun setNativeAdSize(width: Int, height: Int)
 ```
 ネイティブ広告のサイズ（横幅・縦幅）を設定します。
+
+```kotlin
+fun setAdNetworkInformation(adNetworkInformation: HashMap<String, Int>)
+```
+広告枠に設定済みのアドネットワークのうち、指定したものだけを指定した比率で配信します。<br>
+[[開発サポート機能|開発サポート機能#アドネットワーク配信設定の変更機能]]の `AdfurikunDebugUtility.setAdNetworkInformation` を、AdMobメディエーション経由で利用するためのものです。<br>
+指定した値の意味や反映条件は同ページをご確認ください。ここでは、AdMobメディエーション経由で利用する場合の差分のみ記載します。
+
+- 広告枠IDの指定は不要です（AdMob管理画面でメディエーションに設定した広告枠が対象になります）。
+- AdMob側がテストモードで動作している場合（テストリクエスト時）のみ有効です。
+- ※ 本番のリリースビルド時には、必ず削除やコメントアウトをお願いいたします。
+
+```kotlin
+// AppLovin(6000)とUnityAds(6001)を指定する場合
+// 比率の広告枠では 1:2 の比率、ウォーターフォールの広告枠では UnityAds → AppLovin の順になります
+val adNetworkInformation = hashMapOf<String, Int>()
+adNetworkInformation["6000"] = 10
+adNetworkInformation["6001"] = 20
+options.setAdNetworkInformation(adNetworkInformation)
+```
 
 </details>
 
@@ -125,7 +151,7 @@ fun setNativeAdSize(width: Int, height: Int)
 以下は各フォーマットでの読み込みの例です。
 
 ```kotlin
-// 例: リワード広告の読み込み
+// 例: 動画リワード広告の読み込み
 RewardedAd.load(context, AD_UNIT_ID, builder.build(), listener)
 
 // 例: インタースティシャル広告の読み込み
@@ -158,5 +184,5 @@ val bannerAdView = AdManagerAdView(context).apply {
 bannerAdView.loadAd(builder.build())
 ```
 
-## テストモードに関する補足
+## テストモードに関する補足（アドフリくんを連携する場合のみ）
 AdMob側がテストモードで動作している場合、アドフリくん側のSDKも自動的に連動してテストモードとして動作する仕様になっています。

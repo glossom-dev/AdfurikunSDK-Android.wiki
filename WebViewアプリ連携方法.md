@@ -61,7 +61,7 @@ mWebView?.let { webView ->
 
 ```
 
-このコードでは、`loadHandler`と`playHandler`という2つの@JavascriptInterface関数 を定義し、それぞれでアドフリくんのリワード広告の読み込み、再生を行なっています。アドフリくんのリワード広告実装の詳細は[リワード広告実装方法](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/リワード広告実装方法)を参考にして下さい。
+このコードでは、`loadHandler`と`playHandler`という2つの@JavascriptInterface関数 を定義し、それぞれでアドフリくんの動画リワード広告の読み込み、再生を行なっています。アドフリくんの動画リワード広告実装の詳細は[動画リワード広告実装方法](https://github.com/glossom-dev/AdfurikunSDK-Android/wiki/リワード広告実装方法)を参考にして下さい。
 
 # Android→Web連携方法
 

@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - ネイティブ広告
 - バナー広告
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.mbridge.msdk.oversea:mbridge_android_sdk:17.0.61'
+    implementation 'com.mbridge.msdk.oversea:mbridge_android_sdk:17.1.81'
 }
 ```
 

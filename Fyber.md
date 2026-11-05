@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - バナー広告
 - レクタングル広告
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.fyber:marketplace-sdk:8.4.2'
+    implementation 'com.fyber:marketplace-sdk:8.4.7'
 }
 ```
 

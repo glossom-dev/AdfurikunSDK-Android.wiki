@@ -1,8 +1,8 @@
-# Applovin
+# AppLovin
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - バナー広告
 
@@ -10,7 +10,7 @@
 > [!NOTE]
 > 既に[こちら](アドフリくんSDKの導入)の方法で導入している場合、以下の手順は不要です。
 
-### ① Applovin SDKをアプリのプロジェクトへ導入
+### ① AppLovin SDKをアプリのプロジェクトへ導入
 
 build.gradleに下記の内容を追加してください。
 
@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.applovin:applovin-sdk:13.5.1'
+    implementation 'com.applovin:applovin-sdk:13.6.4'
 }
 ```
 
@@ -51,5 +51,5 @@ proguard-rules.proに以下の内容を追加します。
 ## 注意点
 ### アプリのパッケージ名に関して
 アプリのパッケージ名がアドフリくんの管理画面で登録したパッケージ名と一致していない場合<br>
-Applovin広告は配信されません。必ず両者を一致させてください。<br>
-なお、Applovinの仕様により、パッケージ名の確認時には大文字と小文字の区別はされません。<br>
+AppLovin広告は配信されません。必ず両者を一致させてください。<br>
+なお、AppLovinの仕様により、パッケージ名の確認時には大文字と小文字の区別はされません。<br>

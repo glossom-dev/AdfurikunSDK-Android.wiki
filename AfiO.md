@@ -1,8 +1,8 @@
-# Afio
+# AfiO
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - ネイティブ広告
 
@@ -22,7 +22,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.amoad:amoad-sdk:5.2.31'
+    implementation 'com.amoad:amoad-sdk:5.2.32'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
 }
 ```
@@ -50,4 +50,4 @@ proguard-rules.proに以下の内容を追加します。
 ```
 
 ## 参考資料
-- [AmoAd公式マニュアル: SDK 導入ガイド](https://github.com/amoad/amoad-android-sdk/wiki/SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89)
+- [AfiO公式マニュアル: SDK 導入ガイド](https://github.com/amoad/amoad-android-sdk/wiki/SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89)

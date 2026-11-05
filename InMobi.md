@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - バナー広告
 - レクタングル広告
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.inmobi.monetization:inmobi-ads-kotlin:11.1.0'
+    implementation 'com.inmobi.monetization:inmobi-ads-kotlin:11.4.1'
 }
 ```
 

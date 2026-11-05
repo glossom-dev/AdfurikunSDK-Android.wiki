@@ -1,7 +1,7 @@
 # KPI集計について
 
 アドフリくんSDKでは、アプリケーションで特定のアクションが発生した際、<br>
-そのイベントをアドフリくんのサーバーに送信し、KPI分析のデータとして活用することができます。<br>
+その情報を分析用データとしてアドフリくんのサーバーに送信し、KPI分析に活用することができます。<br>
 こちらの機能の詳細については、サポートにお問い合わせください。
 
 ## Method説明
@@ -13,15 +13,15 @@ fun sendApplicationLog(log: ApplicationLog, appId: String)
 
 `AdfurikunApplicationLogSender`オブジェクトに`sendApplicationLog`という関数があります。<br>
 `enum class ApplicationLog`で定義されたアクションが発生した際、<br>
-対応する値をパラメータとして指定して関数を呼び出すことで、アドフリくんSDKがKPI分析用のイベントを送信します。
+対応する値をパラメータとして指定して関数を呼び出すことで、アドフリくんSDKがKPI集計のための分析用データを送信します。
 
 ### アプリケーションアクションの定義について
 
 |ApplicationLog|説明|
 | :--: | :-- |
 |SHOW_CM_POPUP|広告を再生するボタンが表示された時|
-|CLICK_CM_POPUP|ユーザが再生ボタンをタッチした時|
-|NOT_READY_ALERT|広告の準備が間に合わなくて、アプリケーションの方でユーザに広告の準備ができなかったことをポップアップで表示した時|
+|CLICK_CM_POPUP|ユーザーが再生ボタンをタッチした時|
+|NOT_READY_ALERT|広告の準備が間に合わなくて、アプリケーションの方でユーザーに広告の準備ができなかったことをポップアップで表示した時|
 |REWARD_COMPLETED|広告再生完了後、アプリケーションで報酬付与を成功した時|
 |REWARD_ERROR|広告再生完了後、アプリケーションで報酬付与を失敗した時|
 |PAGE_BEFORE_SHOW_CM |広告視聴するポップアップが表示される1つ前の画面（Activity）が表示された時|
@@ -39,7 +39,7 @@ AdfurikunApplicationLogSender.sendApplicationLog(
 
 ## 再生時の追加情報送信
 
-広告の再生関数を呼ぶ際、アプリのユーザ情報などの追加情報を`customParams`引数に渡すことで、<br>
+広告の再生関数を呼ぶ際、アプリのユーザー情報などの追加情報を`customParams`引数に渡すことで、<br>
 アドフリくんのサーバーに送信され、KPI分析を行う際により正確・多様な分析ができるようになります。
 
 ```Kotlin
@@ -52,7 +52,7 @@ AdfurikunApplicationLogSender.sendApplicationLog(
 
 |キー|説明|
 | :--: | :-- |
-|user_hash|アプリケーションに登録されているユーザID、またはそれに相当するHash値|
+|user_hash|アプリケーションに登録されているユーザーID、またはそれに相当するHash値|
 
 ## DAUの計測
 

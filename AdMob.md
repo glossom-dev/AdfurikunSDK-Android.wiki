@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - ネイティブ広告
 - レクタングル広告
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.google.android.gms:play-services-ads:23.2.0'
+    implementation 'com.google.android.gms:play-services-ads:25.4.0'
 }
 ```
 
@@ -43,11 +43,11 @@ AdMobから割り当てられたアプリIDを設定する必要があります�
 
 #### AdMobを利用しない場合
 上記の記述は不要です。<br>
-代わりに、`root/app/libs/adfurikunsdk-support-androidx.gradle`に記載されている<br>
+代わりに、`root/app/libs/adfurikunsdk-adnw-maven.gradle`に記載されている<br>
 `com.google.android.gms:play-services-ads`の依存関係を以下のようにコメントアウトしてください。
 ```
 dependencies {
-    // implementation 'com.google.android.gms:play-services-ads:23.2.0'
+    // implementation 'com.google.android.gms:play-services-ads:25.4.0'
 }
 ```
 

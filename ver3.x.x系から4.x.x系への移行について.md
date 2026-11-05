@@ -19,12 +19,12 @@ ver3.x.x系から4.x.x系への移行に際して、一部のAPIが変更また�
 - `onPause()`
 - `onStop()`
 
-## リワード広告
+## 動画リワード広告
 ### 変更されるAPI
 `AdfurikunMovieReward`
 - `onAdClose(data: MovieRewardData, isRewarded: Boolean)`
   - 報酬付与の有無を示す`isRewarded`パラメータが追加されました。
-  - 詳細は[[リワード広告クラスの説明]]をご参照ください。
+  - 詳細は[[動画リワード広告クラスの説明|リワード広告クラスの説明]]をご参照ください。
 
 ## バナー広告
 ### 廃止されるAPI

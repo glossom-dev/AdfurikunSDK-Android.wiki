@@ -84,7 +84,7 @@
 ## 各アドネットワークSDKの収集しているデータについて
 - AdMob
   - https://support.google.com/admob/answer/9755590?hl=ja
-- Afio
+- AfiO
   - https://github.com/amoad/amoad-android-sdk/wiki/SDK-%E5%B0%8E%E5%85%A5%E3%82%AC%E3%82%A4%E3%83%89
 - Five
   - https://adsnetwork-docs.linebiz.com/fivesdk-android/store-release/google-play-data-safety.html

@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - バナー広告
 
@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.unity3d.ads:unity-ads:4.16.5'
+    implementation 'com.unity3d.ads:unity-ads:4.20.0'
 }
 ```
 

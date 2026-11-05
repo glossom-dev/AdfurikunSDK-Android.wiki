@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - ネイティブ広告
 - レクタングル広告
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.pangle.global:pag-sdk:7.8.0.8'
+    implementation 'com.pangle.global:pag-sdk:8.2.0.4'
 }
 ```
 

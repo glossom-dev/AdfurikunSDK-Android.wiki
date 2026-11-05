@@ -2,7 +2,7 @@
 
 ## 利用可能な広告種類
 
-- リワード広告
+- 動画リワード広告
 - インタースティシャル広告
 - レクタングル広告
 - バナー広告
@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.vungle:vungle-ads:7.6.3'
+    implementation 'com.vungle:vungle-ads:7.7.8'
 }
 ```
 
@@ -49,7 +49,7 @@ VungleのSDKに設定ファイルが存在するため、対応は不要です�
 Vungleの動画広告は、現状 **Android 4.4** 以上の端末にのみ配信する設定になっております。<br>
 こちらは動画リワード・インタースティシャルに共通した仕様です。
 ### 複数枠対応
-現在Vungleでは、VungleSDKの技術的問題で[同アドネットワークの複数枠(マルチゾーン)設定](同アドネットワークの複数枠(マルチゾーン)設定)に対応しておりません。
+現在Vungleでは、Vungle SDKの技術的問題で[同アドネットワークの複数枠(マルチゾーン)設定](同アドネットワークの複数枠(マルチゾーン)設定)に対応しておりません。
 
 ## 参考資料
 - [Vungle公式マニュアル: Integrate Vungle SDK for Android or Amazon](https://support.vungle.com/hc/en-us/articles/360002922871-Integrate-Vungle-SDK-for-Android-or-Amazon)

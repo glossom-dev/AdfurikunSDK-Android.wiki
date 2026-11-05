@@ -1,31 +1,31 @@
 ## 基本要件
 
 * Android OS 7.0 (API Level 24) 以上
-* Kotlin 2.0.0 以上 (AdMob 24.1.0 以上を導入する場合は Kotlin 2.1.0 以上が必要)
+* Kotlin 2.1.0 以上
 * Android Studio 2022年以降のバージョン<br>
 　※Android Studio以外の開発環境（Eclipseなど）はサポート対象外です。
 
 ## 各アドネットワーク要件
 
-アドネットワーク | Version         | 対応OS                   | リワード広告 | インタースティシャル広告 | ネイティブ広告 | バナー | レクタングル | アプリ起動時広告
+アドネットワーク | Version         | 対応OS                   | 動画リワード広告 | インタースティシャル広告 | ネイティブ広告 | バナー | レクタングル | アプリ起動時広告
 :------------|:----------------|:-----------------------|:------------:|:-----------------------:|:------------:|:------:|:-------------:|:-----------------:
-AdMob        | 23.2.0 ~ 24.9.0 | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
-Afio         | 5.2.31          | OS 4.0(API Level 14)以上 | ○ | ○ | ○ | × | × | ×
-Applovin     | 13.5.1          | OS 5.0(API Level 21)以上 | ○ | ○ | × | ○ | × | ×
-Five         | 2.9.20251028    | OS 5.0(API Level 21)以上 | ○ | ○ | × | × | × | ×
-Fyber        | 8.4.2           | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | ○ | ×
-InMobi       | 11.1.0          | OS 5.0(API Level 21)以上 | ○ | ○ | × | ○ | ○ | ×
-Maio         | 2.0.8           | OS 4.4(API Level 19)以上 | ○ | ○ | × | × | × | ×
-Mintegral    | 17.0.61         | OS 6.0(API Level 23)以上 | ○ | ○ | ○ | ○ | ○ | ○
-Pangle       | 7.8.0.8         | OS 5.0(API Level 21)以上 | ○ | ○ | ○ | ○ | ○ | ○
-UnityAds     | 4.16.5          | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
-Vungle       | 7.6.3           | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ | ○ | ×
+AdMob        | 24.0.0 ~ 25.4.0 | OS 7.0(API Level 24)以上 | ○ | ○ | ○ | ○ | ○ | ○
+AfiO         | 5.2.32          | OS 4.0(API Level 14)以上 | ○ | ○ | ○ | × | × | ×
+AppLovin     | 13.6.4          | OS 7.0(API Level 24)以上 | ○ | ○ | × | ○ | × | ×
+Five         | 3.1.1           | OS 5.0(API Level 21)以上 | ○ | ○ | × | × | × | ×
+Fyber        | 8.4.7           | OS 6.0(API Level 23)以上 | ○ | ○ | × | ○ | ○ | ×
+InMobi       | 11.4.1          | OS 5.0(API Level 21)以上 | ○ | ○ | × | ○ | ○ | ×
+Maio         | 2.0.9           | OS 4.4(API Level 19)以上 | ○ | ○ | × | × | × | ×
+Mintegral    | 17.1.81         | OS 7.0(API Level 24)以上 | ○ | ○ | ○ | ○ | ○ | ○
+Pangle       | 8.2.0.4         | OS 5.0(API Level 21)以上 | ○ | ○ | ○ | ○ | ○ | ○
+UnityAds     | 4.20.0          | OS 4.4(API Level 19)以上 | ○ | ○ | × | ○ | × | ×
+Vungle       | 7.7.8           | OS 4.0(API Level 14)以上 | ○ | ○ | × | ○ | ○ | ×
 
 ## 検証環境
 
 アドフリくんSDKは以下の環境で検証済みです。
 
 * IDE
-    * Android Studio 2023.1.1
+    * Android Studio 2026.1.2
 * 検証端末
-    * Android OS 16
+    * Android OS 17
