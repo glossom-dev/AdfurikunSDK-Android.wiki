@@ -1,0 +1,36 @@
+# adfurikun-peridot-infraのreusable workflowを呼ぶだけ
+
+name: Claude PR Review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+# コメントのイベントはメンションの有無に関係なく起動するので、PR と同じグループに入れると実行中のレビューを止めてしまう
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('claude-review-{0}', github.event.pull_request.number) || format('claude-mention-{0}', github.run_id) }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  review:
+    if: >-
+      github.event_name == 'pull_request' ||
+      (contains(github.event.comment.body, '@claude') &&
+       (github.event_name == 'pull_request_review_comment' || github.event.issue.pull_request))
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    uses: gree-glossom/adfurikun-peridot-infra/.github/workflows/reusable-claude-review.yaml@main
+    with:
+      repository_name: ${{ github.event.repository.name }}
+      # 既定はsonnet-5-5。手順1で<repo>に定義したモデルだけを指定できる
+      # claude_model: sonnet-5-5
+      # extra_instructions: |
+      #   このリポジトリ固有のレビュー観点
